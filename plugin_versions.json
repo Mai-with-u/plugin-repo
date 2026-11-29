@@ -23420,6 +23420,81 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "e714497ce2ca6366bdeb9e13d452c3b87dc58448",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-29T12:38:38Z",
+          "release_url": "https://github.com/tsuiraku9/maitu-photo-studio/releases/tag/v1.0.0",
+          "release_notes": "## 相比 v0.4.1\n\n- 自拍、环境照和物品细节共用一个拍摄工具。麦麦描述要分享的画面，视觉策划结合拍摄意图、聊天资料和参考图决定构图与用图，撰写完整的生图提示词。\n- 默认参考当前聊天和当天最近一张已发成片，包括发送时间、拍摄摘要及当时的用图。拍摄日默认从 04:00 开始，起点和成片数量可调。聊天消息、工具结果和人格设定可按需传入。图库图、当天成片、聊天图和工具图都可选作生图附件。\n- 图库新增「其他」分类收录饰品和道具。默认使用 MaiBot 的文本嵌入任务筛选候选，也可使用标签匹配。当天成片用过的图库图计入候选名额。提示词按实际附件顺序使用「图 1」「图 2」等编号。\n- 服装与场景可以分别开启自动补库。成片发出后，本次允许使用参考图且未选中的类别会进行素材识别、图库比对、参考图提取和成片一致性核验。\n- WebUI 任务详情逐步展示候选、选图、实际提示词、模型输出、附件和投递结果。模型用量按模型展示调用次数、嵌入输入条数和接口返回的 Token。\n\n## 升级配置\n\n升级前备份 `config.toml` 和插件数据。配置版本从 `1.9.2` 更新为 `2.7.0`。已有图库、生图服务接入、管理员权限及同名的参考板提取和标签提示词可继续沿用。\n\n1. 在 `[model_tasks]` 检查 `planning_task_name`，默认使用 `vlm`。为该任务配置能在一次请求中读取多张图片的模型。\n2. 在 `[studio]` 对照备份核对服装容量、场景容量和每类候选数。服装和场景补库默认关闭，可分别开启。使用标签匹配时，将 `reference_search_mode` 设为 `\"tags\"`。\n3. 在升级后的 `config.toml` 中编辑 `[prompts]`，配置自定义拍摄、工具说明和补库指令。\n4. `[openai.generation_extra_params]` 和 `[openai.reference_extra_params]` 恢复为空表。曾配置供应商额外请求字段时，从备份填回对应表。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maitu.photo-studio",
+            "version": "1.0.0",
+            "name": "麦麦写真",
+            "description": "让麦麦按聊天话题策划并分享照片，结合当天拍摄记录和参考图库。",
+            "author": {
+              "name": "tsuiraku9",
+              "url": "https://github.com/tsuiraku9"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/tsuiraku9/maitu-photo-studio",
+              "homepage": "https://github.com/tsuiraku9/maitu-photo-studio",
+              "documentation": "https://github.com/tsuiraku9/maitu-photo-studio/blob/main/README.md",
+              "issues": "https://github.com/tsuiraku9/maitu-photo-studio/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=11.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              }
+            ],
+            "plugin_type": "media",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.context.append",
+              "maisaka.context.resolve_image",
+              "maisaka.proactive.trigger",
+              "message.get_by_id",
+              "message.get_recent",
+              "config.get",
+              "llm.generate",
+              "llm.embed",
+              "webui.claim_upload"
+            ],
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "camera",
+                "fallback": "image"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.4.1",
           "tag": "v0.4.1",
           "commit": "62bee6fbe386cbca47738fba43e3e3d7d4395798",
