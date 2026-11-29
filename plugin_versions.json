@@ -31942,6 +31942,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.27.1",
+          "tag": "v1.27.1",
+          "commit": "6d59b67a1951179e1925759ba10bec681f892f21",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-29T04:16:26Z",
+          "release_url": "https://github.com/octmicy/Mai_life/releases/tag/v1.27.1",
+          "release_notes": "## 修复\n\n- **日程模板 WebUI 保存必失败（`参数不符合声明: template`）**：宿主对 object 参数要求\"值的所有键必须在声明的 properties 里\"（1.3.19 / 1.4.5 同款），而 `schedule_template_save` 只声明了 `{\"type\":\"object\"}` 未声明 `properties`——任何非空模板都在宿主校验层被拒。已补全嵌套声明（workday/weekend 数组 + 9 字段节点结构）；「应用 JSON」载入前归一到标准字段并做类型矫正。已用 maibot 1.3.19 官方包的真实校验器实测：修复后通过、旧声明复现原报错。\n- **麦麦绘图 v2.3.0+ 联动失效（参考图直发不再出图）**：drawpic 2.3.0 移除旧版联动 API 及版本后缀，两处调用改为 `drawpic_submit`/`drawpic_request`（版本统一 \"1\"）；查询回执适配新契约——成功直接返回任务快照，找不到返回 `REQUEST_NOT_FOUND`（仅当日回退、不立即重画）；drawpic <2.3.0 时日志提示升级。工具名与插件 ID 未变，常规绘图不受影响。\n\n## 测试\n\n- 新增宿主兼容回归两层：复刻宿主校验逻辑常驻校验声明与载荷一致 + 本机真实宿主 `APIBinding.validate_args` 精确校验；宿主探测扩展支持 onekey 环境布局。全量 599 项全绿。\n\n**Full Changelog**: https://github.com/octmicy/Mai_life/compare/v1.27.0...v1.27.1\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-community.mai-life",
+            "name": "麦生活",
+            "version": "1.27.1",
+            "description": "让麦麦拥有持续生活、消息体验、低频联网见闻以及自己的书柜与创作",
+            "author": {
+              "name": "octmicy",
+              "url": "https://github.com/octmicy/Mai_life"
+            },
+            "license": "GPL-3.0",
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.91.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_private_streams",
+              "chat.get_stream_by_group_id",
+              "chat.get_group_streams",
+              "chat.open_session",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_id",
+              "api.call",
+              "webui.claim_upload",
+              "maisaka.proactive.trigger",
+              "config.get",
+              "component.list_loaded_plugins",
+              "web.search",
+              "web.fetch"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "urls": {
+              "repository": "https://github.com/octmicy/Mai_life",
+              "homepage": "https://github.com/octmicy/Mai_life",
+              "documentation": "https://docs.mai-mai.org"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "mailife.png",
+                "fallback": "fish",
+                "background": "#BFE3F2"
+              }
+            }
+          }
+        },
+        {
           "version": "1.27.0",
           "tag": "v1.27.0",
           "commit": "bf23af46ba9e32daff5f32222e7fca6e08832a0c",
