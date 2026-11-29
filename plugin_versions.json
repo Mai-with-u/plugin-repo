@@ -73409,7 +73409,7 @@
           "tag": "v1.4.1",
           "commit": "220aca77de54e1c932f7aeb73fe36ac9967cc082",
           "prerelease": false,
-          "yanked": false,
+          "yanked": true,
           "published_at": "2026-11-29T11:12:54Z",
           "release_url": "https://github.com/ShuangziG/maibot-body-emulator/releases/tag/v1.4.1",
           "release_notes": "## v1.4.1 · 健康手环卡片与睡眠统计\n\n### 新增\n- **`/body` 重画为「健康手环卡片」**：6 个体征格子、大钟与天气、体感条、消化与睡眠，以及**健康 / 睡眠 / 月经三个进度环**；深/浅两套配色、900×1200 与 780×980 两种尺寸，在 `[card]` 里切换。\n- **体征与睡眠统计页**：全天曲线、最近 7 夜逐夜分期图、日/周/月/年睡眠统计（总睡眠时长、平均就寝、平均起床、分期构成、与上期对比），四个区块可折叠。\n- **按夜留档**：`sleep_days` 保留 365 天并记录分期分段，旧存档自动回填（无分期的夜会标注）。\n- **回复侧也能看到身体**：新增 replyer 钩子，回复模型会收到一句身体自述（不含心率/血压/血糖），私聊默认开、群聊默认关。\n\n### 修复\n- 经期基础体温升幅过大（孕激素 0.40→0.30、前列腺素 0.25→0.15），37.3℃ 以内不再判为「低烧」。\n- 时间线页折叠改为原生 `<details>`，标题即是开关，采样回放默认收起、表格限高滚动。\n- `身体有点乏` → `身体有点乏力`（模型容易把「乏」读成「困」）。\n\n### 截图\n![健康手环卡片](https://raw.githubusercontent.com/ShuangziG/maibot-body-emulator/main/docs/images/body-card-v2.png)\n\n四页界面见 [WebUI 页面说明](https://github.com/ShuangziG/maibot-body-emulator/blob/main/docs/WebUI%E9%A1%B5%E9%9D%A2%E8%AF%B4%E6%98%8E.md)。\n\n**完整改动**：[CHANGELOG](https://github.com/ShuangziG/maibot-body-emulator/blob/main/CHANGELOG.md) · **报告**：[更新报告 v1.4.1](https://github.com/ShuangziG/maibot-body-emulator/blob/main/docs/%E6%9B%B4%E6%96%B0%E6%8A%A5%E5%91%8A_v1.4.1.md)\n",
@@ -74103,6 +74103,11 @@
       ],
       "ignored_tags": [],
       "rejected_releases": [
+        {
+          "tag": "v1.4.1",
+          "version": "1.4.1",
+          "error": "已发布版本 1.4.1 的 commit 被修改（actual 10db613aa532002dd82cb6f8aff5b99870edadfb / expected 220aca77de54e1c932f7aeb73fe36ac9967cc082）"
+        },
         {
           "tag": "v1.3.1",
           "version": "1.3.1",
