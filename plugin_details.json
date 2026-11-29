@@ -2184,7 +2184,7 @@
       "manifest_version": 2,
       "id": "maimai-drawpic-plugin",
       "plugin_type": "creative",
-      "version": "2.3.5",
+      "version": "2.3.6",
       "name": "麦麦绘图",
       "description": "让麦麦拥有绘图能力，提供LLM工具、命令调用、在线WebUI，支持多平台多实例、文生图与图生图、模型与风格管理、任务追踪及插件联动",
       "author": {
@@ -9919,9 +9919,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "maitu.photo-studio",
-      "version": "0.4.1",
+      "version": "1.0.0",
       "name": "麦麦写真",
-      "description": "让麦麦更真实地发送照片：真实照片生成、人物/服装/场景参考图库与聊天连续性。",
+      "description": "让麦麦按聊天话题策划并分享照片，结合当天拍摄记录和参考图库。",
       "author": {
         "name": "tsuiraku9",
         "url": "https://github.com/tsuiraku9"
@@ -9934,11 +9934,11 @@
         "issues": "https://github.com/tsuiraku9/maitu-photo-studio/issues"
       },
       "host_application": {
-        "min_version": "1.3.6",
+        "min_version": "1.4.0",
         "max_version": "1.4.99"
       },
       "sdk": {
-        "min_version": "2.12.0",
+        "min_version": "2.23.0",
         "max_version": "2.99.99"
       },
       "dependencies": [
@@ -9957,13 +9957,15 @@
       "capabilities": [
         "send.text",
         "send.image",
+        "maisaka.context.append",
+        "maisaka.context.resolve_image",
+        "maisaka.proactive.trigger",
         "message.get_by_id",
         "message.get_recent",
         "config.get",
         "llm.generate",
-        "webui.claim_upload",
-        "maisaka.context.append",
-        "maisaka.proactive.trigger"
+        "llm.embed",
+        "webui.claim_upload"
       ],
       "display": {
         "icon": {
@@ -12557,7 +12559,7 @@
       "manifest_version": 2,
       "id": "maibot-community.mai-life",
       "name": "麦生活",
-      "version": "1.27.0",
+      "version": "1.27.1",
       "description": "让麦麦拥有持续生活、消息体验、低频联网见闻以及自己的书柜与创作",
       "author": {
         "name": "octmicy",
@@ -14533,9 +14535,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "org.mai-mai.file-reader",
-      "version": "1.9.1",
+      "version": "1.11.5",
       "name": "文件读取（File Reader）",
-      "description": "解析 QQ 群/私聊上传的文件（pdf/docx/xlsx/pptx/odt/epub/html/ipynb/csv/代码/文本/音频/视频等），分块后做「向量 + BM25 词法」混合检索（RRF 融合），把最相关内容注入 LLM 上下文，实现低开销的文件问答。音频经 Omni 模型听一次、视频经豆包 seed-2.1-lite 看一次（Files API 上传，画面+音轨一次调用）产出文本入库，追问免费。v1.9.1 QQ「视频」消息（video 段）接入读取链路：[视频] 降级文本解析 + 适配器 RPC get_msg 回溯取下载地址（不依赖 NapCat HTTP 服务），修视频消息全程零日志、模型误称看不了视频。v1.9.0 音频默认模型升级百炼 qwen3.8-omni-flash：时长闸门放宽到 1 小时、显式关思考防挤占转写输出预算（7MB 大小闸门不变，base64 10MB 为通道通用硬上限）。v1.8.2 视频链路真机热修：Files API 上传后轮询预处理状态至 active 再调用模型（修 403 InvalidState 竞态），统一音视频日志回调口径（修 Logging error 刷屏）。v1.8.1 修复 QQ 离线文件（裸 IP+HTTP 链接）被下载白名单误拒：适配器返回的 URL 按可信来源做公网地址校验（内网仍拒、重定向回退���名单、消息正文 URL 不受影响）。v1.8.0 新增视频理解：mp4/mov/m4v/avi/mkv/webm，大小/时长闸门、每日预算防刷屏、超限只登记不解析（通知注入模型不发群）。v1.7.0 适配 SnowLuma 适配器取文件通道（api.call 换 URL，无需 NapCat HTTP 服务）+ size 预检 + css/scss/less。v1.6.0 统一临时文件获取、入库预建索引、全局数据/队列预算、解析解压上限与磁盘重试包。URL 下载默认只允许 QQ 文件域并拒绝内网/回环地址。参考 astrbot_plugin_file_reader_pro 移植。",
+      "description": "解析 QQ 群/私聊上传的文件（pdf/docx/xlsx/pptx/epub/html/csv/zip/代码/文本/音频/视频/图片等），分块后做「向量 + BM25」混合检索，把最相关内容注入 LLM 上下文，实现低开销文件问答。音频经 Omni 模型转写、视频经视觉模型理解后入库，追问免费。文件内嵌图片（docx/pptx/xlsx 内 media、扫描件 PDF 整页、zip 内图片）与直接发送的图片文件经宿主 vlm 任务生成描述后一并入库，走宿主已配的视觉模型、无需额外密钥。图片送模型前先本地压缩（长边 2048、WebP q85 起、渐进降质到 q70 地板），把超大图救回可识别范围并省下传输字节。音视频与图片均有大小/尺寸闸门、每日预算与部分放行策略，超限只登记不解析、正文照常读取。BM25 分词可选 jieba（默认零依赖的二元组）。URL 下载默认只允许 QQ 文件域并拒绝内网地址。参考 astrbot_plugin_file_reader_pro 移植。",
       "author": {
         "name": "orge-8",
         "url": "https://github.com/orge-8"
@@ -14578,13 +14580,24 @@
           "type": "python_package",
           "name": "mutagen",
           "version_spec": ">=1.47"
+        },
+        {
+          "type": "python_package",
+          "name": "Pillow",
+          "version_spec": ">=9.1"
+        },
+        {
+          "type": "python_package",
+          "name": "jieba",
+          "version_spec": ">=0.42,<0.43"
         }
       ],
       "capabilities": [
         "send.text",
         "llm.embed",
         "llm.generate",
-        "api.call"
+        "api.call",
+        "maisaka.proactive.trigger"
       ],
       "i18n": {
         "default_locale": "zh-CN"
@@ -19447,7 +19460,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "WhiteCloudOL.maimai-tts-plugin",
-      "version": "2.2.6",
+      "version": "2.2.8",
       "name": "麦麦多平台TTS语音",
       "description": "多平台文本转语音，内置插件WebUI，支持模型管理、音色管理、音频复刻等，支持OpenAI、阿里百炼、Minimax、火山引擎、BreezeTTS等多个API服务商",
       "plugin_type": "media",
@@ -19496,7 +19509,9 @@
         "send.hybrid",
         "send.text",
         "llm.generate",
-        "llm.get_available_models"
+        "llm.get_available_models",
+        "component.enable",
+        "component.disable"
       ],
       "i18n": {
         "default_locale": "zh-CN",
@@ -22967,9 +22982,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "maibot-body-emulator",
-      "name": "麦麦身体",
-      "version": "1.4.0",
-      "description": "让麦麦有一副真实运转的身体：心血管、呼吸、代谢、肾脏、内分泌、体温、消化道、血液与免疫连续仿真，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯，支持与 麦生活/麦织 联动，仿真引擎不消耗token。",
+      "name": "麦麦身体-健康手环",
+      "version": "1.4.1",
+      "description": "让麦麦有一副真实运转的身体，并用一张「健康手环」卡片把体征、睡眠与月经进度画在一起：心血管、呼吸、代谢、肾脏、内分泌、体温、消化道、血液与免疫连续仿真，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯，支持与 麦生活/麦织 联动，仿真引擎不消耗token。",
       "author": {
         "name": "Evil双子",
         "url": "https://github.com/ShuangziG"
