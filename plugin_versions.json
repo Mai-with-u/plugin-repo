@@ -9285,6 +9285,98 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.3.6",
+          "tag": "v2.3.6",
+          "commit": "1bce7c70cd69fc9d50da40a3a72ab07b55f6e93d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-29T12:21:26Z",
+          "release_url": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/releases/tag/v2.3.6",
+          "release_notes": "# Features\n\n- 「预设参考 → 素材来源」新增素材准备总超时，默认 90 秒，可设 30～600 秒，覆盖搜索、下载和识别重试。单次视觉识别超时可设 30～300 秒，默认 60 秒。\n\n# Fixes\n\n- 改进网络取材的候选排序。优先检查网页封面，过滤跟踪像素和矢量图标，单张下载失败后继续检查其他候选。\n- 绘图工具回执明确说明任务已受理或正在准备绘图输入，避免在参考图尚未就绪时承诺出图时间。\n\n**升级提示**　升级后重新加载插件并刷新 WebUI。旧版已保存的 5～29 秒视觉识别超时会按 30 秒加载。单次识别仍受剩余素材准备时间及模型服务自身超时限制。\n\n**运行要求**　MaiBot 1.3.19–1.4.99，插件 SDK 2.20.0–2.23.0，Python 3.12 或更高版本。\n\n**Full Changelog** [v2.3.5...v2.3.6](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/compare/v2.3.5...v2.3.6)\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maimai-drawpic-plugin",
+            "plugin_type": "creative",
+            "version": "2.3.6",
+            "name": "麦麦绘图",
+            "description": "让麦麦拥有绘图能力，提供LLM工具、命令调用、在线WebUI，支持多平台多实例、文生图与图生图、模型与风格管理、任务追踪及插件联动",
+            "author": {
+              "name": "清蒸云鸭",
+              "url": "https://github.com/WhiteCloudOL"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin",
+              "homepage": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin",
+              "documentation": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/blob/main/README.md",
+              "issues": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.23.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9.0"
+              },
+              {
+                "type": "python_package",
+                "name": "google-genai",
+                "version_spec": ">=1.58.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "llm.generate",
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "chat.get_private_streams",
+              "chat.open_session",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "message.get_recent",
+              "message.get_by_id",
+              "webui.claim_upload",
+              "web.search",
+              "web.fetch"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP",
+                "ko-KR"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "database",
+                "background": "#eff6fe"
+              }
+            }
+          }
+        },
+        {
           "version": "2.3.5",
           "tag": "v2.3.5",
           "commit": "adac51a7b7ac0a4914aa25c72065ff2e7076662d",
