@@ -43134,6 +43134,87 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.11.5",
+          "tag": "v1.11.5",
+          "commit": "134348d850cc9033e753defe845afa216f886958",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-29T12:20:26Z",
+          "release_url": "https://github.com/orge-8/file-reader/releases/tag/v1.11.5",
+          "release_notes": "## 本版内容（自 1.9.1 起累计）\n\n### 读取能力\n- **无扩展名纯文本可读**（v1.11.5）：QQ 把文件名抹成「附件」时，按内容嗅探 UTF-8 / GBK 编码，纯文本不再被判「无法识别文件格式」。真机那份 7.4MB、256 万字的 `.txt` 因此能读。\n- **超长文本文本改为截断而非整份拒绝**（v1.11.5）：超过 `reader.parsed_text_max_chars`（默认 200 万字）时保留前 N 字，正文末尾标注「其余内容没有读到」，解析提示同步记录。\n- **压缩包格式给出准确原因**（v1.11.4）：RAR / 7z / bzip2 / xz 按魔数认出，提示「本插件不解压 RAR，请解包或改用 zip」，不再只报「无法识别」。\n- **内嵌图片视觉化 + 送模型前压缩**（v1.10.0）：docx/pptx/xlsx 内图片、扫描件 PDF 整页、zip 内图片走宿主 `vlm` 任务；送模型前压缩到长边 ≤2048 / WebP q85。\n- **扫描件 PDF 渲染前截断**（v1.11.3）：按 `[image].max_images_per_file` 在渲染阶段截断，提示如实报告「共 N 页 / 只识别 M 页」，不再渲染全部页后丢弃。\n- **纯音频 MP4 不再误判成视频**（v1.9.2）：读 moov 轨道判断音频/视频。\n\n### 检索与对话质量\n- **会话隔离修复**（v1.10.0）：已存在但无文件的会话不再跨会话回退。\n- **检索 query 清洗**（v1.11.2）：剥掉宿主注入的 `<message …>` 头，避免拿消息头去做向量检索。\n- **只发了文件没提问时注入文件概览**（v1.11.2）：不再对空查询做无意义检索。\n- **私聊入库完成唤醒 Planner**（v1.11.0）：解析完成后由模型自行决定是否告知用户，插件不直发消息。\n- **群聊不再公告「已读入文件」**（v1.11.0）：可回退开关 `reader.announce_in_group`。\n- **大文件概要不再被思考预算吃光**（v1.11.1）：`max_tokens` 改为 `max(2 × 字数, 1200)`，空正文按失败处理。\n\n### 修复\n- **不同文件都叫「附件」时互相覆盖**（v1.11.3）：撞名时自动追加内容指纹（`附件·3fda51`），真名不受影响。\n- **失败通知说清后果**（v1.11.4）：「这条消息没有任何可读内容，不要声称已读到」，并给投递加日志。\n\n### 升级注意\n- 新增配置键：`reader.announce_in_group`（默认 false）、`reader.notify_when_ready`（默认 true）、`[image]` 整节。存量 `config.toml` 不含新键，需在 WebUI 保存一次或删掉重新生成。\n- 新增依赖：`Pillow>=9.1`（图片压缩，缺失时静默降级）、`jieba>=0.42,<0.43`（可选分词）。\n- `reader.max_image_mb` 语义变化：从「硬拒绝线」变为「压缩目标」。\n\n完整逐条说明见仓库 `CHANGELOG.md`。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "org.mai-mai.file-reader",
+            "version": "1.11.5",
+            "name": "文件读取（File Reader）",
+            "description": "解析 QQ 群/私聊上传的文件（pdf/docx/xlsx/pptx/epub/html/csv/zip/代码/文本/音频/视频/图片等），分块后做「向量 + BM25」混合检索，把最相关内容注入 LLM 上下文，实现低开销文件问答。音频经 Omni 模型转写、视频经视觉模型理解后入库，追问免费。文件内嵌图片（docx/pptx/xlsx 内 media、扫描件 PDF 整页、zip 内图片）与直接发送的图片文件经宿主 vlm 任务生成描述后一并入库，走宿主已配的视觉模型、无需额外密钥。图片送模型前先本地压缩（长边 2048、WebP q85 起、渐进降质到 q70 地板），把超大图救回可识别范围并省下传输字节。音视频与图片均有大小/尺寸闸门、每日预算与部分放行策略，超限只登记不解析、正文照常读取。BM25 分词可选 jieba（默认零依赖的二元组）。URL 下载默认只允许 QQ 文件域并拒绝内网地址。参考 astrbot_plugin_file_reader_pro 移植。",
+            "author": {
+              "name": "orge-8",
+              "url": "https://github.com/orge-8"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/orge-8/file-reader"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.23.99"
+            },
+            "plugin_type": "data",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.24"
+              },
+              {
+                "type": "python_package",
+                "name": "pdfminer.six",
+                "version_spec": ">=20221105"
+              },
+              {
+                "type": "python_package",
+                "name": "pypdfium2",
+                "version_spec": ">=4.30"
+              },
+              {
+                "type": "python_package",
+                "name": "mutagen",
+                "version_spec": ">=1.47"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=9.1"
+              },
+              {
+                "type": "python_package",
+                "name": "jieba",
+                "version_spec": ">=0.42,<0.43"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "llm.embed",
+              "llm.generate",
+              "api.call",
+              "maisaka.proactive.trigger"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        },
+        {
           "version": "1.9.1",
           "tag": "v1.9.1",
           "commit": "b136eb4cc1abd59e2215a5ff36767aeb06c8bb5a",
