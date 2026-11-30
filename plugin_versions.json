@@ -77213,6 +77213,54 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "6.6.9",
+          "tag": "v6.6.9",
+          "commit": "397418af7a9c972592b2eb5dc2dcd9ad48ade8f6",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-30T20:12:06Z",
+          "release_url": "https://github.com/Saria-Gins/maibot-hyperos4-theme/releases/tag/v6.6.9",
+          "release_notes": "# 麦麦 HyperOS 4 主题 6.6.9\r\n\r\n### 新增\r\n\r\n- HyperOS 动效系统：统一动效令牌（120/200/320ms + 三段缓动），全站使用同一节奏\r\n- 页面切换：主内容上浮淡入，首屏卡片依次升起（间隔 26ms，最多 8 个）\r\n- 标签页切换：面板内容轻微上浮\r\n- 弹层：中心轻微放大 + 淡入（0.97 → 1，带轻微过冲）\r\n- 菜单 / 下拉：从锚点方向弹出\r\n- 微交互：卡片悬浮上浮 1px、按钮与 dock 按下微缩、胶囊切换回弹、开关滑块过渡\r\n- 完整支持 `prefers-reduced-motion`，系统开启减少动态效果时全部静止\r\n\r\n### 优化\r\n\r\n- 市场页（2 万节点）自动跳过子元素错峰，只保留页面级过渡，切换仍 50fps 以上\r\n- 市场「兼容模式」徽标改为强调色（淡蓝底 + 蓝字），不兼容仍是红色语义色\r\n- 徽标标记只扫卡片左上角区域并连扫数次，卡片渲染出来即上色，不再先灰后蓝\r\n\r\n### 修复\r\n\r\n- 分段控件选中的白色胶囊外多余一圈灰线：透明化底层滑动指示器，并去掉胶囊投影\r\n- 恢复被误删的主题脚本函数（滚动降载、dock 同步、折叠面板、分页增强、作曲区状态）\r\n\r\n---\r\n\r\n安装：下载 `maibot-hyperos4-theme-v6.6.9.zip`，解压到 `MaiBot/plugins/local_dps_hyperos4_theme/`，重启麦麦。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.Saria-Gins.maibot-hyperos4-theme",
+            "version": "6.6.9",
+            "name": "麦麦 HyperOS 4 主题",
+            "description": "MaiBot WebUI 的 HyperOS 4 风格：内置 MiSans 字体、28px 圆角、胶囊控件、浅蓝选中态与底部悬浮底栏。",
+            "author": {
+              "name": "Saria-Gins",
+              "url": "https://github.com/Saria-Gins"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Saria-Gins/maibot-hyperos4-theme",
+              "homepage": "https://github.com/Saria-Gins/maibot-hyperos4-theme"
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "other",
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "capabilities": [],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            }
+          }
+        },
+        {
           "version": "6.6.8",
           "tag": "v6.6.8",
           "commit": "82f8a8eafddba6a120a649ebaa0102f846505b34",
