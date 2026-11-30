@@ -11041,9 +11041,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "omsociety.schedule-assistant",
-      "version": "2.0.1",
+      "version": "2.3.1",
       "name": "日程提醒助手",
-      "description": "贴心日程管家：早安播报、习惯提醒、日程管理与提醒，全部推送交给 Maisaka 主动发起",
+      "description": "贴心日程管家：早安播报、习惯提醒、日程管理与提醒、Notion 数据库读写，推送交给 Maisaka 主动发起",
       "author": {
         "name": "OMSociety",
         "url": "https://github.com/OMSociety"
@@ -11056,7 +11056,7 @@
         "issues": "https://github.com/OMSociety/maibot_plugin_schedule_assistant/issues"
       },
       "host_application": {
-        "min_version": "1.4.5",
+        "min_version": "1.4.9",
         "max_version": "1.4.99"
       },
       "sdk": {
@@ -11792,9 +11792,9 @@
     "id": "ggsfly.stellasora-plugin",
     "manifest": {
       "manifest_version": 2,
-      "version": "1.5.2",
+      "version": "1.6.0",
       "name": "星塔旅人攻略查询",
-      "description": "星塔旅人（Stella Sora）攻略与排行榜插件：QQ 群中文提问返回一图流攻略原图（GameKee wiki / B站猫猫球，均授权转载，可按 [how] source 切换或双源同查，GameKee 附队伍码）；/st_bb・/st_fe 渲染当期联合讨伐/终焉绝响国服 Top100 图片榜单（名次不补零、分数完整对齐）；/st_update 强刷两榜并探查攻略源更新。数据源：GameKee + B站@铃儿的猫猫球 + ssleaderboard。",
+      "description": "星塔旅人（Stella Sora）攻略与排行榜插件（QQ 群/私聊）：how 返回一图流攻略原图（GameKee wiki / B站猫猫球，可切换或双源同查，GameKee 附队伍码）；WHAT 资料查询默认关闭，启用后由操作员 /st_update 独立建库，按问题返回带出处的 GameKee 客观文字证据；当期排行榜覆盖全部服务器（国服/日服/国际服/韩服/台服/全球总榜），提供 /st_bb・/st_fe 命令（可加区服参数）与自然语言工具 stellasora_leaderboard 两个入口，可发图或纯文字；操作员 /st_update 更新数据、/st_status 查看状态。数据源：GameKee + B站@铃儿的猫猫球 + ssleaderboard。",
       "author": {
         "name": "ggsfly",
         "url": "https://github.com/ggsfly"
@@ -11808,11 +11808,11 @@
       },
       "changelog": "CHANGELOG.md",
       "host_application": {
-        "min_version": "1.3.15",
+        "min_version": "1.4.4",
         "max_version": "1.4.99"
       },
       "sdk": {
-        "min_version": "2.16.0",
+        "min_version": "2.23.0",
         "max_version": "2.23.99"
       },
       "dependencies": [],
@@ -11827,7 +11827,10 @@
         "send.text",
         "send.forward",
         "render.html2png",
-        "chat.get_all_streams"
+        "chat.get_all_streams",
+        "component.enable",
+        "component.disable",
+        "llm.embed"
       ],
       "i18n": {
         "default_locale": "zh-CN",
@@ -22656,7 +22659,7 @@
       "manifest_version": 2,
       "id": "maibot-community.fgogacha",
       "plugin_type": "game",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "name": "FGO小助手",
       "description": "面向 FGO 国服的 QQ 助手，支持模拟抽卡、卡池与活动查询、素材来源、真实出率统计、羁绊挖矿计算及青铜果实兑换。",
       "author": {
