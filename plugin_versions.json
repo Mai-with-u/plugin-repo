@@ -72583,6 +72583,86 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.0",
+          "tag": "v1.5.0",
+          "commit": "43d1e311902273dee0eb410e1359d3017296b720",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-30T03:24:53Z",
+          "release_url": "https://github.com/Gulzar2000/maibot-fgo-assistant/releases/tag/v1.5.0",
+          "release_notes": "## 主要功能\n\n- 新增 QQ 群真实出率排行榜，可用 `/fgo rank` 或 `/fgo 排行榜` 查看。榜单显示累计至少 500 抽的群成员前十、排名变化和符合条件成员的平均出率。\n- 自动种树结果按群合并转发，每位兑换成功的成员一条，保留成员昵称和兑换结果。\n\n## 细节与修复\n\n- 哔哩安卓和 iOS 共用的游戏登录配置更新到 `2.129.1`。享游安卓使用 `2.129.0`。\n\n下载 **Source code (zip)**，解压至 MaiBot 插件目录并重新加载插件。首次安装请参阅 [安装说明](https://github.com/Gulzar2000/maibot-fgo-assistant/blob/v1.5.0/README.md)。便携绑定工具可由部署者使用自己的导入公钥构建。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-community.fgogacha",
+            "plugin_type": "game",
+            "version": "1.5.0",
+            "name": "FGO小助手",
+            "description": "面向 FGO 国服的 QQ 助手，支持模拟抽卡、卡池与活动查询、素材来源、真实出率统计、羁绊挖矿计算及青铜果实兑换。",
+            "author": {
+              "name": "Gulzar2000（维护；原作 kcn3388）",
+              "url": "https://github.com/Gulzar2000"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Gulzar2000/maibot-fgo-assistant",
+              "homepage": "https://github.com/Gulzar2000/maibot-fgo-assistant",
+              "documentation": "https://github.com/Gulzar2000/maibot-fgo-assistant/blob/main/README.md",
+              "issues": "https://github.com/Gulzar2000/maibot-fgo-assistant/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.5"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.23.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "beautifulsoup4",
+                "version_spec": ">=4.9.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=9.5.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.8.0"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=8.2,<9"
+              },
+              {
+                "type": "python_package",
+                "name": "cryptography",
+                "version_spec": ">=46"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "send.hybrid",
+              "config.get",
+              "api.call",
+              "chat.get_stream_by_user_id",
+              "chat.get_stream_by_group_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.4.1",
           "tag": "v1.4.1",
           "commit": "c37a33bb8b96d600589d005272a2b4c718eedbad",
