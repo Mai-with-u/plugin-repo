@@ -25904,6 +25904,79 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.3.1",
+          "tag": "v2.3.1",
+          "commit": "dfdbaeba348228f447edd815138439053f49c175",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-30T08:08:08Z",
+          "release_url": "https://github.com/OMSociety/maibot_plugin_schedule_assistant/releases/tag/v2.3.1",
+          "release_notes": "# v2.3.1\r\n\r\n## 中文\r\n\r\n### 修复\r\n\r\n- 状态属性的结构说明只列选项名；写入时若给的是状态分组名，提示会指出它是分组而不是选项\r\n- 插件不再创建标准库日志记录器，日志统一由宿主注入\r\n\r\n## English\r\n\r\n### Fixed\r\n\r\n- Status properties list option names only in the schema summary; writing a status group name now says it is a group, not an option\r\n- The plugin no longer creates standard-library loggers; logging goes through the host logger\r\n\r\n完整记录见 [CHANGELOG.md](https://github.com/OMSociety/maibot_plugin_schedule_assistant/blob/main/CHANGELOG.md)。\r\n\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "omsociety.schedule-assistant",
+            "version": "2.3.1",
+            "name": "日程提醒助手",
+            "description": "贴心日程管家：早安播报、习惯提醒、日程管理与提醒、Notion 数据库读写，推送交给 Maisaka 主动发起",
+            "author": {
+              "name": "OMSociety",
+              "url": "https://github.com/OMSociety"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/OMSociety/maibot_plugin_schedule_assistant",
+              "homepage": "https://github.com/OMSociety/maibot_plugin_schedule_assistant",
+              "documentation": "https://github.com/OMSociety/maibot_plugin_schedule_assistant#readme",
+              "issues": "https://github.com/OMSociety/maibot_plugin_schedule_assistant/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "apscheduler",
+                "version_spec": ">=3.10.0,<4.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.8.0"
+              },
+              {
+                "type": "python_package",
+                "name": "python-dateutil",
+                "version_spec": ">=2.8.0"
+              }
+            ],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "package"
+              }
+            },
+            "capabilities": [
+              "chat.get_stream_by_user_id",
+              "maisaka.proactive.trigger"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.0.1",
           "tag": "v2.0.1",
           "commit": "c4dfae202fcdfaf98ef3eff081a1dcd75b41b031",
