@@ -81299,6 +81299,100 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.bluemika111.maibot-matrix-adapter",
+      "manifest_id": "github.bluemika111.maibot-matrix-adapter",
+      "repositoryUrl": "https://github.com/bluemika111/maibot-matrix-adapter",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "tag": "v0.1.0",
+          "commit": "0236588ed7cdd348909c4b596b507fadfe544a2d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-20T12:23:14Z",
+          "release_url": "https://github.com/bluemika111/maibot-matrix-adapter/releases/tag/v0.1.0",
+          "release_notes": "首个版本：Matrix 双向消息网关\n\n- 用户名密码登录，设备 ID 持久化，加密库按设备隔离\n- 端到端加密（matrix-nio + vodozemac）：加密房间收发、加密媒体上传/下载解密\n- 入站：文本、图片、文件、语音、回复、@ 提及、邀请自动加入\n- 出站：文本、图片、文件、回复、@ 提及、转发拍平\n- 群聊/私聊区分与私聊房间自动创建\n- 房间号归一化（兼容不带 :server 的服务器）\n- Windows 存储路径补丁（nio 默认数据库名含 : 会触发 WinError 123）\n- 无法解密的加密消息自动 request_room_key 补取密钥",
+          "manifest": {
+            "manifest_version": 2,
+            "version": "0.1.0",
+            "name": "Matrix 适配器",
+            "description": "通过 Matrix Client-Server API 接入任意 Matrix 服务器，支持用户名密码登录、端到端加密与双向消息路由",
+            "author": {
+              "name": "bluemika111",
+              "url": "https://github.com/bluemika111"
+            },
+            "license": "GPL-v3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/bluemika111/maibot-matrix-adapter",
+              "homepage": "https://github.com/bluemika111/maibot-matrix-adapter",
+              "documentation": "https://github.com/bluemika111/maibot-matrix-adapter/blob/main/README.md",
+              "issues": "https://github.com/bluemika111/maibot-matrix-adapter/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.3.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "matrix-nio",
+                "version_spec": ">=0.26.0"
+              },
+              {
+                "type": "python_package",
+                "name": "vodozemac",
+                "version_spec": ">=0.9.0"
+              },
+              {
+                "type": "python_package",
+                "name": "peewee",
+                "version_spec": ">=3.14"
+              },
+              {
+                "type": "python_package",
+                "name": "cachetools",
+                "version_spec": ">=5.3"
+              },
+              {
+                "type": "python_package",
+                "name": "atomicwrites",
+                "version_spec": ">=1.4"
+              }
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "message-square",
+                "background": "#0DBD8B"
+              }
+            },
+            "capabilities": [
+              "gateway.send",
+              "gateway.receive",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "locales_path": "_locales",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "id": "github.bluemika111.maibot-matrix-adapter"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
