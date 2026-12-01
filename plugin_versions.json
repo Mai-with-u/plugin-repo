@@ -80108,6 +80108,78 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "a1mue4ay.ai-quiet-hours",
+      "manifest_id": "a1mue4ay.ai-quiet-hours",
+      "repositoryUrl": "https://github.com/A1muE4aY/maibot-ai-quiet-hours",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "a51160332b93bb0be33c9a5f2e81606e864f291c",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-24T08:17:19Z",
+          "release_url": "https://github.com/A1muE4aY/maibot-ai-quiet-hours/releases/tag/v1.0.0",
+          "release_notes": "## AI 时段静默守卫 v1.0.0 (`a1mue4ay.ai-quiet-hours`)\n\n适用于 **MaiBot v1.4.x**（`maibot-plugin-sdk >= 2.20.0`）的定时 AI 聊天与大模型能力管控插件，默认内置 **DeepSeek 峰时价格避峰策略**（工作日 `08:00–12:00` 与 `14:00–18:00` 自动静默）。\n\n### 主要功能\n- **多规则 AI 静默时段调度**：支持跨夜时段（次日凌晨自动继承前一日日期判定）、重叠规则合并与下次状态切换计算；默认配置已针对 DeepSeek 早/午高峰时段优化。\n- **中国法定节假日与调休补班识别**：内置 2025–2027 年国务院放假与调休表、1900–2100 农历与清明节气算法兜底、自动在线同步缓存及自定义节假日/工作日覆盖。\n- **时段开始/结束与拦截提示语**：支持模板变量渲染、全局默认与单规则独立覆盖文案、普通聊天拦截提示冷却与仅 @/私聊回复防刷屏。\n- **大模型插件检查与阻断**：结合运行时组件注册表、`_manifest.json` 能力声明与 Python AST 源码静态分析自动识别依赖大模型的插件并阻断，同时完整保留非大模型指令与基础监听功能。\n- **豁免名单与 WebUI 控制台**：支持豁免群聊、豁免用户（适配 WebUI 目标选择器）与豁免平台，提供首页卡片与声明式控制台页面。\n\n### 安装方式\n1. 下载下方附件 **`ai_quiet_hours-v1.0.0.zip`**，在 MaiBot WebUI 插件管理页通过 ZIP 上传安装（或解压至 `MaiBot/plugins/ai_quiet_hours/`）。\n2. Linux 环境请确保运行用户对插件目录拥有读写权限（详见 [故障排查文档](https://github.com/A1muE4aY/maibot-ai-quiet-hours/blob/main/docs/TROUBLESHOOTING.md)）：\n   ```bash\n   sudo chown -R admin:admin /home/admin/MaiBot/plugins/ai_quiet_hours\n   chmod -R u+rwX /home/admin/MaiBot/plugins/ai_quiet_hours\n   ```\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "a1mue4ay.ai-quiet-hours",
+            "version": "1.0.0",
+            "name": "AI 时段静默守卫",
+            "plugin_type": "automation",
+            "description": "在指定时段自动关闭 AI 聊天与大模型能力（可用于避开 DeepSeek 等模型峰时价格，支持中国法定节假日与调休补班识别），支持时段开始/结束提示语、群聊与用户豁免，保留非大模型功能并自动检测阻断依赖大模型的插件。",
+            "author": {
+              "name": "A1muE4aY",
+              "url": "https://github.com/A1muE4aY"
+            },
+            "license": "GPL-v3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/A1muE4aY/maibot-ai-quiet-hours",
+              "homepage": "https://github.com/A1muE4aY/maibot-ai-quiet-hours",
+              "documentation": "https://github.com/A1muE4aY/maibot-ai-quiet-hours/tree/main/docs",
+              "issues": "https://github.com/A1muE4aY/maibot-ai-quiet-hours/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.50.99"
+            },
+            "dependencies": [],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "moon",
+                "background": "#1E293B"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "chat.get_all_streams",
+              "component.get_all_plugins",
+              "component.enable",
+              "component.disable",
+              "config.get",
+              "runtime.set_status_badges"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
