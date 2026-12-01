@@ -80684,6 +80684,66 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.mhydps-dps",
+      "manifest_id": "local.mhydps-dps",
+      "repositoryUrl": "https://github.com/gsxiaoxiao/maibot_plugin_mhydps_dps",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "9639c72cfd93e7aacbf894dfe2db28e37355fe45",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-29T23:54:32Z",
+          "release_url": "https://github.com/gsxiaoxiao/maibot_plugin_mhydps_dps/releases/tag/v1.0.0",
+          "release_notes": "## 原神 DPS 榜单查询插件 v1.0.0\r\n\r\n首个正式发布版本，适用于 MaiBot（麦麦）1.4.x。\r\n\r\n- 支持 DPS 排名、配队、金数及命座筛选。\r\n- 支持麦麦 AI 自主调用查询。\r\n- 支持 `/dps` 固定指令。\r\n- 支持 QQ 原生合并转发，避免群聊刷屏。\r\n- 默认每3小时后台同步一次。\r\n- 普通指令和 AI 查询均使用本地缓存，不会反复请求网站。\r\n- 内置管理员白名单、网络限流及异常缓存保护机制。\r\n\r\n安装后发送 `/dps 帮助` 即可查看使用方法。\r\n\r\n数据来源：https://www.mhydps.cn/\r\n\r\n特别鸣谢：木村拓冶（网站作者）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.mhydps-dps",
+            "version": "1.0.0",
+            "name": "原神 DPS 榜单查询",
+            "description": "支持原神队伍DPS排名、金数筛选、角色命座查询及AI自主分析。默认每3小时同步，本地缓存查询，支持QQ合并转发。特别鸣谢：木村拓冶。",
+            "author": {
+              "name": "gsxiaoxiao",
+              "url": "https://github.com/gsxiaoxiao"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/gsxiaoxiao/maibot_plugin_mhydps_dps"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.22.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9.0,<4"
+              }
+            ],
+            "changelog": "CHANGELOG.md",
+            "plugin_type": "tool",
+            "capabilities": [
+              "send.text",
+              "send.forward",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
