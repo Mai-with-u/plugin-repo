@@ -80563,6 +80563,69 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.yunshanluan0714.social-intuition",
+      "manifest_id": "github.yunshanluan0714.social-intuition",
+      "repositoryUrl": "https://github.com/yunshanluan0714/maibot-social-intuition",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "commit": "c45bb2628fbca24acf56fbfd46763e46734260ef",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-26T07:25:11Z",
+          "release_url": "https://github.com/yunshanluan0714/maibot-social-intuition/releases/tag/v1.0.1",
+          "release_notes": "### 修复内容\n- **手工近况身份对齐**：手动登记近况时解析并绑定当事人真实平台 `user_id`，确保到期冒泡时可准确触发问候，历史手工记录启动时自动安全迁移。\n- **跨适配器兼容**：通过 `ctx.api.list()` 动态探测群成员列表 API，适配器不可用时自动回退至本地 `member_presence` 成员记录。\n- **群范围校验**：工具读写、Planner 注入与后台处理均在执行前重检最新黑白名单配置。\n- **权限声明**：`_manifest.json` 补齐 `api.call`、`api.list` 能力声明，新增 SDK 集成回归测试（9/9 通过）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.yunshanluan0714.social-intuition",
+            "version": "1.0.1",
+            "plugin_type": "extension",
+            "name": "熟人社交直觉套件",
+            "description": "常态零存在感静默感知、零主动刷屏的三大熟人社交直觉：生活近况到点自然追问、跨周/跨月既视感翻旧账、以及失踪半月以上老熟人冒泡自然感应；支持启动历史回填与单群物理隔离。",
+            "author": {
+              "name": "yunshanluan0714",
+              "url": "https://github.com/yunshanluan0714"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/yunshanluan0714/maibot-social-intuition",
+              "homepage": "https://github.com/yunshanluan0714/maibot-social-intuition",
+              "documentation": "https://github.com/yunshanluan0714/maibot-social-intuition/blob/main/README.md",
+              "issues": "https://github.com/yunshanluan0714/maibot-social-intuition/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "api.call",
+              "api.list",
+              "chat.get_all_streams",
+              "config.get",
+              "llm.embed",
+              "llm.generate",
+              "message.get_by_time_in_chat"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
