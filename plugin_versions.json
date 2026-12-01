@@ -80954,6 +80954,75 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.yunshanluan0714.qq-sticker",
+      "manifest_id": "github.yunshanluan0714.qq-sticker",
+      "repositoryUrl": "https://github.com/yunshanluan0714/maibot-qq-sticker",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "commit": "cfd2249342f42b6ce7ad45825eafe2d56a36c939",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-26T07:36:02Z",
+          "release_url": "https://github.com/yunshanluan0714/maibot-qq-sticker/releases/tag/v1.0.1",
+          "release_notes": "### 修复内容\n- **会话归属校验**：入站图片缓存和 `get_msg` 适配器回退均绑定当前 QQ 会话校验，防止跨群或跨私聊收藏其他会话的图片。\n- **拉取注册失败重试与退避**：首次本地注册失败后允许下一轮立即重试；连续失败自动进入持久指数退避（30 分钟 / 6 小时 / 7 天），避免永久失败项每轮重复消耗 VLM。\n- **路径解析与能力声明**：修复公开版动态表情路径解析签名并补齐 `chat.get_all_streams` 能力声明（23/23 测试通过）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.yunshanluan0714.qq-sticker",
+            "version": "1.0.1",
+            "plugin_type": "extension",
+            "name": "QQ收藏表情与互动增强",
+            "description": "打通 QQ 账号原生「收藏的表情」与麦麦表情包库的双向同步、标签备注写回与常用置顶，并提供主动收藏聊天表情包/梗图的工具。",
+            "author": {
+              "name": "yunshanluan0714",
+              "url": "https://github.com/yunshanluan0714"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/yunshanluan0714/maibot-qq-sticker",
+              "homepage": "https://github.com/yunshanluan0714/maibot-qq-sticker",
+              "documentation": "https://github.com/yunshanluan0714/maibot-qq-sticker/blob/main/README.md",
+              "issues": "https://github.com/yunshanluan0714/maibot-qq-sticker/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "api.call",
+              "chat.get_all_streams",
+              "emoji.delete",
+              "emoji.get_all",
+              "emoji.get_by_description",
+              "emoji.get_count",
+              "emoji.get_emotions",
+              "emoji.get_info",
+              "emoji.get_random",
+              "emoji.register",
+              "message.get_by_id",
+              "send.emoji",
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
