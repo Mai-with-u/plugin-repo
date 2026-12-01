@@ -80815,6 +80815,76 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.arkmaster.arknights-master",
+      "manifest_id": "github.arkmaster.arknights-master",
+      "repositoryUrl": "https://github.com/nashor0720/maimai-arknights-master",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "2.6.3",
+          "tag": "v2.6.3",
+          "commit": "2bd7ee696c44ee8e2d6665d5fdade80e86b28f67",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-30T16:45:23Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.3",
+          "release_notes": "## 憧憬成为明日方舟糕手 v2.6.3\n\n### 稳定性与防误触修复\n- **消除冷启动阻塞风险**：将名称索引（`_cache_names`）统一调整为异步线程池加载（`_ensure_names`）并增加加锁与断网重试冷却，避免冷缓存或弱网下阻塞宿主事件循环。\n- **彻底修复自然语言刷材料误触**：修复「今天掉率感人」「去哪里刷存在感」等日常聊天误触发材料查询并回复「没找到材料」的问题；冷缓存兜底路径支持静默忽略。\n- **完善同名首领识别与消歧**：自动兼容 PRTS 带 `(敌方)` / `(敌人)` 后缀的同名首领（如「泥岩(敌方)」「塔露拉(敌方)」「弑君者(敌方)」），现在询问「泥岩的机制是什么」「塔露拉的机制是什么」或 `/ark 敌人 泥岩` 均可准确命中首领而非普通小怪。\n- **收紧模组与英文/常见名词边界**：\n  - 模组单字定位（`1模`/`x模`/`a模`）排除 `模式` / `模拟` / `模型` / `模板` 等日常词汇；\n  - 纯英文代号匹配增加单词边界校验，并对日常同形二字敌人名（如「文档」）增加语境校验；\n  - `@Tool` 入口优先从当次调用上下文提取会话与用户信息，降低高并发串话风险。\n- **缓存与跨平台健壮性**：\n  - `Prts.all_enemies()` 分页拉取中途网络中断时不再将半截列表写入 7 天磁盘缓存；\n  - `FontLibrary._fallback_cjk()` 改为递归扫描子目录（`os.walk`），提升 Linux / Docker 环境下的中文字体自动发现能力。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.3",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒，自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
