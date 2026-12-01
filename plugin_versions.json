@@ -81240,6 +81240,65 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.yunshanluan0714.social-shield",
+      "manifest_id": "github.yunshanluan0714.social-shield",
+      "repositoryUrl": "https://github.com/yunshanluan0714/maibot-social-shield",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "2.0.1",
+          "tag": "v2.0.1",
+          "commit": "51c3698f45541267d850b7c3ffcba22b5fee4b5b",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-26T07:31:27Z",
+          "release_url": "https://github.com/yunshanluan0714/maibot-social-shield/releases/tag/v2.0.1",
+          "release_notes": "### 修复内容\n- **适配 MaiBot 1.4.8 Planner 快照格式**：同时兼容 `tool_call[\"args\"]`（1.4.8）与旧版 `tool_call[\"arguments\"]`，确保群聊调用 `query_memory` 时强制锁定 `respect_filter=True`。\n- **未知会话默认收紧**：尚未确认属于私聊的会话不再跳过记忆隔离防火墙，并避免不完整的出站事件覆写已有群聊会话类型。\n- **测试补齐**：新增 MaiBot SDK Planner 钩子集成测试（6/6 通过）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.yunshanluan0714.social-shield",
+            "version": "2.0.1",
+            "plugin_type": "management",
+            "name": "OOC 熔断、防 Bot 互搏与单群风控防火墙",
+            "description": "面向原生 MaiBot 的轻量硬风控插件（常态 0 Prompt 干扰）：提供 OOC 客服腔/复读熔断、双 Bot 无限互搏冷却、单群出站文本与图片限流、自定义敏感词/正则拦截，以及零补丁群聊 query_memory 跨群记忆隔离防火墙。",
+            "author": {
+              "name": "yunshanluan0714",
+              "url": "https://github.com/yunshanluan0714"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/yunshanluan0714/maibot-social-shield",
+              "homepage": "https://github.com/yunshanluan0714/maibot-social-shield",
+              "documentation": "https://github.com/yunshanluan0714/maibot-social-shield/blob/main/README.md",
+              "issues": "https://github.com/yunshanluan0714/maibot-social-shield/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
