@@ -81023,6 +81023,79 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.nethielchou.mai-wardrobe",
+      "manifest_id": "github.nethielchou.mai-wardrobe",
+      "repositoryUrl": "https://github.com/NethielChou/maibot-wardrobe",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.3.0",
+          "tag": "v0.3.0",
+          "commit": "55f2605d724142735161331d36211ac33aceebc4",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-28T06:39:33Z",
+          "release_url": "https://github.com/NethielChou/maibot-wardrobe/releases/tag/v0.3.0",
+          "release_notes": "﻿## 麦麦衣橱，换装大作战 v0.3.0\n\n给麦麦一座自己的衣柜。她按**自己的人设**、当天天气和场合，自己决定今天穿什么、戴什么、带什么，连发型和妆容一起吃。\n\n### 本版新增\n\n- **槽位 15 → 19**：`intimate`（私密穿戴物）/ `implant`（赛博义体·魔导核心）/ `cosmetics`（化妆品）/ `perfume`（香水）\n- **每日妆造 2 → 4 字段**：新增 `hair_color`（发色）、`scent`（香型）\n- **卡片视觉重构**：分层自适应版式、今日配色条、零图片 CSS 织物材质、retro/soft 双主题差异化\n- **自然聊天中主动晒穿搭**：`wardrobe_today` 按上下文判断是否该发图\n\n### 本版修复\n\n- 主搭互斥判定错误：「全身装 + 只有上衣」等四种半套组合曾静默通过校验\n- 群聊泄漏隐私品名：受限渠道下「为什么这么搭」仍可能写出贴身物名字\n- 换装权限不一致：`/衣橱 换` 曾未校验管理员，与写工具判定割裂\n- 材质误判：「纱巾」被画成蕾丝、「橡皮筋」被画成皮革\n- Hero 双中点：「杭州 · · · 冬 晴」\n\n### 兼容性\n\n- MaiBot Host 1.3.13 ~ 1.4.99\n- maibot-plugin-sdk 2.21.0 ~ 2.23.99\n- 无第三方 Python 依赖\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.nethielchou.mai-wardrobe",
+            "version": "0.3.0",
+            "plugin_type": "game",
+            "name": "麦麦衣橱，换装大作战",
+            "description": "给麦麦一座自己的衣柜：她按人设、天气和场合自己决定穿什么、戴什么、带什么，连发型和妆容一起搭；穿过的会记下来，也能自己买新的、丢掉旧的；管理员可以干涉。",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "shirt",
+                "background": "#C24D24"
+              }
+            },
+            "author": {
+              "name": "NethielChou",
+              "url": "https://github.com/NethielChou"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/NethielChou/maibot-wardrobe",
+              "homepage": "https://github.com/NethielChou/maibot-wardrobe",
+              "documentation": "https://github.com/NethielChou/maibot-wardrobe/blob/main/README.md",
+              "issues": "https://github.com/NethielChou/maibot-wardrobe/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.13",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "llm.generate",
+              "config.get",
+              "render.html2png",
+              "message.get_recent",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
