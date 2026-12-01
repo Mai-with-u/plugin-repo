@@ -80057,6 +80057,57 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.orge-8.endfield-theme",
+      "manifest_id": "github.orge-8.endfield-theme",
+      "repositoryUrl": "https://github.com/orge-8/endfield-theme",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.5.5",
+          "tag": "v0.5.5",
+          "commit": "5379a8c076b08369d9dea729670a4d6cb1cf5789",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-28T08:44:07Z",
+          "release_url": "https://github.com/orge-8/endfield-theme/releases/tag/v0.5.5",
+          "release_notes": "在 MaiBot 1.4.8 / dashboard 1.10.8 / SDK 2.23.0 的真机实例上复核后累积的 5 轮修正。\n\n## 0.5.1 修复：响应式规则其实一直没生效\n\n`et_stylegate.gate_css` 把「前置注释 + `@media`」整段当成选择器，拼出\n`html:not(...) @media{...}` 这种非法 CSS，浏览器整块丢弃。全文件 6 处受影响——\n移动端适配、减少动效、触屏去悬停自 0.4.x 起都没有真正生效。\n现在判断 at-rule 前先剥离前导注释，输出仍保留注释。\n\n## 0.5.1 统计页读数不再被截断\n\n统计页 KPI 是四列网格，宿主对该元素写了 `text-overflow: ellipsis`；\n0.5.0 放大到 2.75rem 后 `¥0.65` 被截成 `¥0....`。改回宿主 1.75rem，\n放大只保留在首屏宽容器（`@container board (min-width: 56rem)`）内。\n\n## 0.5.2 深色两处强调色冲突\n\n- 配置页下拉：「外层 outline 按钮铺黄 + 内层 Radix menuitem 铺深底」叠成黄底黑块，\n  改为内层透明、颜色继承。\n- 插件市场榜单/已安装徽章由宿主写死橙色，收回强调色与墨底两档。\n\n## 0.5.3 加载指示重做\n\n路由加载的三点原本被 `[role=status]` 的提示条规则当成 toast，套了「深底 + 4px 竖旗」，\n加上 `.animate-bounce` 被统一停表，实际是「三个静止方块 + 一条黑框」。\n改为设备自检指示灯：摘掉外框、720ms `steps(1,end)` 三档硬切、浅墨深黄、下方 1px 基线。\n\n## 0.5.4 / 0.5.5 卡片切角与徽章\n\n- 徽章跨在卡片上边框，被 `clip-path` 裁掉一半；收回卡片内并留出顶部空间。\n- 切角改用「同色三角遮罩 + 斜边 1px 线」，不再像被啃掉一角；\n  也不再连子元素一起裁。\n\n## 验证\n\n- pytest 76 passed，含门控注释回归、字号上限、窄屏收代号、下拉单层底色、切角描边等\n- 反向验证逐条改回旧实现均失败\n- 交付门禁 PASS 3 / SKIP 0 / FAIL 0\n- 真机 1440 浅色/深色 + 390 手机三种视口无横向溢出\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.orge-8.endfield-theme",
+            "version": "0.5.5",
+            "name": "endfield-theme",
+            "description": "终末地风格 WebUI 主题：注入式设计语言覆盖，六维外观可配置，官方风格让位，操作反馈动效",
+            "author": {
+              "name": "orge-8",
+              "url": "https://github.com/orge-8"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/orge-8/endfield-theme"
+            },
+            "host_application": {
+              "min_version": "1.4.2",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "declarative_basic"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "extension"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
