@@ -80357,6 +80357,69 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.yunshanluan0714.living-rhythm",
+      "manifest_id": "github.yunshanluan0714.living-rhythm",
+      "repositoryUrl": "https://github.com/yunshanluan0714/maibot-living-rhythm",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "2.0.1",
+          "tag": "v2.0.1",
+          "commit": "6316d80e3159c092e5bedb543919a0be3c5cd0ad",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-26T07:24:59Z",
+          "release_url": "https://github.com/yunshanluan0714/maibot-living-rhythm/releases/tag/v2.0.1",
+          "release_notes": "### 修复内容\n- **网页摘要安全加固**：逐跳校验 HTTP 重定向目标的公网可达性，并绑定已校验数字 IP 直接建连，防止跳转内网与 DNS 重绑定风险。\n- **夜间静音频率可靠恢复**：静音前通过 `frequency.get_adjust` 保存各群原始频率调节值；醒来或中途关闭自动调频时立即恢复原值，单群恢复失败保留至下一轮自动重试。\n- **权限与测试**：`_manifest.json` 补齐 `frequency.get_adjust` 能力声明，新增 3 项跳转与频率恢复测试（7/7 通过）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.yunshanluan0714.living-rhythm",
+            "version": "2.0.1",
+            "plugin_type": "extension",
+            "name": "作息状态、QQ 轻互动与网页链接摘要",
+            "description": "面向原生 MaiBot 的零补丁轻量拟人插件（常态 0 Prompt 干扰）：昼夜时段联动 QQ 在线状态与深夜硬静默、私聊正在输入状态、清醒时段拍一拍自动回戳，以及带 SSRF 校验的非视频网页链接自动摘要。",
+            "author": {
+              "name": "yunshanluan0714",
+              "url": "https://github.com/yunshanluan0714"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/yunshanluan0714/maibot-living-rhythm",
+              "homepage": "https://github.com/yunshanluan0714/maibot-living-rhythm",
+              "documentation": "https://github.com/yunshanluan0714/maibot-living-rhythm/blob/main/README.md",
+              "issues": "https://github.com/yunshanluan0714/maibot-living-rhythm/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "api.call",
+              "api.list",
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "config.get",
+              "frequency.get_adjust",
+              "frequency.set_adjust"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
