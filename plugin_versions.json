@@ -25904,6 +25904,79 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.4.0",
+          "tag": "v2.4.0",
+          "commit": "0729c246a570d966741a30f9ff8c1744b7923942",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-01T23:17:14Z",
+          "release_url": "https://github.com/OMSociety/maibot_plugin_schedule_assistant/releases/tag/v2.4.0",
+          "release_notes": "### 修复\n\n- 九个工具的描述只写在模型可见的字段里，参数说明并入参数表；此前写在宿主不读取字段里的说明与「仅在插件配置的 user_ids 会话中可用」到不了模型，Notion 工具的描述现在完整交代参数、过滤写法与只读属性限制\n- 日程提醒的提前量可以填 `0`：从开始时刻起一个扫描间隔内扫到就发，文案统一为「即将开始」，不再报剩余分钟数\n- 扫描间隔的说明改为它实际的两种作用：提前提醒时决定提醒最多迟到多久，到点提醒时决定开始后多久还补发\n\n### Fixed\n\n- All nine tool descriptions now live only in the field the model reads, with parameter notes folded into the parameter table; the notes and the \"only in the user_ids sessions configured by the plugin\" line that were written to fields the host does not read never reached the model. The Notion tools now spell out their parameters, filter syntax and read-only property limits in full\n- The schedule reminder advance can be `0`: a reminder fires on the first scan within one scan interval after the start, and always reads \"即将开始\" instead of a remaining-minutes count\n- The scan interval note now states both of its real effects: how late an advance reminder can arrive, and how long after the start an at-start reminder is still sent\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "omsociety.schedule-assistant",
+            "version": "2.4.0",
+            "name": "日程提醒助手",
+            "description": "贴心日程管家：早安播报、习惯提醒、日程管理与提醒、Notion 数据库读写，推送交给 Maisaka 主动发起",
+            "author": {
+              "name": "OMSociety",
+              "url": "https://github.com/OMSociety"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/OMSociety/maibot_plugin_schedule_assistant",
+              "homepage": "https://github.com/OMSociety/maibot_plugin_schedule_assistant",
+              "documentation": "https://github.com/OMSociety/maibot_plugin_schedule_assistant#readme",
+              "issues": "https://github.com/OMSociety/maibot_plugin_schedule_assistant/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "apscheduler",
+                "version_spec": ">=3.10.0,<4.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.8.0"
+              },
+              {
+                "type": "python_package",
+                "name": "python-dateutil",
+                "version_spec": ">=2.8.0"
+              }
+            ],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "package"
+              }
+            },
+            "capabilities": [
+              "chat.get_stream_by_user_id",
+              "maisaka.proactive.trigger"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.3.1",
           "tag": "v2.3.1",
           "commit": "dfdbaeba348228f447edd815138439053f49c175",
