@@ -80242,6 +80242,53 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.5.6",
+          "tag": "v0.5.6",
+          "commit": "902c60c2d81a83bfa75907d5e2f25c17e8a572c6",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T02:18:31Z",
+          "release_url": "https://github.com/orge-8/endfield-theme/releases/tag/v0.5.6",
+          "release_notes": "## 0.5.6\n\n### 插件名改中文\n- `_manifest.json` 的 `name` 改为 **终末地主题**；`id` 仍为 `github.orge-8.endfield-theme`（不变）。\n\n### 真机返工（五轮）\n- 悬停不再抢戏：logo 不画环；日历表格关掉「记录行」位移与左色条；配置分区下拉的滑动高亮层（宿主 `data-modern-glide-highlight`）关掉。\n- 配置分区下拉：整行悬停换强调色，行内图标/文字统一取 `--ef-on-accent`（恒 `#161616`）。\n- 黄底前景全面改用 `--ef-on-accent`，修掉深色下白图标压黄底（导航当前项、选中会话行、学习页状态灯、选中行左墨条）。\n- 图表：浅色数据色改墨阶（`--color-chart-1..5` 不再回落到强调色），悬停光标带保持 12% 淡色，图例 10px 色块补 1px 墨边。\n- 命令栏恒深：侧栏 ghost 悬停底色写死 `#3A3A3A`；品牌标记收成三格墨白竖条。\n- 基础按钮不再声明 `position`，修掉输入框清空按钮掉到框外（包裹层 36→65px）。\n\n### 文件拆分（只改组织，不改行为）\n- `theme/endfield-theme.css`（103 KB）→ `theme/parts/` 10 个分节文件，按文件名顺序拼接；拼接结果与拆分前逐字节一致（103,578 字节），注入后 `index.html` 仍 166,714 字节。\n- `tests/test_endfield_theme.py`（100 KB）→ `conftest.py` + `_util.py` + 11 个按主题拆分的 `test_*.py`；新增 `tests/test_css_parts.py` 校验分节唯一、有序、每份 <20 KB、拼接完整。\n- 仓库纳入 `.githooks/pre-commit`（单文件 20 KB 体积门禁）。\n\n### 验证\n- `pytest 96 passed`；门禁 `check_plugin PASS 37 / smoke OK / pytest 96`；pre-commit 实跑通过。\n- 本机 1.4.8 真机复核：深浅两套、1500/768/430 三档宽度。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.orge-8.endfield-theme",
+            "version": "0.5.6",
+            "name": "终末地主题",
+            "description": "终末地风格 WebUI 主题：注入式设计语言覆盖，六维外观可配置，官方风格让位，操作反馈动效",
+            "author": {
+              "name": "orge-8",
+              "url": "https://github.com/orge-8"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/orge-8/endfield-theme"
+            },
+            "host_application": {
+              "min_version": "1.4.2",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "declarative_basic"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.svg"
+              }
+            },
+            "plugin_type": "extension"
+          }
+        },
+        {
           "version": "0.5.5",
           "tag": "v0.5.5",
           "commit": "5379a8c076b08369d9dea729670a4d6cb1cf5789",
