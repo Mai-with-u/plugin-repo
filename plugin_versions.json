@@ -26383,6 +26383,78 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.2.1",
+          "tag": "v1.2.1",
+          "commit": "6df022614bdadcfc9630e10e2089e5154162e5cc",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-01T23:17:31Z",
+          "release_url": "https://github.com/OMSociety/maibot_plugin_bilicaption/releases/tag/v1.2.1",
+          "release_notes": "### 变更\n\n- 字幕缓存的默认有效期与容量集中到 `SubtitleCache.TTL_SECONDS` 与 `SubtitleCache.MAX_ENTRIES`，实例化改为无参构造；实际取值仍由 `cache.ttl_seconds` 与 `cache.max_entries` 在启动时写入。\n- README 按现行规范重组：删去核心特性表与常见问题，要点并入简介、快速开始、配置项说明与工具说明；补充登录失效的处理提示。\n\n### Changed\n\n- Cache defaults now live in `SubtitleCache.TTL_SECONDS` and `SubtitleCache.MAX_ENTRIES`, and the cache is constructed without arguments; the effective values are still written from `cache.ttl_seconds` and `cache.max_entries` at startup.\n- README restructured to the current layout: the feature table and FAQ are gone, with their substance folded into the intro, quick start, option tables and tool notes; added a note on recovering from an expired login.\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "omsociety.bilicaption",
+            "version": "1.2.1",
+            "name": "B站视频字幕解读",
+            "description": "提供 bili_view 工具：按 BV 号、av 号、视频链接或短链读取 B 站视频字幕，供 bot 理解与总结视频内容；登录凭据通过配置页扫码获得",
+            "author": {
+              "name": "OMSociety",
+              "url": "https://github.com/OMSociety"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/OMSociety/maibot_plugin_bilicaption"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": ">=16.0.0,<18.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.8.0"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=7.4"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10.0.0"
+              }
+            ],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "package"
+              }
+            },
+            "capabilities": [],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.2.0",
           "tag": "v1.2.0",
           "commit": "31dafed5325e19bf25aed6a17b0aed74401e3988",
