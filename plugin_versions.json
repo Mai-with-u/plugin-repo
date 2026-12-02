@@ -82465,6 +82465,76 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.reply-model-router",
+      "manifest_id": "local.reply-model-router",
+      "repositoryUrl": "https://github.com/SmallYii/maibot-reply-model-router",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.2.1",
+          "tag": "v1.2.1",
+          "commit": "3b212a8d302c7d5c5905a8702ffb62f32a966bc2",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T04:12:17Z",
+          "release_url": "https://github.com/SmallYii/maibot-reply-model-router/releases/tag/v1.2.1",
+          "release_notes": "## 1.2.1\r\n\r\n- 新增模型时不再需要重启 MaiBot：WebUI 每次打开配置页（以及每次保存校验）都会对比 `model_catalog.toml` 的路径、修改时间与大小，变化时立即重建模型下拉选项。\r\n- 新增模型后重新打开配置页即可在「群聊路由 / 私聊路由 / 兜底与熔断」的下拉里看到它，选完直接保存即可生效。\r\n- 「模型目录」诊断项改为动态读取，刷新后显示当前实际使用的文件路径。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.reply-model-router",
+            "version": "1.2.1",
+            "name": "群聊/私聊回复模型路由",
+            "description": "按群聊、私聊或指定会话为 replyer 选择不同模型，并可为严格模型合并多条 system 消息；不修改 MaiBot 核心代码。",
+            "author": {
+              "name": "SmallYii",
+              "url": "https://github.com/SmallYii"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/SmallYii/maibot-reply-model-router",
+              "issues": "https://github.com/SmallYii/maibot-reply-model-router/issues",
+              "documentation": "https://github.com/SmallYii/maibot-reply-model-router#readme"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [],
+            "plugin_type": "extension",
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": [
+        {
+          "tag": "v1.0.5",
+          "version": "1.0.5",
+          "error": "Tag 与 manifest.version 不一致"
+        },
+        {
+          "tag": "v1.0.4",
+          "version": "1.0.4",
+          "error": "Tag 与 manifest.version 不一致"
+        },
+        {
+          "tag": "v1.0.3",
+          "version": "1.0.3",
+          "error": "仓库根目录不能包含 config.toml"
+        }
+      ]
     }
   ]
 }
