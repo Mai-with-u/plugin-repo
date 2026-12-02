@@ -80867,6 +80867,57 @@
               ]
             }
           }
+        },
+        {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "commit": "9937e69e436322d22318b47e2f8cd3b1c08034c1",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-26T03:34:31Z",
+          "release_url": "https://github.com/yunshanluan0714/maibot-flag-boomerang/releases/tag/v1.1.0",
+          "release_notes": "## 首发亮点\n- 两级低成本高精度静默捕获（早睡誓言、戒氪毒誓、限时 Flag、毒奶狠话），常态 0 Prompt 干扰\n- 三种回旋镖触发：早睡超时抓现行（深夜静默期暂存白天清算）、真香关键词复核、定时到期验收\n- 内置离谱打脸评分与可选宿主补丁 `patches/apply_memory_ingest_cap_patch.py`，支持将高戏剧性打脸名场面幂等写入 MaiBot 原生长期记忆与向量库（未打补丁时自动静默跳过，SQLite 功能 100% 独立可用）\n- 严格按单群物理隔离，内置自然语言查询与销账管理工具\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.yunshanluan0714.flag-boomerang",
+            "version": "1.1.0",
+            "plugin_type": "extension",
+            "name": "群聊 Flag 回旋镖追踪器",
+            "description": "静默捕获群内立Flag、早睡誓言、戒氪毒誓与放狠话，在熬夜破戒、打脸或到期时自动递出回旋镖；常态零Prompt打扰，严格单群隔离，并尊重深夜静默。",
+            "author": {
+              "name": "yunshanluan0714",
+              "url": "https://github.com/yunshanluan0714"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/yunshanluan0714/maibot-flag-boomerang",
+              "homepage": "https://github.com/yunshanluan0714/maibot-flag-boomerang",
+              "documentation": "https://github.com/yunshanluan0714/maibot-flag-boomerang/blob/main/README.md",
+              "issues": "https://github.com/yunshanluan0714/maibot-flag-boomerang/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "chat.get_all_streams",
+              "config.get",
+              "llm.generate",
+              "maisaka.proactive.trigger",
+              "memory.ingest_text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
         }
       ],
       "ignored_tags": [],
