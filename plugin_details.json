@@ -11041,7 +11041,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "omsociety.schedule-assistant",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "name": "日程提醒助手",
       "description": "贴心日程管家：早安播报、习惯提醒、日程管理与提醒、Notion 数据库读写，推送交给 Maisaka 主动发起",
       "author": {
@@ -11110,7 +11110,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "omsociety.bilicaption",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "name": "B站视频字幕解读",
       "description": "提供 bili_view 工具：按 BV 号、av 号、视频链接或短链读取 B 站视频字幕，供 bot 理解与总结视频内容；登录凭据通过配置页扫码获得",
       "author": {
@@ -22375,9 +22375,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.ling-cay.cayrememberyou",
-      "version": "3.9.0",
+      "version": "3.12.0",
       "name": "CAYRememberYou（跨群记忆）",
-      "description": "让麦麦记得你在其他群聊里说过的话，并在合适时机自然提起。默认纯本地关键词检索，不消耗任何 Token；向量语义为可选开关，开启后才会产生 embedding 费用。",
+      "description": "跨群记忆：检索其他群聊里说过的话并自然提及；可读取 QQ 空间好友动态与指定人的空间（通过 Maizone）。默认纯本地关键词检索，不消耗任何 Token；空间与向量语义均为可选开关。",
       "author": {
         "name": "LING",
         "url": "https://github.com/Ling-CAY"
@@ -22393,13 +22393,30 @@
       },
       "sdk": {
         "min_version": "2.9.0",
-        "max_version": "2.21.99"
+        "max_version": "2.23.99"
       },
-      "dependencies": [],
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "httpx",
+          "version_spec": ">=0.0.1"
+        },
+        {
+          "type": "python_package",
+          "name": "json5",
+          "version_spec": ">=0.0.1"
+        },
+        {
+          "type": "python_package",
+          "name": "bs4",
+          "version_spec": ">=0.0.1"
+        }
+      ],
       "plugin_type": "data",
       "capabilities": [
         "send.text",
-        "llm.embed"
+        "llm.embed",
+        "api.call"
       ],
       "i18n": {
         "default_locale": "zh-CN",
@@ -22986,7 +23003,7 @@
       "manifest_version": 2,
       "id": "maibot-body-emulator",
       "name": "麦麦身体",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "description": "让麦麦有一副真实运转的身体：心血管、呼吸、代谢、肾脏、内分泌、体温、消化道、血液与免疫连续仿真，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯，支持与 麦生活/麦织 联动，仿真引擎不消耗token。",
       "author": {
         "name": "Evil双子",
@@ -23995,7 +24012,7 @@
       "manifest_version": 2,
       "id": "github.gyyxjsj.polite-silence",
       "name": "礼貌性沉默",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "让 AI 通过 ignore_qq_user 工具主动沉默骚扰者：插件在设定时长内忽略指定 QQ 用户的消息，支持全局或单聊天流作用域、白名单与本地持久化。",
       "author": {
         "name": "GYyxjsj",
@@ -24011,7 +24028,7 @@
       "changelog": "CHANGELOG.md",
       "host_application": {
         "min_version": "1.3.0",
-        "max_version": "1.3.99"
+        "max_version": "1.4.99"
       },
       "sdk": {
         "min_version": "2.6.0",
@@ -24045,7 +24062,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.gyyxjsj.weknora-qa",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "name": "WeKnora 知识库检索",
       "description": "从自建 WeKnora 知识库拉回原文片段，交给麦麦自己思考：规划器可调用 weknora_search 工具，用户也可直接发 /提问",
       "author": {
@@ -24062,7 +24079,7 @@
       "changelog": "CHANGELOG.md",
       "host_application": {
         "min_version": "1.3.0",
-        "max_version": "1.3.99"
+        "max_version": "1.4.99"
       },
       "sdk": {
         "min_version": "2.7.0",
@@ -24161,7 +24178,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.Saria-Gins.maibot-hyperos4-theme",
-      "version": "6.6.8",
+      "version": "6.6.9",
       "name": "麦麦 HyperOS 4 主题",
       "description": "MaiBot WebUI 的 HyperOS 4 风格：内置 MiSans 字体、28px 圆角、胶囊控件、浅蓝选中态与底部悬浮底栏。",
       "author": {
@@ -24524,7 +24541,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "feiyu.voice-cover",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "name": "麦弦",
       "description": "让麦麦不止陪你聊天，还能用自己的声音为你唱歌：群聊点歌、58 秒副歌 / 整首完整语音 / MP3 直发、清唱猜歌，练出专属音色。",
       "author": {
@@ -25062,46 +25079,97 @@
     }
   },
   {
-    "id": "maiknock.webui_companion",
+    "id": "github.orge-8.endfield-theme",
     "manifest": {
       "manifest_version": 2,
-      "id": "maiknock.webui_companion",
-      "version": "0.4.0",
-      "name": "麦麦敲门 MaiKnock",
-      "description": "WebUI私聊体验增强！1、让麦麦主动来找你聊天；2、用旁白的方式掌控聊天剧情的时间线（就像时光机一样）；3、让麦麦用小说体的方式说话（比人格配置更稳定）；",
-      "plugin_type": "chat",
-      "display": {
-        "icon": {
-          "type": "local",
-          "value": "icon.png",
-          "fallback": "image"
-        }
-      },
+      "id": "github.orge-8.endfield-theme",
+      "version": "0.5.6",
+      "name": "终末地主题",
+      "description": "终末地风格 WebUI 主题：注入式设计语言覆盖，六维外观可配置，官方风格让位，操作反馈动效",
       "author": {
-        "name": "NewB2001",
-        "url": "https://github.com/NewB2001/maiknock"
+        "name": "orge-8",
+        "url": "https://github.com/orge-8"
       },
       "license": "MIT",
       "urls": {
-        "repository": "https://github.com/NewB2001/maiknock",
-        "issues": "https://github.com/NewB2001/maiknock/issues"
+        "repository": "https://github.com/orge-8/endfield-theme"
       },
       "host_application": {
-        "min_version": "1.3.11",
+        "min_version": "1.4.2",
         "max_version": "1.4.99"
       },
       "sdk": {
-        "min_version": "2.15.0",
-        "max_version": "2.99.99"
+        "min_version": "2.23.0",
+        "max_version": "2.23.99"
       },
       "dependencies": [],
       "capabilities": [
-        "maisaka.proactive.trigger",
-        "maisaka.context.append",
-        "message.get_recent",
+        "declarative_basic"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN"
+      },
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "icon.svg"
+        }
+      },
+      "plugin_type": "extension"
+    },
+    "assets": {
+      "icon_64": "icons/github.orge-8.endfield-theme.webp"
+    }
+  },
+  {
+    "id": "a1mue4ay.ai-quiet-hours",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "a1mue4ay.ai-quiet-hours",
+      "version": "1.1.0",
+      "name": "AI 时段静默守卫",
+      "plugin_type": "automation",
+      "description": "在指定时段支持切换至 MaiBot 已注册的回退模型继续服务（若未配置或无可用回退模型，则执行静默拦截规则），支持中国法定节假日与调休补班识别、同插件/群聊/用户列表可视化选择及时段通知。",
+      "author": {
+        "name": "A1muE4aY",
+        "url": "https://github.com/A1muE4aY"
+      },
+      "license": "GPL-v3.0-or-later",
+      "urls": {
+        "repository": "https://github.com/A1muE4aY/maibot-ai-quiet-hours",
+        "homepage": "https://github.com/A1muE4aY/maibot-ai-quiet-hours",
+        "documentation": "https://github.com/A1muE4aY/maibot-ai-quiet-hours/tree/main/docs",
+        "issues": "https://github.com/A1muE4aY/maibot-ai-quiet-hours/issues"
+      },
+      "changelog": "CHANGELOG.md",
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.9.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.50.99"
+      },
+      "dependencies": [],
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "assets/icon.svg",
+          "fallback": "moon",
+          "background": "#1E293B"
+        }
+      },
+      "capabilities": [
         "send.text",
+        "chat.get_all_streams",
+        "chat.get_group_streams",
         "chat.get_private_streams",
-        "config.get_plugin"
+        "database.query",
+        "component.get_all_plugins",
+        "component.enable",
+        "component.disable",
+        "config.get",
+        "runtime.set_status_badges"
       ],
       "i18n": {
         "default_locale": "zh-CN",
@@ -25111,7 +25179,1060 @@
       }
     },
     "assets": {
-      "icon_64": "icons/maiknock.webui_companion.webp"
+      "icon_64": "icons/a1mue4ay.ai-quiet-hours.webp"
+    }
+  },
+  {
+    "id": "local.dps.ignore-user",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "local.dps.ignore-user",
+      "version": "1.1.0",
+      "name": "忽略指定用户",
+      "description": "按 QQ 号忽略指定用户在群聊/私聊里的发言：被忽略的消息不会进入麦麦的思考与回复，可在配置里限定生效的群。",
+      "author": {
+        "name": "YG",
+        "url": "https://github.com/Saria-Gins"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/Saria-Gins/maibot-ignore-user",
+        "homepage": "https://github.com/Saria-Gins/maibot-ignore-user",
+        "documentation": "https://github.com/Saria-Gins/maibot-ignore-user/blob/main/README.md",
+        "issues": "https://github.com/Saria-Gins/maibot-ignore-user/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.4",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "plugin_type": "utility",
+      "display": {
+        "icon": {
+          "type": "lucide",
+          "value": "user-x",
+          "fallback": "user"
+        }
+      },
+      "capabilities": [],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.brxym.memory-weave",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.brxym.memory-weave",
+      "version": "1.0.1",
+      "name": "会话记忆网",
+      "description": "本地 SurrealDB 对话链、跨话题事件关联、夜间反思和来源可追溯的自我印象。",
+      "plugin_type": "data",
+      "author": {
+        "name": "BRXYM",
+        "url": "https://github.com/BRXYM"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/BRXYM/maibot-memory-weave",
+        "issues": "https://github.com/BRXYM/maibot-memory-weave/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.8",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.99.99"
+      },
+      "capabilities": [
+        "chat.get_private_streams",
+        "message.get_recent",
+        "llm.embed",
+        "llm.generate"
+      ],
+      "dependencies": [],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.brxym.feiyu-time-context",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.brxym.feiyu-time-context",
+      "name": "肥鱼时间上下文",
+      "version": "1.3.0",
+      "description": "最新来信决定话题；历史记忆降为背景，承接式追问保留前文；按时间整理对话并由AI保存长期摘要与人物印象，不删除原记录。",
+      "author": {
+        "name": "BRXYM",
+        "url": "https://github.com/BRXYM"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/BRXYM/maibot-feiyu-time-context"
+      },
+      "host_application": {
+        "min_version": "1.3.19",
+        "max_version": "1.3.99"
+      },
+      "sdk": {
+        "min_version": "2.21.0",
+        "max_version": "2.21.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "chat.get_private_streams",
+        "message.get_by_time_in_chat",
+        "llm.generate"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN"
+      }
+    }
+  },
+  {
+    "id": "github.yunshanluan0714.living-rhythm",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.yunshanluan0714.living-rhythm",
+      "version": "2.0.1",
+      "plugin_type": "extension",
+      "name": "作息状态、QQ 轻互动与网页链接摘要",
+      "description": "面向原生 MaiBot 的零补丁轻量拟人插件（常态 0 Prompt 干扰）：昼夜时段联动 QQ 在线状态与深夜硬静默、私聊正在输入状态、清醒时段拍一拍自动回戳，以及带 SSRF 校验的非视频网页链接自动摘要。",
+      "author": {
+        "name": "yunshanluan0714",
+        "url": "https://github.com/yunshanluan0714"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/yunshanluan0714/maibot-living-rhythm",
+        "homepage": "https://github.com/yunshanluan0714/maibot-living-rhythm",
+        "documentation": "https://github.com/yunshanluan0714/maibot-living-rhythm/blob/main/README.md",
+        "issues": "https://github.com/yunshanluan0714/maibot-living-rhythm/issues"
+      },
+      "host_application": {
+        "min_version": "1.3.19",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "api.call",
+        "api.list",
+        "chat.get_all_streams",
+        "chat.get_group_streams",
+        "config.get",
+        "frequency.get_adjust",
+        "frequency.set_adjust"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.yunshanluan0714.flag-boomerang",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.yunshanluan0714.flag-boomerang",
+      "version": "1.1.1",
+      "plugin_type": "extension",
+      "name": "群聊 Flag 回旋镖追踪器",
+      "description": "静默捕获群内立Flag、早睡誓言、戒氪毒誓与放狠话，在熬夜破戒、打脸或到期时自动递出回旋镖；常态零Prompt打扰，严格单群隔离，并尊重深夜静默。",
+      "author": {
+        "name": "yunshanluan0714",
+        "url": "https://github.com/yunshanluan0714"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/yunshanluan0714/maibot-flag-boomerang",
+        "homepage": "https://github.com/yunshanluan0714/maibot-flag-boomerang",
+        "documentation": "https://github.com/yunshanluan0714/maibot-flag-boomerang/blob/main/README.md",
+        "issues": "https://github.com/yunshanluan0714/maibot-flag-boomerang/issues"
+      },
+      "host_application": {
+        "min_version": "1.3.19",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "api.call",
+        "api.list",
+        "chat.get_all_streams",
+        "config.get",
+        "llm.generate",
+        "maisaka.proactive.trigger",
+        "memory.ingest_text"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.ffffffpy.chatgpt_subscription",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.ffffffpy.chatgpt_subscription",
+      "plugin_type": "provider",
+      "name": "MaiBot ChatGPT Subscription Provider",
+      "description": "独立 SIWC 会话；文本、Planner 函数工具与视觉输入",
+      "version": "0.5.0",
+      "author": {
+        "name": "Helw",
+        "url": "https://github.com/FFFFFFpy"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/FFFFFFpy/maibot-chatgpt"
+      },
+      "host_application": {
+        "min_version": "1.4.8",
+        "max_version": "1.4.8"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.23.0"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "tomlkit",
+          "version_spec": ">=0.13.3,<1"
+        },
+        {
+          "type": "python_package",
+          "name": "httpx",
+          "version_spec": ">=0.28.1,<0.29"
+        },
+        {
+          "type": "python_package",
+          "name": "PyJWT",
+          "version_spec": ">=2.15.1,<3"
+        },
+        {
+          "type": "python_package",
+          "name": "cryptography",
+          "version_spec": ">=50.0.2,<51"
+        }
+      ],
+      "llm_providers": [
+        {
+          "client_type": "maibot.chatgpt.subscription",
+          "version": "0.5.0"
+        }
+      ],
+      "capabilities": [],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "locales_path": "_locales",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.yunshanluan0714.social-intuition",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.yunshanluan0714.social-intuition",
+      "version": "1.0.1",
+      "plugin_type": "extension",
+      "name": "熟人社交直觉套件",
+      "description": "常态零存在感静默感知、零主动刷屏的三大熟人社交直觉：生活近况到点自然追问、跨周/跨月既视感翻旧账、以及失踪半月以上老熟人冒泡自然感应；支持启动历史回填与单群物理隔离。",
+      "author": {
+        "name": "yunshanluan0714",
+        "url": "https://github.com/yunshanluan0714"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/yunshanluan0714/maibot-social-intuition",
+        "homepage": "https://github.com/yunshanluan0714/maibot-social-intuition",
+        "documentation": "https://github.com/yunshanluan0714/maibot-social-intuition/blob/main/README.md",
+        "issues": "https://github.com/yunshanluan0714/maibot-social-intuition/issues"
+      },
+      "host_application": {
+        "min_version": "1.3.19",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "api.call",
+        "api.list",
+        "chat.get_all_streams",
+        "config.get",
+        "llm.embed",
+        "llm.generate",
+        "message.get_by_time_in_chat"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "local.qq-dialogue-forward",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "local.qq-dialogue-forward",
+      "name": "麦麦小剧场",
+      "version": "1.5.0",
+      "description": "QQ 图文模拟转发、原生表情回应和管理员复读机。支持群名片与头像备份恢复、发起人权限和说话人保护。",
+      "author": {
+        "name": "aesfadfs",
+        "url": "https://github.com/aesfadfs"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/aesfadfs/maibot-qq-theater"
+      },
+      "host_application": {
+        "min_version": "1.3.8",
+        "max_version": "1.4.8"
+      },
+      "sdk": {
+        "min_version": "2.12.0",
+        "max_version": "2.23.0"
+      },
+      "capabilities": [
+        "send.forward",
+        "send.text",
+        "api.call",
+        "message.get_recent",
+        "message.get_by_id",
+        "maisaka.context.resolve_image",
+        "chat.get_all_streams"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "local.mhydps-dps",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "local.mhydps-dps",
+      "version": "1.0.0",
+      "name": "原神 DPS 榜单查询",
+      "description": "支持原神队伍DPS排名、金数筛选、角色命座查询及AI自主分析。默认每3小时同步，本地缓存查询，支持QQ合并转发。特别鸣谢：木村拓冶。",
+      "author": {
+        "name": "gsxiaoxiao",
+        "url": "https://github.com/gsxiaoxiao"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/gsxiaoxiao/maibot_plugin_mhydps_dps"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.22.0",
+        "max_version": "2.23.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "aiohttp",
+          "version_spec": ">=3.9.0,<4"
+        }
+      ],
+      "changelog": "CHANGELOG.md",
+      "plugin_type": "tool",
+      "capabilities": [
+        "send.text",
+        "send.forward",
+        "config.get"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN"
+      }
+    }
+  },
+  {
+    "id": "github.MikazukiYui.maibot-seiyuu-face-id",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.MikazukiYui.maibot-seiyuu-face-id",
+      "version": "1.0.0",
+      "name": "本地二偶声优识图",
+      "description": "在指定 QQ 群将本地声优照片相似度提示附在原图旁。",
+      "author": {
+        "name": "Shinonome lab-Yui",
+        "url": "https://github.com/MikazukiYui"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/MikazukiYui/maibot-seiyuu-face-id",
+        "homepage": "https://github.com/MikazukiYui/maibot-seiyuu-face-id",
+        "documentation": "https://github.com/MikazukiYui/maibot-seiyuu-face-id/blob/main/README.md",
+        "issues": "https://github.com/MikazukiYui/maibot-seiyuu-face-id/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "aiohttp",
+          "version_spec": ">=3.9"
+        }
+      ],
+      "plugin_type": "media",
+      "capabilities": [
+        "api.call"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "display": {
+        "icon": {
+          "type": "emoji",
+          "value": "📷",
+          "background": "#344a72"
+        }
+      },
+      "changelog": "CHANGELOG.md"
+    }
+  },
+  {
+    "id": "github.arkmaster.arknights-master",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.arkmaster.arknights-master",
+      "version": "2.6.5",
+      "name": "憧憬成为明日方舟糕手",
+      "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒，自带回复延迟和黑白名单。",
+      "author": {
+        "name": "nashor0720",
+        "url": "https://github.com/nashor0720"
+      },
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "assets/icon.png",
+          "fallback": "sword",
+          "background": "#4b3f72"
+        }
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/nashor0720/maimai-arknights-master",
+        "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+        "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+        "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.9",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.5.1",
+        "max_version": "2.50.99"
+      },
+      "plugin_type": "extension",
+      "dependencies": [],
+      "capabilities": [
+        "send.text",
+        "send.image",
+        "maisaka.reply.generate",
+        "personality.get_current",
+        "llm.generate",
+        "config.get"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    },
+    "assets": {
+      "icon_64": "icons/github.arkmaster.arknights-master.webp"
+    }
+  },
+  {
+    "id": "local.battlenet",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "local.battlenet",
+      "version": "0.2.5",
+      "name": "国服战网（实验版）",
+      "description": "国服战网好友查询、战网及游戏上下线通知、登录凭证备份与失效提醒。需要电脑辅助完成官方网页登录；协议兼容性待真实账号验证。",
+      "author": {
+        "name": "本地项目维护者",
+        "url": "http://localhost/local.battlenet"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/sora-maru/maibot_plugin_battlenet"
+      },
+      "host_application": {
+        "min_version": "1.4.8",
+        "max_version": "1.4.8"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.23.0"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "cryptography",
+          "version_spec": ">=50.0.0,<51"
+        }
+      ],
+      "plugin_type": "game",
+      "capabilities": [
+        "send.text",
+        "chat.open_session"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "icon/battlenet.svg",
+          "fallback": "gamepad-2",
+          "background": "#148EFF"
+        }
+      }
+    },
+    "assets": {
+      "icon_64": "icons/local.battlenet.webp"
+    }
+  },
+  {
+    "id": "github.yunshanluan0714.qq-sticker",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.yunshanluan0714.qq-sticker",
+      "version": "1.0.1",
+      "plugin_type": "extension",
+      "name": "QQ收藏表情与互动增强",
+      "description": "打通 QQ 账号原生「收藏的表情」与麦麦表情包库的双向同步、标签备注写回与常用置顶，并提供主动收藏聊天表情包/梗图的工具。",
+      "author": {
+        "name": "yunshanluan0714",
+        "url": "https://github.com/yunshanluan0714"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/yunshanluan0714/maibot-qq-sticker",
+        "homepage": "https://github.com/yunshanluan0714/maibot-qq-sticker",
+        "documentation": "https://github.com/yunshanluan0714/maibot-qq-sticker/blob/main/README.md",
+        "issues": "https://github.com/yunshanluan0714/maibot-qq-sticker/issues"
+      },
+      "host_application": {
+        "min_version": "1.3.19",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "api.call",
+        "chat.get_all_streams",
+        "emoji.delete",
+        "emoji.get_all",
+        "emoji.get_by_description",
+        "emoji.get_count",
+        "emoji.get_emotions",
+        "emoji.get_info",
+        "emoji.get_random",
+        "emoji.register",
+        "message.get_by_id",
+        "send.emoji",
+        "send.text"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.nethielchou.mai-wardrobe",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.nethielchou.mai-wardrobe",
+      "version": "0.4.0",
+      "plugin_type": "game",
+      "name": "麦麦衣橱，换装大作战",
+      "description": "给麦麦一座自己的衣柜：她按人设、天气和场合自己决定穿什么、戴什么、带什么，连发型和妆容一起搭；穿过的会记下来，也能自己买新的、丢掉旧的；管理员可以干涉。",
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "assets/icon.png",
+          "fallback": "shirt",
+          "background": "#C24D24"
+        }
+      },
+      "author": {
+        "name": "NethielChou",
+        "url": "https://github.com/NethielChou"
+      },
+      "license": "AGPL-3.0",
+      "urls": {
+        "repository": "https://github.com/NethielChou/maibot-wardrobe",
+        "homepage": "https://github.com/NethielChou/maibot-wardrobe",
+        "documentation": "https://github.com/NethielChou/maibot-wardrobe/blob/main/README.md",
+        "issues": "https://github.com/NethielChou/maibot-wardrobe/issues"
+      },
+      "host_application": {
+        "min_version": "1.3.13",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.21.0",
+        "max_version": "2.23.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "send.text",
+        "send.image",
+        "send.forward",
+        "llm.generate",
+        "config.get",
+        "render.html2png",
+        "message.get_recent",
+        "chat.get_stream_by_group_id",
+        "chat.get_stream_by_user_id"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    },
+    "assets": {
+      "icon_64": "icons/github.nethielchou.mai-wardrobe.webp"
+    }
+  },
+  {
+    "id": "rainbear.mai-offline-bell",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "rainbear.mai-offline-bell",
+      "name": "麦麦掉线铃",
+      "version": "0.2.0",
+      "description": "定时查询 OneBot 11 客户端（NapCat、SnowLuma 等）报告的 QQ 在线状态，通过 Server 酱、PushPlus、飞书、钉钉或 Bark 发送掉线、探测异常和恢复通知。",
+      "author": {
+        "name": "rainbear",
+        "url": "https://github.com/gouduyao"
+      },
+      "urls": {
+        "repository": "https://github.com/gouduyao/mai-offline-bell"
+      },
+      "license": "MIT",
+      "plugin_type": "integration",
+      "host_application": {
+        "min_version": "1.4.8",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.23.99"
+      },
+      "changelog": "CHANGELOG.md",
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "aiohttp",
+          "version_spec": ">=3.10,<4"
+        }
+      ],
+      "capabilities": [],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.MikazukiYui.maibot-idol-live-sync",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.MikazukiYui.maibot-idol-live-sync",
+      "version": "1.0.0",
+      "name": "本地二偶 Live 情报",
+      "description": "后台同步公开日程与公告，给 Planner 提供带出处的只读简报。",
+      "author": {
+        "name": "Shinonome lab-Yui",
+        "url": "https://github.com/MikazukiYui"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/MikazukiYui/maibot-idol-live-sync",
+        "homepage": "https://github.com/MikazukiYui/maibot-idol-live-sync",
+        "documentation": "https://github.com/MikazukiYui/maibot-idol-live-sync/blob/main/README.md",
+        "issues": "https://github.com/MikazukiYui/maibot-idol-live-sync/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "aiohttp",
+          "version_spec": ">=3.9"
+        },
+        {
+          "type": "python_package",
+          "name": "httpx",
+          "version_spec": ">=0.28"
+        },
+        {
+          "type": "python_package",
+          "name": "beautifulsoup4",
+          "version_spec": ">=4.12"
+        },
+        {
+          "type": "python_package",
+          "name": "PyYAML",
+          "version_spec": ">=6.0"
+        },
+        {
+          "type": "python_package",
+          "name": "tzdata",
+          "version_spec": ">=2024.1"
+        }
+      ],
+      "plugin_type": "tool",
+      "capabilities": [
+        "llm.generate",
+        "send.text"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "changelog": "CHANGELOG.md"
+    }
+  },
+  {
+    "id": "github.yunshanluan0714.social-shield",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.yunshanluan0714.social-shield",
+      "version": "2.0.1",
+      "plugin_type": "management",
+      "name": "OOC 熔断、防 Bot 互搏与单群风控防火墙",
+      "description": "面向原生 MaiBot 的轻量硬风控插件（常态 0 Prompt 干扰）：提供 OOC 客服腔/复读熔断、双 Bot 无限互搏冷却、单群出站文本与图片限流、自定义敏感词/正则拦截，以及零补丁群聊 query_memory 跨群记忆隔离防火墙。",
+      "author": {
+        "name": "yunshanluan0714",
+        "url": "https://github.com/yunshanluan0714"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/yunshanluan0714/maibot-social-shield",
+        "homepage": "https://github.com/yunshanluan0714/maibot-social-shield",
+        "documentation": "https://github.com/yunshanluan0714/maibot-social-shield/blob/main/README.md",
+        "issues": "https://github.com/yunshanluan0714/maibot-social-shield/issues"
+      },
+      "host_application": {
+        "min_version": "1.3.19",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "chat.get_all_streams",
+        "chat.get_group_streams",
+        "config.get"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.bluemika111.maibot-matrix-adapter",
+    "manifest": {
+      "manifest_version": 2,
+      "version": "0.1.0",
+      "name": "Matrix 适配器",
+      "description": "通过 Matrix Client-Server API 接入任意 Matrix 服务器，支持用户名密码登录、端到端加密与双向消息路由",
+      "author": {
+        "name": "bluemika111",
+        "url": "https://github.com/bluemika111"
+      },
+      "license": "GPL-v3.0-or-later",
+      "urls": {
+        "repository": "https://github.com/bluemika111/maibot-matrix-adapter",
+        "homepage": "https://github.com/bluemika111/maibot-matrix-adapter",
+        "documentation": "https://github.com/bluemika111/maibot-matrix-adapter/blob/main/README.md",
+        "issues": "https://github.com/bluemika111/maibot-matrix-adapter/issues"
+      },
+      "changelog": "CHANGELOG.md",
+      "host_application": {
+        "min_version": "1.3.0",
+        "max_version": "1.3.99"
+      },
+      "sdk": {
+        "min_version": "2.16.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "matrix-nio",
+          "version_spec": ">=0.26.0"
+        },
+        {
+          "type": "python_package",
+          "name": "vodozemac",
+          "version_spec": ">=0.9.0"
+        },
+        {
+          "type": "python_package",
+          "name": "peewee",
+          "version_spec": ">=3.14"
+        },
+        {
+          "type": "python_package",
+          "name": "cachetools",
+          "version_spec": ">=5.3"
+        },
+        {
+          "type": "python_package",
+          "name": "atomicwrites",
+          "version_spec": ">=1.4"
+        }
+      ],
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "assets/icon.svg",
+          "fallback": "message-square",
+          "background": "#0DBD8B"
+        }
+      },
+      "capabilities": [
+        "gateway.send",
+        "gateway.receive",
+        "config.get"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "locales_path": "_locales",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "id": "github.bluemika111.maibot-matrix-adapter"
+    },
+    "assets": {
+      "icon_64": "icons/github.bluemika111.maibot-matrix-adapter.webp"
+    }
+  },
+  {
+    "id": "community.group-guard",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "community.group-guard",
+      "version": "1.0.0",
+      "name": "QQ 入群管家",
+      "description": "加群申请关键词自动放行；新人入群 @ 欢迎并答题验证（数字题或题库），超时或答错 N 次自动移出群聊。",
+      "author": {
+        "name": "HuaSiya",
+        "url": "https://github.com/HuaSiya"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/HuaSiya/maibot-group-guard",
+        "homepage": "https://github.com/HuaSiya/maibot-group-guard",
+        "documentation": "https://github.com/HuaSiya/maibot-group-guard/blob/main/README.md",
+        "issues": "https://github.com/HuaSiya/maibot-group-guard/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.22.0",
+        "max_version": "2.23.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "websockets",
+          "version_spec": ">=10.0"
+        },
+        {
+          "type": "python_package",
+          "name": "tomlkit",
+          "version_spec": ">=0.13.3"
+        }
+      ],
+      "plugin_type": "management",
+      "changelog": "CHANGELOG.md",
+      "display": {
+        "icon": {
+          "type": "lucide",
+          "value": "shield-check",
+          "fallback": "shield"
+        }
+      },
+      "capabilities": [],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.brxym.feiyu-singing",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.brxym.feiyu-singing",
+      "name": "肥鱼按歌名学唱",
+      "version": "1.2.2",
+      "description": "整首分离原唱与伴奏，分段用肥鱼音色翻唱并混音；短试听支持 MIDI 提取与歌声合成。",
+      "author": {
+        "name": "BRXYM",
+        "url": "https://github.com/BRXYM"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/BRXYM/maibot-feiyu-singing"
+      },
+      "host_application": {
+        "min_version": "1.4.6",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "api.call",
+        "chat.get_private_streams",
+        "chat.open_session",
+        "message.get_recent",
+        "send.text",
+        "llm.generate"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN"
+      },
+      "plugin_type": "media"
+    }
+  },
+  {
+    "id": "github.brxym.feiyu-media",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.brxym.feiyu-media",
+      "name": "肥鱼会话媒体回复",
+      "version": "1.4.7",
+      "description": "向当前QQ私聊发送肥鱼语音、图片和表情，异步任务绑定原会话。",
+      "author": {
+        "name": "BRXYM",
+        "url": "https://github.com/BRXYM"
+      },
+      "urls": {
+        "repository": "https://github.com/BRXYM/maibot-feiyu-media"
+      },
+      "license": "MIT",
+      "host_application": {
+        "min_version": "1.4.6",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "chat.get_private_streams",
+        "chat.open_session",
+        "send.text",
+        "api.call",
+        "message.get_recent",
+        "personality.get_current",
+        "llm.generate",
+        "llm.embed"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "plugin_type": "media"
     }
   }
 ]
