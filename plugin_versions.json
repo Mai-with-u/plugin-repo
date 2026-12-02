@@ -80850,6 +80850,54 @@
               ]
             }
           }
+        },
+        {
+          "version": "1.4.1",
+          "tag": "v1.4.1",
+          "commit": "f0d057fa3da0ddee5cd7d228293f3eb214a2b296",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-28T05:45:46Z",
+          "release_url": "https://github.com/aesfadfs/maibot-qq-theater/releases/tag/v1.4.1",
+          "release_notes": "麦麦小剧场首次公开发布，适配 MaiBot 1.3.14 与 SnowLuma。群友可以用命令编排图文聊天记录，麦麦也可以根据上下文发送合并转发或给消息贴表情。管理员可在群内开启复读机，插件会在结束时恢复原头像和群名片。\r\n\r\n### 安装\r\n\r\n下载附件 `maibot-qq-theater-v1.4.1.zip`，解压到 MaiBot 的 `plugins` 目录并重启。私聊发送 `/模拟转发` 可查看用法。复读机管理员需在 WebUI 的插件设置中填写自己的 QQ 号。\r\n\r\n项目采用 MIT 许可证。[安装说明与权限配置](https://github.com/aesfadfs/maibot-qq-theater#安装)\r\n\r\n### KenAPI · 超低价不降智 GPT\r\n\r\n给麦麦接入 GPT 时，可以在 KenAPI 查看模型分组和调用价格。[前往 KenAPI](https://hk.kenapi.kenshi.download/)\r\n\r\n安装包 SHA-256 为 `85cc916ae06537ca5d82b50c729da59ca5bfb6d0c00acde1315838c60238fb0f`。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.qq-dialogue-forward",
+            "name": "麦麦小剧场",
+            "version": "1.4.1",
+            "description": "QQ 图文模拟转发、原生表情回应和管理员复读机。支持群名片与头像备份恢复、发起人权限和说话人保护。",
+            "author": {
+              "name": "aesfadfs",
+              "url": "https://github.com/aesfadfs"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/aesfadfs/maibot-qq-theater"
+            },
+            "host_application": {
+              "min_version": "1.3.14",
+              "max_version": "1.3.14"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "capabilities": [
+              "send.forward",
+              "send.text",
+              "api.call",
+              "message.get_recent",
+              "message.get_by_id",
+              "maisaka.context.resolve_image",
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
         }
       ],
       "ignored_tags": [],
