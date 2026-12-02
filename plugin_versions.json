@@ -80235,6 +80235,71 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "commit": "8512f932912ee4c11145c8dbadca4a07d1aff9d3",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-27T02:15:22Z",
+          "release_url": "https://github.com/A1muE4aY/maibot-ai-quiet-hours/releases/tag/v1.1.0",
+          "release_notes": "## AI 时段静默守卫 v1.1.0 (`a1mue4ay.ai-quiet-hours`)\n\n适用于 **MaiBot v1.4.x**（`maibot-plugin-sdk >= 2.20.0`）的定时 AI 时段管控插件。\n\n### 新增与优化\n- **支持切换至 MaiBot 已注册回退模型（不静默）**：新增 `[model_fallback]` 配置分区及按规则 `mode` / `fallback_models` 覆盖；命中时段时若存在可用已注册回退模型，自动备份并切换任务模型同时保持正常回复与插件响应（不进行静默），退出时段、卸载或异常重启自动还原原 `model_config.toml`；若未配置或无可用回退模型，则自动按静默规则执行拦截。\n- **插件屏蔽/放行列表可视化选择**：覆盖 `get_webui_config_schema`，向 `force_block_plugins`、`force_allow_plugins`、`force_allow_commands`、`fallback_models`、`target_tasks` 动态注入当前已检测同插件、注册命令与 MaiBot 已注册模型多选下拉选项。\n- **全新 WebUI 自定义交互控制台**：升级 `webui.json`（v2 Custom Page + `webui/console.html`），支持可视化勾选已注册回退模型、同插件一键三态选择（自动策略 / 强制屏蔽 / 豁免放行）以及聚合聊天流与人物档案的豁免群聊/用户多选列表，并直接热更新写入 `config.toml`。\n- **新增指令与归档流程**：新增 `/quiet fallback [模型名|off]`（别名 `/回退模型`）；完善独立项目工程结构与版本归档脚本 `scripts/archive_release.py`。\n\n### 错误修正\n- 修正默认规则“DeepSeek 早高峰”的开始时间配置错误，将默认 `start_time` 由 `08:00` 更正为 `09:00`（`09:00–12:00`）。\n\n### 安装与校验\n1. 下载下方附件 **`ai_quiet_hours-v1.1.0.zip`**，在 MaiBot WebUI 插件管理页通过 ZIP 上传安装（或解压覆盖 `MaiBot/plugins/ai_quiet_hours/` 并保留原有 `config.toml` / `data/`）。\n2. `ai_quiet_hours-v1.1.0.zip` SHA-256：`c01ccebce97d9652d6d50bd5dd9a934bc9f84e5a590ebb6b914622aacabef295`\n3. Linux 环境请确保运行用户对插件目录拥有读写权限（详见 [故障排查文档](https://github.com/A1muE4aY/maibot-ai-quiet-hours/blob/main/docs/TROUBLESHOOTING.md)）：\n   ```bash\n   sudo chown -R admin:admin /home/admin/MaiBot/plugins/ai_quiet_hours\n   chmod -R u+rwX /home/admin/MaiBot/plugins/ai_quiet_hours\n   ```\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "a1mue4ay.ai-quiet-hours",
+            "version": "1.1.0",
+            "name": "AI 时段静默守卫",
+            "plugin_type": "automation",
+            "description": "在指定时段支持切换至 MaiBot 已注册的回退模型继续服务（若未配置或无可用回退模型，则执行静默拦截规则），支持中国法定节假日与调休补班识别、同插件/群聊/用户列表可视化选择及时段通知。",
+            "author": {
+              "name": "A1muE4aY",
+              "url": "https://github.com/A1muE4aY"
+            },
+            "license": "GPL-v3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/A1muE4aY/maibot-ai-quiet-hours",
+              "homepage": "https://github.com/A1muE4aY/maibot-ai-quiet-hours",
+              "documentation": "https://github.com/A1muE4aY/maibot-ai-quiet-hours/tree/main/docs",
+              "issues": "https://github.com/A1muE4aY/maibot-ai-quiet-hours/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.50.99"
+            },
+            "dependencies": [],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "moon",
+                "background": "#1E293B"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "chat.get_private_streams",
+              "database.query",
+              "component.get_all_plugins",
+              "component.enable",
+              "component.disable",
+              "config.get",
+              "runtime.set_status_badges"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.0.0",
           "tag": "v1.0.0",
           "commit": "a51160332b93bb0be33c9a5f2e81606e864f291c",
