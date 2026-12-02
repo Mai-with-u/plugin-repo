@@ -81578,6 +81578,69 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.4.0",
+          "tag": "v0.4.0",
+          "commit": "7f09f3b0e5e78acf5bb47525f91c02db536f50d6",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-01T06:15:19Z",
+          "release_url": "https://github.com/NethielChou/maibot-wardrobe/releases/tag/v0.4.0",
+          "release_notes": "﻿## 麦麦衣橱 v0.4.0\n\n首个进入插件市场的版本。相比 0.3.0，新增完整启动器 WebUI 与试衣镜。\n\n### 新增\n\n- **启动器 4 个页面**：衣橱总览 / 穿搭记录 / 衣橱管理 / 穿搭管理\n- **衣柜分类**：13 大类 87 细类，袜子独立成柜，鞋子区分靴筒高度与鞋跟\n- **试衣镜**：圆手圆脚插画布偶，正/侧/背三视图可拖动转身；衣物按部位、款式、主色、面料即时绘制；含 59 件内置样衣\n- **天气**：支持自定义时区城市，也可用虚构地点 + 手写天气描述\n\n### 变更\n\n- **每个部位都可穿可不穿**（含完全真空），不再强制必需件\n- **干涉分档**：管理员下达 = 硬约束（强制校验）；群友提出 = 软建议\n- **贴身层显示**：总开关 + 群聊/私聊分渠道，分渠道只能收窄\n- **礼物收到记 0 次**；同一次穿搭同件只计一次\n\n### 修复\n\n- 季节「四季季」重复、温度区间冗余\n- 设置干涉后缓存不失效\n- 图标超宿主 512KB 上限无法显示\n- 隐私层件数可经「总量-分类」反推\n- 历史按条数而非自然日截断\n\n### 说明\n\n- 本版本**不含**「麦生活」「麦织」联动\n- 全部试穿与转身均为页面草稿，不写账本、不增穿着次数\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.nethielchou.mai-wardrobe",
+            "version": "0.4.0",
+            "plugin_type": "game",
+            "name": "麦麦衣橱，换装大作战",
+            "description": "给麦麦一座自己的衣柜：她按人设、天气和场合自己决定穿什么、戴什么、带什么，连发型和妆容一起搭；穿过的会记下来，也能自己买新的、丢掉旧的；管理员可以干涉。",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "shirt",
+                "background": "#C24D24"
+              }
+            },
+            "author": {
+              "name": "NethielChou",
+              "url": "https://github.com/NethielChou"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/NethielChou/maibot-wardrobe",
+              "homepage": "https://github.com/NethielChou/maibot-wardrobe",
+              "documentation": "https://github.com/NethielChou/maibot-wardrobe/blob/main/README.md",
+              "issues": "https://github.com/NethielChou/maibot-wardrobe/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.13",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "llm.generate",
+              "config.get",
+              "render.html2png",
+              "message.get_recent",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.3.0",
           "tag": "v0.3.0",
           "commit": "55f2605d724142735161331d36211ac33aceebc4",
