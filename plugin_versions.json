@@ -81259,6 +81259,66 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.5",
+          "tag": "v2.6.5",
+          "commit": "a61f23fd2b5eb18c8cd7d28561cb75e3386daaab",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-01T15:31:35Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.5",
+          "release_notes": "## v2.6.5 更新说明\n\n### 新增与优化\n- **干员卡片自适应排版与三模组横卡重构**：\n  - 落单的第 3 套模组（如空弦 `ISW-α`、缪尔赛思 `TAC-D`）及单模组干员（如玛恩纳 `LIB-X`）自动切换为全宽左右分栏横卡（左词条、右升级材料），消除模组区半侧空白；\n  - 将集成战略特勤干员（如电弧）的 `精通` 分支拆分为独立的「特勤精通」双列对称卡片；\n  - 少技能干员（3★–4★）自动将后勤技能流式移入右栏并采用紧凑单行材料条，无主动技能干员（1★–2★）自动改为双等宽栏，常规干员自动微调内部间距实现左右双栏底边齐平。\n- **六星精二立绘智能对焦**：结合官方精二半身像与 `1280px` 高清精二立绘做两阶段稀疏像素对齐，修复塔露拉等超大背景立绘中人物偏下、过小的问题。\n- **重写 `/ark 帮助` 与 `/ark 状态` 文案**：升级为分区清晰的指令指南与运行状态自检面板（含中文名单状态、缓存索引统计与群聊订阅状态），并在 `/ark 播报` 中区分「待播报」与「本轮已推送」。\n- **支持子模块热重载**：在 `plugin.py` 重载时按依赖序同步刷新 `arkmaster.*` 子模块，无需重启进程即可即时生效渲染与数据改动。\n\n### 修复\n- **彻底拦截插件触发后的多余文字追评**：\n  - 补齐全部单字干员（`芬`、`黍`、`令`、`年`、`夕`、`山`、`W` 等）与单字官方材料（`糖`、`碳`）的自然语言安全识别与日常复合词排除，命中后在接收阶段直接 `abort`；\n  - 新增 `maisaka.replyer.before_request` 阻塞钩子，在 `@Tool` 直接发出卡片图片后自动取消同轮多余的文字回复（不影响插件自身活动播报，下一条普通消息自动恢复）。\n- **修复启动初期适配器未就绪导致活动提醒漏发**：增加 15 秒启动握手缓冲，并严格校验 `ctx.send.image` / `ctx.send.text` 的布尔返回值，避免 OneBot/QQ 适配器尚未连接时返回 `False` 却误写入 `broadcast_state.json` 去重记录，确保适配器恢复后自动补发。\n- **修复 PRTS 模组与天赋文本标记残留**：修复 `{{变动数值lite}}` 导致模组词条数值与新增句被误解析为 `up`/`down`/`橙` 的问题，清理 `{{mdi}}` / `{{fa}}` 图标类名外露，并过滤基础天赋区中重复的特限模组词条。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.5",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒，自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.6.3",
           "tag": "v2.6.3",
           "commit": "2bd7ee696c44ee8e2d6665d5fdade80e86b28f67",
