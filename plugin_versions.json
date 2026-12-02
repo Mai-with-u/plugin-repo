@@ -78763,6 +78763,81 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.2.3",
+          "tag": "v0.2.3",
+          "commit": "86dfd97de9ed2222df5ee8edd48cbed953fc8349",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T02:16:02Z",
+          "release_url": "https://github.com/Allure-Gui/feiyu-cover-plugin/releases/tag/v0.2.3",
+          "release_notes": "配套翻唱后端 `feiyu-cover-api v0.3.2`。升级时保留原有 `config.toml`、`data/plugins/feiyu.voice-cover/` 下的音色预设、路由设置与猜歌积分。\n\n### 核心更新\n- **后端版本提醒与一键无损更新**：插件设置页状态卡与侧边栏顶栏自动检测后端 API 版本差距，遇到旧版接口不兼容或更新冲突时弹出引导弹窗，支持本机一键无损更新与启动失败自动回滚（保留模型、配置、虚拟环境与常唱曲库）。\n- **试听预设独立草稿**：试听工坊支持直接载入任意已保存预设进行试听与微调（不改动现役群聊音色路由），并可一键退出恢复载入前草稿。\n- **对称高级调音布局**：将短句起点/时长归属试听模式下方，把「高级调音（八度修复 / 混音风格）」归入参数区随预设保存，并在音色路由与试听工坊双页保持对称一致。\n- **多平台音源优化与常唱曲库**：搜歌结果自动展示完整版标签及 VIP / 短片段提示；近期作品支持一键「常驻」锁定分离缓存免清理，并在音色路由缓存面板统一管理「常唱曲库」。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "feiyu.voice-cover",
+            "version": "0.2.3",
+            "name": "麦弦",
+            "description": "让麦麦不止陪你聊天，还能用自己的声音为你唱歌：群聊点歌、58 秒副歌 / 整首完整语音 / MP3 直发、清唱猜歌，练出专属音色。",
+            "author": {
+              "name": "Allure-Gui",
+              "url": "https://github.com/Allure-Gui"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Allure-Gui/feiyu-cover-plugin",
+              "homepage": "https://github.com/Allure-Gui/feiyu-cover-plugin",
+              "documentation": "https://github.com/Allure-Gui/feiyu-cover-plugin/blob/main/README.md",
+              "issues": "https://github.com/Allure-Gui/feiyu-cover-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.13.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "psutil",
+                "version_spec": ">=6.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              }
+            ],
+            "plugin_type": "media",
+            "capabilities": [
+              "config.get",
+              "send.hybrid",
+              "send.text",
+              "send.image",
+              "chat.get_all_streams",
+              "message.get_recent",
+              "maisaka.context.append",
+              "render.html2png",
+              "desktop_pet.say",
+              "desktop_pet.play_event"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "music",
+                "background": "#DBE7FB"
+              }
+            }
+          }
+        },
+        {
           "version": "0.2.2",
           "tag": "v0.2.2",
           "commit": "f26c448e0392d5912b62d3f79880be47bc530c93",
