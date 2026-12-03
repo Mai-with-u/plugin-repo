@@ -71065,6 +71065,79 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.1",
+          "tag": "v0.1.1",
+          "commit": "3e0e946a7c9a2c5ce82259ad865442a4713b454e",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T11:41:02Z",
+          "release_url": "https://github.com/sunfish1728/maibot-antigravity/releases/tag/v0.1.1",
+          "release_notes": "- MaiBot 新版把模型移到 `host/model_catalog.toml`，同步改寫這裡，新模型才會出現在模型庫\n- 舊版 MaiBot 照舊寫 `model_config.toml`\n- 既有模型的價格、extra_params 保留，沒變動就不改檔案\n\n「要同步的模型」有勾的話只會同步勾的那些，清空＝全部。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "hhjju.maibot-antigravity",
+            "version": "0.1.1",
+            "name": "MaiBot Agy（反重力額度）",
+            "description": "用 Google 帳號登入 Antigravity，把它的 Gemini / Claude 額度當成 MaiBot 的 LLM Provider，不需要 API Key。",
+            "author": {
+              "name": "adp",
+              "url": "https://github.com/sunfish1728"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sunfish1728/maibot-antigravity",
+              "homepage": "https://github.com/sunfish1728/maibot-antigravity",
+              "documentation": "https://github.com/sunfish1728/maibot-antigravity/blob/main/README.md",
+              "issues": "https://github.com/sunfish1728/maibot-antigravity/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "provider",
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "🪐",
+                "fallback": "rocket"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.24.0"
+              },
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.11"
+              }
+            ],
+            "capabilities": [
+              "send.text"
+            ],
+            "llm_providers": [
+              {
+                "client_type": "antigravity",
+                "name": "Antigravity（反重力）",
+                "description": "Google 帳號登入，使用 Antigravity 額度（Gemini / Claude）。",
+                "version": "0.1.1"
+              }
+            ],
+            "i18n": {
+              "default_locale": "zh-TW",
+              "supported_locales": [
+                "zh-TW"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.1.0",
           "tag": "v0.1.0",
           "commit": "21ad540dc15ae6a0346dce918901af8ccfd85fd3",
