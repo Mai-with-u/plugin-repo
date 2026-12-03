@@ -82503,6 +82503,91 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.6",
+          "tag": "v0.1.6",
+          "commit": "daac4e99e03d7909bcb593040afcbc04f74ab2a0",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T06:16:14Z",
+          "release_url": "https://github.com/bluemika111/maibot-matrix-adapter/releases/tag/v0.1.6",
+          "release_notes": "修复入站图片对模型不可见的问题。\n\n原因：MaiBot 用图片组件的 `content` 作为模型可见文本\n（`src/maisaka/context/message_adapter.py`），而插件此前把 `mxc://` 链接填在这里。\n模型打不开 `mxc://` 协议，于是只能看到一串链接，表现为「只看得到链接没图」。\n\n改为：可见文本留空（显示为占位），真实图片内容仍走 `binary_data_base64`。",
+          "manifest": {
+            "manifest_version": 2,
+            "version": "0.1.6",
+            "name": "Matrix 适配器",
+            "description": "通过 Matrix Client-Server API 接入任意 Matrix 服务器，支持用户名密码登录、端到端加密与双向消息路由",
+            "author": {
+              "name": "bluemika111",
+              "url": "https://github.com/bluemika111"
+            },
+            "license": "GPL-v3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/bluemika111/maibot-matrix-adapter",
+              "homepage": "https://github.com/bluemika111/maibot-matrix-adapter",
+              "documentation": "https://github.com/bluemika111/maibot-matrix-adapter/blob/main/README.md",
+              "issues": "https://github.com/bluemika111/maibot-matrix-adapter/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.3.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "matrix-nio",
+                "version_spec": ">=0.26.0"
+              },
+              {
+                "type": "python_package",
+                "name": "vodozemac",
+                "version_spec": ">=0.9.0"
+              },
+              {
+                "type": "python_package",
+                "name": "peewee",
+                "version_spec": ">=3.14"
+              },
+              {
+                "type": "python_package",
+                "name": "cachetools",
+                "version_spec": ">=5.3"
+              },
+              {
+                "type": "python_package",
+                "name": "atomicwrites",
+                "version_spec": ">=1.4"
+              }
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "message-square",
+                "background": "#0DBD8B"
+              }
+            },
+            "capabilities": [
+              "gateway.send",
+              "gateway.receive",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "locales_path": "_locales",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "id": "github.bluemika111.maibot-matrix-adapter",
+            "plugin_type": "adapter"
+          }
+        },
+        {
           "version": "0.1.1",
           "tag": "v0.1.1",
           "commit": "6a8cf3c11218ca43fcd0225451ec0e77aafdb605",
