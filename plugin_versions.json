@@ -2226,6 +2226,85 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.16.6",
+          "tag": "v1.16.6",
+          "commit": "787f1ec49a28b8ad7dae191a5d012f2e3d541fb7",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T13:07:27Z",
+          "release_url": "https://github.com/namchengwuqiu/gemini_drawer/releases/tag/v1.16.6",
+          "release_notes": "- 优化人设自拍提示词组装链路：润色阶段仅扩写纯画面/动作描述，润色完成后统一拼装一次身份与画风约束，消除此前约束文本在最终提示词中重复出现的问题；同时改用安全占位符替换，避免自定义润色模板包含额外花括号时触发格式化失败。\n- 分离自拍图片与自拍视频的默认身份约束：未自定义 `selfie.base_prompt` 时，视频自拍自动使用面向首帧连贯性的视频专用约束与 5 秒动态润色模板，避免图片换装/换场景指令干扰图生视频。\n- 重写画风中立的自拍默认润色模板与 Tool 参数引导：默认引导第一人称手持自拍或对镜自拍视角（同时兼容自主绘图显式全身/生活照），忽略上游混入的外貌或画风指定词，并将具体年月日数字转化为自然季节与时段氛围，避免画面出现日期水印。\n- 优化泛泛自拍/视频请求体验：优先引导 Planner 结合当前时段、季节、人设状态与聊天话题构思当下合理的场景；兜底随机动作池更新为 10 条四季通用自拍动作并按会话短期防重复轮换抽取，留空且开启润色时自动切换高温度自由发散模式。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "namchengwuqiu.gemini_drawer",
+            "version": "1.16.6",
+            "name": "Gemini 绘图",
+            "description": "使用 Google Gemini API或着其他第三方平台提供的绘图服务，根据图片和提示词生成新图片。（现已支持视频生成）",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/gemini_drawer",
+              "homepage": "https://github.com/namchengwuqiu/gemini_drawer",
+              "documentation": "https://github.com/namchengwuqiu/gemini_drawer#readme",
+              "issues": "https://github.com/namchengwuqiu/gemini_drawer/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.4.5"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.26.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "toml",
+                "version_spec": ">=0.10.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "send.hybrid",
+              "api.call",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_time_in_chat",
+              "message.get_by_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "image",
+                "background": "#071b3d"
+              }
+            },
+            "plugin_type": "creative"
+          }
+        },
+        {
           "version": "1.16.4",
           "tag": "v1.16.4",
           "commit": "2ed4a03a94f781b024736ac54cf004147998d21f",
