@@ -82106,6 +82106,55 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.3.0",
+          "tag": "v0.3.0",
+          "commit": "8dcaf031ffc81ad4e643cb57f8c1fcfe44278f60",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-03T01:44:52Z",
+          "release_url": "https://github.com/gouduyao/mai-offline-bell/releases/tag/v0.3.0",
+          "release_notes": "\n- 插件设置页新增「发送测试通知」，一键测试所有已配置的通知渠道，并逐项显示平台受理结果。\n- 首次探测到 QQ 离线时立即推送。持续离线默认每 300 秒提醒一次，可在监控设置中修改，填 0 则只发送首次掉线提醒。\n- 监控列表在 WebUI 中显示为 `adapters`，名称字段显示为「适配器名称」。\n\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "rainbear.mai-offline-bell",
+            "name": "麦麦掉线铃",
+            "version": "0.3.0",
+            "description": "定时查询 OneBot 11 客户端（NapCat、SnowLuma 等）报告的 QQ 在线状态，通过 Server 酱、PushPlus、飞书、钉钉或 Bark 发送掉线、探测异常和恢复通知。",
+            "author": {
+              "name": "rainbear",
+              "url": "https://github.com/gouduyao"
+            },
+            "urls": {
+              "repository": "https://github.com/gouduyao/mai-offline-bell"
+            },
+            "license": "MIT",
+            "plugin_type": "integration",
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.23.99"
+            },
+            "changelog": "CHANGELOG.md",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.10,<4"
+              }
+            ],
+            "capabilities": [],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.2.0",
           "tag": "v0.2.0",
           "commit": "656740f4cd312f5e4013613207b47c72dbfa626f",
