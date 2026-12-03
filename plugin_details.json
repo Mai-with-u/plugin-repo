@@ -664,7 +664,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "namchengwuqiu.gemini_drawer",
-      "version": "1.16.4",
+      "version": "1.16.6",
       "name": "Gemini 绘图",
       "description": "使用 Google Gemini API或着其他第三方平台提供的绘图服务，根据图片和提示词生成新图片。（现已支持视频生成）",
       "author": {
@@ -6050,9 +6050,10 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.pan-ice.music",
-      "version": "1.4.7",
+      "version": "1.9.2",
+      "plugin_type": "media",
       "name": "音乐插件",
-      "description": "搜索点歌、解析音乐链接，发送语音音频，支持网易云音乐和QQ音乐",
+      "description": "搜索点歌、解析音乐链接，支持网易云、QQ音乐、B站和酷狗",
       "author": {
         "name": "磐冰",
         "url": "https://github.com/pan-ice"
@@ -6062,13 +6063,19 @@
         "repository": "https://github.com/pan-ice/maibot-music",
         "issues": "https://github.com/pan-ice/maibot-music/issues"
       },
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "icon-square.png"
+        }
+      },
       "host_application": {
         "min_version": "1.0.9",
-        "max_version": "1.99.99"
+        "max_version": "1.4.99"
       },
       "sdk": {
-        "min_version": "2.5.1",
-        "max_version": "2.99.99"
+        "min_version": "2.6.0",
+        "max_version": "2.23.99"
       },
       "dependencies": [
         {
@@ -6080,11 +6087,17 @@
           "type": "python_package",
           "name": "cryptography",
           "version_spec": ">=42.0.0"
+        },
+        {
+          "type": "python_package",
+          "name": "opencc",
+          "version_spec": ">=1.1.9,<2"
         }
       ],
       "capabilities": [
         "send.text",
-        "send.custom"
+        "send.custom",
+        "llm.generate"
       ],
       "i18n": {
         "default_locale": "zh-CN",
@@ -6092,6 +6105,9 @@
           "zh-CN"
         ]
       }
+    },
+    "assets": {
+      "icon_64": "icons/github.pan-ice.music.webp"
     }
   },
   {
@@ -15941,7 +15957,7 @@
       "manifest_version": 2,
       "id": "local.bilibili-autopilot",
       "name": "B站自主浏览与评论",
-      "version": "0.8.15",
+      "version": "0.8.16",
       "description": "自主决定何时浏览 B 站和发表评论，检查别人对麦麦评论的回复并决定是否接话，支持预览、管理页、限额和持久化去重。",
       "author": {
         "name": "sakura桜花",
@@ -15990,6 +16006,7 @@
         "send.text",
         "send.image",
         "send.custom",
+        "maisaka.context.append",
         "api.call",
         "chat.get_group_streams"
       ],
@@ -19463,7 +19480,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "WhiteCloudOL.maimai-tts-plugin",
-      "version": "2.2.8",
+      "version": "2.2.9",
       "name": "麦麦多平台TTS语音",
       "description": "多平台文本转语音，内置插件WebUI，支持模型管理、音色管理、音频复刻等，支持OpenAI、阿里百炼、Minimax、火山引擎、BreezeTTS等多个API服务商",
       "plugin_type": "media",
@@ -21894,7 +21911,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "hhjju.maibot-antigravity",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "name": "MaiBot Agy（反重力額度）",
       "description": "用 Google 帳號登入 Antigravity，把它的 Gemini / Claude 額度當成 MaiBot 的 LLM Provider，不需要 API Key。",
       "author": {
@@ -21944,7 +21961,7 @@
           "client_type": "antigravity",
           "name": "Antigravity（反重力）",
           "description": "Google 帳號登入，使用 Antigravity 額度（Gemini / Claude）。",
-          "version": "0.1.0"
+          "version": "0.1.1"
         }
       ],
       "i18n": {
@@ -24541,7 +24558,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "feiyu.voice-cover",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "name": "麦弦",
       "description": "让麦麦不止陪你聊天，还能用自己的声音为你唱歌：群聊点歌、58 秒副歌 / 整首完整语音 / MP3 直发、清唱猜歌，练出专属音色。",
       "author": {
@@ -25400,9 +25417,9 @@
       "manifest_version": 2,
       "id": "github.ffffffpy.chatgpt_subscription",
       "plugin_type": "provider",
-      "name": "MaiBot ChatGPT Subscription Provider",
-      "description": "独立 SIWC 会话；文本、Planner 函数工具与视觉输入",
-      "version": "0.5.0",
+      "name": "MaiBot ChatGPT 订阅助手",
+      "description": "登录你的 ChatGPT 账号，让 MaiBot 聊天、看图和使用工具。",
+      "version": "0.5.1",
       "author": {
         "name": "Helw",
         "url": "https://github.com/FFFFFFpy"
@@ -25646,7 +25663,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.arkmaster.arknights-master",
-      "version": "2.6.5",
+      "version": "2.6.6",
       "name": "憧憬成为明日方舟糕手",
       "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒，自带回复延迟和黑白名单。",
       "author": {
@@ -25809,7 +25826,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.nethielchou.mai-wardrobe",
-      "version": "0.4.0",
+      "version": "0.4.2",
       "plugin_type": "game",
       "name": "麦麦衣橱，换装大作战",
       "description": "给麦麦一座自己的衣柜：她按人设、天气和场合自己决定穿什么、戴什么、带什么，连发型和妆容一起搭；穿过的会记下来，也能自己买新的、丢掉旧的；管理员可以干涉。",
@@ -25869,7 +25886,7 @@
       "manifest_version": 2,
       "id": "rainbear.mai-offline-bell",
       "name": "麦麦掉线铃",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "定时查询 OneBot 11 客户端（NapCat、SnowLuma 等）报告的 QQ 在线状态，通过 Server 酱、PushPlus、飞书、钉钉或 Bark 发送掉线、探测异常和恢复通知。",
       "author": {
         "name": "rainbear",
@@ -26019,7 +26036,7 @@
     "id": "github.bluemika111.maibot-matrix-adapter",
     "manifest": {
       "manifest_version": 2,
-      "version": "0.1.0",
+      "version": "0.1.6",
       "name": "Matrix 适配器",
       "description": "通过 Matrix Client-Server API 接入任意 Matrix 服务器，支持用户名密码登录、端到端加密与双向消息路由",
       "author": {
@@ -26089,7 +26106,8 @@
           "zh-CN"
         ]
       },
-      "id": "github.bluemika111.maibot-matrix-adapter"
+      "id": "github.bluemika111.maibot-matrix-adapter",
+      "plugin_type": "adapter"
     },
     "assets": {
       "icon_64": "icons/github.bluemika111.maibot-matrix-adapter.webp"
@@ -26233,6 +26251,99 @@
         ]
       },
       "plugin_type": "media"
+    }
+  },
+  {
+    "id": "frbkas.say-something",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "frbkas.say-something",
+      "name": "麦叠没话找话",
+      "version": "1.5.2",
+      "description": "群里安静久了，它会自己找点话说：顺手翻到条新闻，先把原文链接甩出来，再补一句自己的吐槽——像群里那个平时潜水、偶尔冒泡还带点梗的人。读哪条、发不发、什么时候发都由它自己判断，可能一连几天不提资讯，也可能一晚上聊好几条，这不是坏了。",
+      "author": {
+        "name": "frbkas",
+        "url": "https://github.com/frbkas"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/frbkas/maimai-say-something",
+        "homepage": "https://github.com/frbkas/maimai-say-something",
+        "documentation": "https://github.com/frbkas/maimai-say-something#readme",
+        "issues": "https://github.com/frbkas/maimai-say-something/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.9",
+        "max_version": "1.9.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.99.99"
+      },
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "dependencies": [],
+      "llm_providers": [],
+      "capabilities": [
+        "chat.get_all_streams",
+        "message.get_by_time_in_chat",
+        "maisaka.proactive.trigger",
+        "send.text",
+        "send.custom"
+      ],
+      "plugin_type": "chat",
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "icon.png",
+          "fallback": "newspaper"
+        }
+      },
+      "changelog": "CHANGELOG.md"
+    },
+    "assets": {
+      "icon_64": "icons/frbkas.say-something.webp"
+    }
+  },
+  {
+    "id": "local.reply-model-router",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "local.reply-model-router",
+      "version": "1.2.1",
+      "name": "群聊/私聊回复模型路由",
+      "description": "按群聊、私聊或指定会话为 replyer 选择不同模型，并可为严格模型合并多条 system 消息；不修改 MaiBot 核心代码。",
+      "author": {
+        "name": "SmallYii",
+        "url": "https://github.com/SmallYii"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/SmallYii/maibot-reply-model-router",
+        "issues": "https://github.com/SmallYii/maibot-reply-model-router/issues",
+        "documentation": "https://github.com/SmallYii/maibot-reply-model-router#readme"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [],
+      "plugin_type": "extension",
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
     }
   }
 ]
