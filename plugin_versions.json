@@ -49887,6 +49887,89 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.8.16",
+          "tag": "v0.8.16",
+          "commit": "600d988f531d4ec73f52915e0a476d565faac1cf",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T07:16:43Z",
+          "release_url": "https://github.com/namchengwuqiu/bilibili_autopilot/releases/tag/v0.8.16",
+          "release_notes": "- 修复麦麦在后续群聊里看不到自己分享的 B 站视频和感想的问题。QQ 群记录确认卡片送达后，插件会把视频标题和链接写入该群的聊天上下文，保留卡片的消息编号和发送者。群友可以直接引用卡片或追问刚才分享的视频。\n- 分享感想成功发出后会作为麦麦自己的发言进入上下文。关闭小程序卡片时，群里实际发出的感想和视频链接会一起同步。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.bilibili-autopilot",
+            "name": "B站自主浏览与评论",
+            "version": "0.8.16",
+            "description": "自主决定何时浏览 B 站和发表评论，检查别人对麦麦评论的回复并决定是否接话，支持预览、管理页、限额和持久化去重。",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/bilibili_autopilot",
+              "homepage": "https://github.com/namchengwuqiu/bilibili_autopilot",
+              "documentation": "https://github.com/namchengwuqiu/bilibili_autopilot#readme",
+              "issues": "https://github.com/namchengwuqiu/bilibili_autopilot/issues"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.10",
+              "max_version": "1.4.8"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": "==17.4.2"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=8,<9"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10"
+              }
+            ],
+            "capabilities": [
+              "llm.generate",
+              "config.get",
+              "send.text",
+              "send.image",
+              "send.custom",
+              "maisaka.context.append",
+              "api.call",
+              "chat.get_group_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "integration",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "play",
+                "background": "#E7F9FF"
+              }
+            }
+          }
+        },
+        {
           "version": "0.8.15",
           "tag": "v0.8.15",
           "commit": "a88546ffdf62479706339b80f76a31ac60c49781",
