@@ -79080,6 +79080,81 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.2.4",
+          "tag": "v0.2.4",
+          "commit": "73940b98e2d88d34513d277d700cb95065b790f5",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T04:47:28Z",
+          "release_url": "https://github.com/Allure-Gui/feiyu-cover-plugin/releases/tag/v0.2.4",
+          "release_notes": "配套翻唱后端 API：`v0.3.2`（[feiyu-cover-api v0.3.2](https://github.com/Allure-Gui/feiyu-cover-api/releases/tag/v0.3.2)），升级保留原有配置、音色预设与猜歌积分。\n\n### 核心更新\n- **修复 `feiyu_cover_status` 跨会话隐私隔离**：\n  - 补齐插件总开关、`_check_scope` 群聊/私聊黑白名单权限校验及缺失 `stream_id` 拦截；\n  - 未传 `job_id` 时仅检索当前会话的待处理任务；显式传入 `job_id` 时强制校验归属当前会话，并增加远端 `stream_id` 二次防线；\n  - 移除空闲状态下读取后端全局 `GET /jobs` 的兜底逻辑，改为按 `stream_id` 独立维护本会话最近完成交付记录（带过期清理，并区分试听工坊与常规发歌文案），杜绝不同群聊/私聊之间泄露点歌信息。\n- **猜歌题库边界加固**：本地复用曲库自动过滤本地上传音源（`upload` / `local`），并为猜歌作答补齐会话参数校验。\n- **回归测试覆盖**：新增 6 组跨会话状态查询隔离回归测试（全量 51 项 Python 单元测试 + 23 项 WebUI Node 单元测试全部通过）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "feiyu.voice-cover",
+            "version": "0.2.4",
+            "name": "麦弦",
+            "description": "让麦麦不止陪你聊天，还能用自己的声音为你唱歌：群聊点歌、58 秒副歌 / 整首完整语音 / MP3 直发、清唱猜歌，练出专属音色。",
+            "author": {
+              "name": "Allure-Gui",
+              "url": "https://github.com/Allure-Gui"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Allure-Gui/feiyu-cover-plugin",
+              "homepage": "https://github.com/Allure-Gui/feiyu-cover-plugin",
+              "documentation": "https://github.com/Allure-Gui/feiyu-cover-plugin/blob/main/README.md",
+              "issues": "https://github.com/Allure-Gui/feiyu-cover-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.13.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "psutil",
+                "version_spec": ">=6.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              }
+            ],
+            "plugin_type": "media",
+            "capabilities": [
+              "config.get",
+              "send.hybrid",
+              "send.text",
+              "send.image",
+              "chat.get_all_streams",
+              "message.get_recent",
+              "maisaka.context.append",
+              "render.html2png",
+              "desktop_pet.say",
+              "desktop_pet.play_event"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "music",
+                "background": "#DBE7FB"
+              }
+            }
+          }
+        },
+        {
           "version": "0.2.3",
           "tag": "v0.2.3",
           "commit": "86dfd97de9ed2222df5ee8edd48cbed953fc8349",
