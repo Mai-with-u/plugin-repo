@@ -81322,6 +81322,76 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.5.1",
+          "tag": "v0.5.1",
+          "commit": "02aa50c7bfe5718b207c8cfc63dd5915abf6eaaa",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T12:03:19Z",
+          "release_url": "https://github.com/FFFFFFpy/maibot-chatgpt/releases/tag/v0.5.1",
+          "release_notes": "## 更新内容\r\n\r\n- 优化插件市场名称和中文简介，让功能更容易理解。\r\n- 重写 README 安装与连接指南。\r\n- 区分普通用户快速开始和进阶技术说明。\r\n- 保留原有功能及技术文档。\r\n\r\n本版本主要为说明文档优化，不涉及运行代码变更。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.ffffffpy.chatgpt_subscription",
+            "plugin_type": "provider",
+            "name": "MaiBot ChatGPT 订阅助手",
+            "description": "登录你的 ChatGPT 账号，让 MaiBot 聊天、看图和使用工具。",
+            "version": "0.5.1",
+            "author": {
+              "name": "Helw",
+              "url": "https://github.com/FFFFFFpy"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/FFFFFFpy/maibot-chatgpt"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.4.8"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.23.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.28.1,<0.29"
+              },
+              {
+                "type": "python_package",
+                "name": "PyJWT",
+                "version_spec": ">=2.15.1,<3"
+              },
+              {
+                "type": "python_package",
+                "name": "cryptography",
+                "version_spec": ">=50.0.2,<51"
+              }
+            ],
+            "llm_providers": [
+              {
+                "client_type": "maibot.chatgpt.subscription",
+                "version": "0.5.0"
+              }
+            ],
+            "capabilities": [],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "locales_path": "_locales",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.5.0",
           "tag": "v0.5.0",
           "commit": "f3a4ae4d66d09d29c7b52c15ccab73586a2bf730",
