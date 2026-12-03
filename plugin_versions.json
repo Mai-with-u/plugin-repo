@@ -82832,6 +82832,50 @@
               ]
             }
           }
+        },
+        {
+          "version": "1.2.0",
+          "tag": "v1.2.0",
+          "commit": "26d3c1b9953591a0bd85ca8fa83afefefbc60711",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-01T12:03:51Z",
+          "release_url": "https://github.com/SmallYii/maibot-reply-model-router/releases/tag/v1.2.0",
+          "release_notes": "## 1.2.0\r\n\r\n- 新增熔断与兜底：被动读取 MaiBot 日志里的模型失败事件（不额外消耗 token），某个模型在统计窗口内连续失败达到阈值就熔断一段时间，熔断期间自动改用「兜底模型」；兜底模型选「跟随全局模型」即回落到 MaiBot 全局 replyer 模型列表。\r\n- 解决把某个群钉死在不稳定上游时「一直重试、最终没有回复」的问题：被显式指定的模型在宿主里没有跨模型 failover，只能靠插件事先避让。\r\n- 新增配置项：`fallback_model`（兜底模型）、`failure_threshold`（熔断阈值，默认 2 次）、`failure_window_seconds`（统计窗口，默认 300 秒）、`cooldown_seconds`（熔断时长，默认 300 秒）。\r\n- 熔断只在目标模型上生效：熔断期间命中该模型的会话改用兜底模型，其他模型不受影响；冷却结束自动恢复重试原模型。\r\n- 配置页拆成四个分区，按「插件设置 → 群聊路由 → 私聊路由 → 兜底与熔断」排列：模型目录、数据库路径、合并 system 消息的模型归入「插件设置」，群聊相关选项进「群聊路由」，私聊相关选项进「私聊路由」，熔断参数进「兜底与熔断」。\r\n- 配置文件同步拆成 `[plugin]` / `[group]` / `[private]` / `[fallback]` 四段；旧版 `[routing]` 段与放在 `[plugin]` 里的熔断参数在加载时自动迁移，旧配置无需手工改动。\r\n- 「合并 system 消息的模型」默认勾选「麦麦特调回复」与「麦麦特调回复（今日版）」。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.reply-model-router",
+            "version": "1.2.0",
+            "name": "群聊/私聊回复模型路由",
+            "description": "按群聊、私聊或指定会话为 replyer 选择不同模型，并可为严格模型合并多条 system 消息；不修改 MaiBot 核心代码。",
+            "author": {
+              "name": "SmallYii",
+              "url": "https://github.com/SmallYii"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/SmallYii/maibot-reply-model-router",
+              "issues": "https://github.com/SmallYii/maibot-reply-model-router/issues",
+              "documentation": "https://github.com/SmallYii/maibot-reply-model-router#readme"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [],
+            "plugin_type": "extension",
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
         }
       ],
       "ignored_tags": [],
