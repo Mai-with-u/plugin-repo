@@ -80558,6 +80558,74 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.4.0",
+          "tag": "v0.4.0",
+          "commit": "1022c8d405af39526f4b1644615298cf7e42b5c6",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-04T02:37:14Z",
+          "release_url": "https://github.com/Allure-Gui/maibot-arknights-wiki/releases/tag/v0.4.0",
+          "release_notes": "## v0.4.0 更新要点\r\n\r\n- **全新「PRTS Night-Ops」4K 去雾卡片视觉**：重构全套 16 种 2x 黑曜战术卡片，新增 6 套分场景 Q 版阿米娅动作贴纸、纤细灵动页脚与 47 条动态叮嘱、极简断点底线标签，精修帮助页并补齐 PRTS Wiki × 企鹅物流 × 明日方舟一图流三方数据源署名。\r\n- **发图效率大幅提速**：L1 内存真 LRU（64 张）+ L2 磁盘持久化渲染缓存 + Single-Flight 并发合并 + 12 并发静态图床 + 零模糊渲染样式 + 超长图自适应轻量化编码 + 启动静默预热。\r\n- **重磅新功能与大词典**：新增材料刷取效率推荐（`/方舟 刷取`）、罗德岛今日运势签（`/方舟 运势`）、真实 50 抽软保底模拟十连（`/方舟 十连` / `水位`）、干员双栏战术对比（`/方舟 对比`）与人设活动提醒；黑话词典扩充至 540 条实名核验干员与敌人别名，并升级敌人中文双引号与前缀搜索兜底。\r\n- **问题修复与稳定性**：修复 60 秒先发图 `/公招` 回溯、小车权重与降级兜底、BOSS 核心天赋与链式继承、嵌套模板数值清洗、活动结束边界失效与同分钟刷材缓存刷新，并补齐离线单元测试套件。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "feiyu.arknights-wiki",
+            "version": "0.4.0",
+            "name": "明日方舟wiki插件",
+            "description": "《明日方舟》PRTS Wiki 全能查询与互动插件：支持方舟黑话语境感知与自定义外号、干员技能/模组/材料/总账/语音/档案/双栏对比、企鹅物流×一图流刷材效率、公招保底与截图识图、BOSS 天赋与机制、当期活动卡池与人设口吻到期提醒、每日运势签与真实水位模拟十连，搭载「PRTS Night-Ops」黑曜战术 2x 高清卡片与 L2 磁盘极速缓存（纯代码 MIT）。",
+            "author": {
+              "name": "Allure-Gui",
+              "url": "https://github.com/Allure-Gui"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Allure-Gui/maibot-arknights-wiki",
+              "homepage": "https://github.com/Allure-Gui/maibot-arknights-wiki",
+              "documentation": "https://github.com/Allure-Gui/maibot-arknights-wiki/blob/main/README.md",
+              "issues": "https://github.com/Allure-Gui/maibot-arknights-wiki/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.13.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              }
+            ],
+            "plugin_type": "data",
+            "capabilities": [
+              "config.get",
+              "chat.get_all_streams",
+              "message.get_recent",
+              "message.get_by_id",
+              "llm.generate",
+              "send.text",
+              "send.image",
+              "render.html2png"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "book-open",
+                "background": "#171B24"
+              }
+            }
+          }
+        },
+        {
           "version": "0.3.2",
           "tag": "v0.3.2",
           "commit": "d0ecd4a70d719252c1729e561f9445a6cd3bff30",
