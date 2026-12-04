@@ -68199,6 +68199,69 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.6.2",
+          "tag": "0.6.2",
+          "commit": "6716f5513c890b866cac7e40dae6dba98c14c7f2",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-03T20:24:21Z",
+          "release_url": "https://github.com/kamionichan/maibot-search-hub/releases/tag/0.6.2",
+          "release_notes": "适配 MaiBot 1.4.4 及以后的版本。**用 MaiBot 1.4.4 以后版本的，请尽快更新。**\n\n### 修正\n\n- **MaiBot 1.4.9 上麦麦起不来**：1.4.9 自带的 httpx 是 0.29.0，插件声明只支持到 0.28，MaiBot 因此拒绝启动整个麦麦（不只是这个插件），日志里是“插件依赖与共享环境冲突……要求 httpx>=0.28.1,<0.29，当前安装 0.29.0”。现在声明支持 0.28 和 0.29。\n- **MaiBot 1.4.4 起搜索全部失败**：1.4.4 开始，MaiBot 会删掉工具声明里没有的参数，插件用来确认“这次搜索确实是麦麦本轮发起的”那个内部字段也被删了，于是每次搜索、读原文都返回“未获授权，已拒绝”，麦麦反复重试也没用。现在把这个字段写进了工具声明（说明里注明由插件填写、模型不要填），能正常通过。模型自己乱填的聊天编号等身份字段，MaiBot 照样会删掉，插件也照样不信任。\n- **搜索被拒时麦麦不再反复重试**：原来的提示写着“请重新调用”，授权出问题时麦麦一轮里会连试好几次（正式实例最多 7 次）。现在提示“本轮用不了，不要再调用，按已有信息回答”。\n\n### 已知限制\n\n- **MaiBot 1.4.4 起，读原文的“别名”不再生效**：插件从 0.5.3 起认 `source`、`url` 等写法（模型有时照别的读取工具的习惯这么写），但 1.4.4 起 MaiBot 会先把没声明的参数删掉，这时读原文会失败，插件会在失败提示里告诉麦麦“网址只能填在 ref 里”，麦麦能不能改对再读一次取决于模型。插件不在 MaiBot 删之前替它改名，因为分不清这次调用的是不是本插件的读取工具：装了别的同名读取插件时，改名会弄坏那个插件的参数。\n\n### 调整\n\n- **以图搜番自动切黑边**：trace.moe 搜索时自动切掉手机截屏、视频截图四周的黑边再比对，带黑边的截图更容易认出来。按 trace.moe 的说明，不多耗次数。\n- **Tavily 也按时间筛选**：问“最新”“今天”的事时，Tavily 只返回最近一个月 / 一天的网页（和 Brave、Serper 等来源一样）；原来 Tavily 不管这个，照样会返回旧文章。\n\n### 升级注意\n\n- 如果麦麦因为上面第一条已经起不来，WebUI 的插件市场也用不了（市场在麦麦里面，麦麦没启动就打不开）。要先停用**所有**装着旧版本插件的麦麦里的这个插件：\n  1. 看 MaiBot 日志里那条“插件依赖与共享环境冲突”，它会列出每个有冲突的麦麦，格式是 `名字 (编号) / kamionichan.search_hub`。只装了一个麦麦的话就只有一条。\n  2. 找到每个列出的麦麦的目录：在 MaiBot 工作区执行 `maibot host status -d <工作区目录>`（宿主还在运行时用这个；宿主已经退出时改用 `maibot host list -d <工作区目录>`），按编号对应 `directory`。常见的是工作区里的 `bots/<编号>/`，但从旧版本原地升级或手动登记的麦麦可能在别的目录。打开那个目录下的 `plugins/<本插件目录>/config.toml`，在 `[plugin]` 里把 `enabled` 改成 `false`。**漏掉任何一个，所有麦麦都还是起不来**（MaiBot 启动前会检查所有麦麦的插件，哪怕那个麦麦设成了不自动启动）。\n  3. 启动麦麦，到每个麦麦的插件市场把本插件更新到 0.6.2，再把 `enabled` 改回 `true`，确认插件加载了。",
+          "manifest": {
+            "manifest_version": 2,
+            "version": "0.6.2",
+            "name": "MaiBot 搜索中枢",
+            "description": "文字搜索与以图搜图：自动组合多个搜索来源，截图可认番剧、角色和出处；长搜索转后台不占用聊天，结果带编号自然接回对话。",
+            "author": {
+              "name": "kamionichan",
+              "url": "https://github.com/kamionichan"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/kamionichan/maibot-search-hub",
+              "issues": "https://github.com/kamionichan/maibot-search-hub/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.17",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.99.0"
+            },
+            "capabilities": [
+              "maisaka.proactive.trigger",
+              "maisaka.context.resolve_image",
+              "send.text",
+              "web.search",
+              "web.fetch",
+              "api.call",
+              "component.list_loaded_plugins",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh_CN"
+            },
+            "id": "kamionichan.search_hub",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.28.1,<0.30"
+              }
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.svg",
+                "fallback": "search",
+                "background": "#4f7cff"
+              }
+            },
+            "changelog": "CHANGELOG.md"
+          }
+        },
+        {
           "version": "0.6.1",
           "tag": "0.6.1",
           "commit": "c87c0e326ac24543c997363c6e190c310055c519",
