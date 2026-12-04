@@ -82381,6 +82381,69 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.4.3",
+          "tag": "v0.4.3",
+          "commit": "f38661c0290fd50e65fa03dc7d3a3684de50fed4",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-04T02:29:22Z",
+          "release_url": "https://github.com/NethielChou/maibot-wardrobe/releases/tag/v0.4.3",
+          "release_notes": "﻿## 麦麦衣橱 v0.4.3\n\n修复衣柜查询路径绕过分渠道隐私设置（v0.4.1 遗留）。\n\n### 问题\n\n**`/衣橱 衣柜` 与 `wardrobe_list` 工具绕过分渠道隐私设置**\n\n- 现象：总开关为 `auto`、私聊分渠道设为 `hidden` 或 `count` 时，发送 `/衣橱 衣柜 内裤` 或由模型调用 `wardrobe_list`，仍会按未收窄的 `full` 档输出贴身层单品名称与颜色。\n- 根因：这两处调用 `visibility.resolve_mode()`（只吃 `mode` + `channel`），而不是 `resolve_mode_scoped()`（额外应用 `group_pref` / `private_pref`）。\n- v0.4.1 只修了 `visibility.project()` 的调用点，漏了这两条衣柜查询路径。\n\n### 修复\n\n两处改用 `visibility.resolve_mode_scoped()`。\n\n### 新增测试\n\n`test_privacy_exits.py` —— **穷举**所有隐私出口逐一核对：\n\n- 所有 `resolve_mode()` 裸调用必须只出现在 `resolve_mode_scoped()` 内部\n- 所有 `format_wardrobe()` 的 `discreet` 参数必须来自 `resolve_mode_scoped()`\n- 所有 `visibility.project()` 调用必须传 `group_pref` / `private_pref`\n- 复现审核描述的攻击场景，验证已被堵住\n\n全部 28 项测试通过。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.nethielchou.mai-wardrobe",
+            "version": "0.4.3",
+            "plugin_type": "game",
+            "name": "麦麦衣橱，换装大作战",
+            "description": "给麦麦一座自己的衣柜：她按人设、天气和场合自己决定穿什么、戴什么、带什么，连发型和妆容一起搭；穿过的会记下来，也能自己买新的、丢掉旧的；管理员可以干涉。",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "shirt",
+                "background": "#C24D24"
+              }
+            },
+            "author": {
+              "name": "NethielChou",
+              "url": "https://github.com/NethielChou"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/NethielChou/maibot-wardrobe",
+              "homepage": "https://github.com/NethielChou/maibot-wardrobe",
+              "documentation": "https://github.com/NethielChou/maibot-wardrobe/blob/main/README.md",
+              "issues": "https://github.com/NethielChou/maibot-wardrobe/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.13",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "llm.generate",
+              "config.get",
+              "render.html2png",
+              "message.get_recent",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.4.0",
           "tag": "v0.4.0",
           "commit": "7f09f3b0e5e78acf5bb47525f91c02db536f50d6",
