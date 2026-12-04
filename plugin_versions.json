@@ -76990,6 +76990,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.3.0",
+          "tag": "v1.3.0",
+          "commit": "905742c070d61210a9b5b1881d056673f5adcdd2",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-03T11:27:41Z",
+          "release_url": "https://github.com/met-tk/maibot-fishaudio-voice-pro/releases/tag/v1.3.0",
+          "release_notes": "## Fish Audio TTS Voice Clone (Pro) v1.3.0\n\n### 核心更新内容\n1. **实时获取 Fish Audio 官方模型列表与配置页下拉动态更新**\n   - 新增基于官方文档（`https://docs.fish.audio/overview/capabilities.md`）的模型列表自动同步能力，支持三级解析降级（`capabilities.md` -> `openapi.json` -> `capabilities` 网页与内置兜底列表），无需等待插件发版即可识别官方后续新增模型。\n   - 重写 `get_webui_config_schema()`，在打开配置页时实时将最新模型列表注入 WebUI「TTS 模型」下拉选单（保留用户自定义模型ID，自动移除已废弃别名）。\n   - 支持插件加载时异步刷新、每 6 小时后台周期同步及本地磁盘缓存持久化（`fishaudio_models_cache.json`）。\n   - 新增配置页运行时控件（`config_widgets`），实时展示当前已同步的模型列表、来源与更新时间，并提供「刷新模型列表」按钮即时手动同步；同时暴露跨插件公共接口 `@API(\"fish_models\")`。\n2. **默认模型切换为 `s3-pro-free` 并提供兼容迁移保护**\n   - 将默认 TTS 模型由已取代的 `s2.1-pro-free` 切换为官方最新免费旗舰 `s3-pro-free`。\n   - 对旧配置中保留的 `model = \"s2.1-pro-free\"` 自动平滑迁移至 `s3-pro-free`。\n   - 新增协议保护：当使用 `s3-pro-free` 且配置了 `latency = \"low\"` 时，在合成请求构造阶段自动回落至 `\"balanced\"` 并记录告警日志，避免接口拒绝。\n3. **新增前置 Prompt 语音裁决（`[voice_gate]`）**\n   - 在 `auto_voice.mode = \"planner\"` 下支持于主 Planner 请求前结合最近对话上下文及自定义 `decision_prompt` 输出 `force` / `forbid` / `auto` 三态裁决与硬干涉控制，支持快速本地规则短路、Tool Loop 同轮决策缓存及 `force` 裁决纯文本出站兜底强转。\n\n### 验证说明\n- 离线单元测试套件：`49` 项全部通过（含模型文档解析、降级兜底、配置迁移、动态 Schema 注入、运行时控件、公开 API 及 `[voice_gate]` 全链路测试）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "custom.maibot-fishaudio-voice-pro",
+            "name": "Fish Audio TTS Voice Clone (Pro)",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "volume-2"
+              }
+            },
+            "version": "1.3.0",
+            "description": "Fish Audio TTS 与音色克隆 MaiBot 插件，适配 /v1/tts (默认 s3-pro-free，支持 s3-pro / drama-3 / s2.1-pro / s2-pro / s1)，支持从官方文档实时获取与刷新模型列表、前置 Prompt 语音裁决 ([voice_gate])、行内情绪与语气标签自动注入、/fishaudio [emo] 强制语音命令、Planner 自主决策语音回复、独立温度/概率滑块、云端 reference_id 与本地 voices/ MessagePack 即时复刻及 ffmpeg 本地调音",
+            "author": {
+              "name": "met-tk",
+              "url": "https://github.com/met-tk"
+            },
+            "license": "MIT",
+            "plugin_type": "media",
+            "urls": {
+              "repository": "https://github.com/met-tk/maibot-fishaudio-voice-pro",
+              "homepage": "https://github.com/met-tk/maibot-fishaudio-voice-pro",
+              "documentation": "https://github.com/met-tk/maibot-fishaudio-voice-pro#readme",
+              "issues": "https://github.com/met-tk/maibot-fishaudio-voice-pro/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "1.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.custom",
+              "message.get_by_id",
+              "chat.get_all_streams",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.2.0",
           "tag": "v1.2.0",
           "commit": "4567570689cc07f63a960883397ff21b13abbe13",
