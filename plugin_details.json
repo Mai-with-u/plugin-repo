@@ -202,7 +202,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "internetsb.maizone",
-      "version": "3.0.4",
+      "version": "3.0.5",
       "name": "Maizone（麦麦空间）",
       "description": "让麦麦阅读、评论、点赞、发送QQ空间。为插件提供发送说说接口",
       "author": {
@@ -215,11 +215,11 @@
       },
       "host_application": {
         "min_version": "1.0.0",
-        "max_version": "1.99.99"
+        "max_version": "1.4.99"
       },
       "sdk": {
         "min_version": "1.0.0",
-        "max_version": "2.99.99"
+        "max_version": "2.22.99"
       },
       "dependencies": [
         {
@@ -9745,7 +9745,8 @@
     "id": "haitai-git.chat-style-translator",
     "manifest": {
       "manifest_version": 2,
-      "version": "1.0.1",
+      "version": "1.0.2",
+      "plugin_type": "chat",
       "name": "聊天风格转译",
       "description": "绑定 QQ 群后自动收集群友对话（也可用 /风格拉取历史 从 NapCat 直接回填历史消息），在后台用 LLM 分析群聊场景、说话对象与每位群友的聊天风格，生成可审核、可融合、可编辑的风格模型；通过黑名单语义过滤剔除不合语境的语句；审核通过后，AI 自身行为风格保持不变，每次生成回复草稿后检索该群风格并做轻度微调（只改几个词，原意严格不变）。内置回复乱码拦截：AI 回复出现乱码、指令残片或内部标识符泄漏时自动要求回复器重新生成。内置微调前黑名单：回复草稿中出现黑名单词（仅支持中文词条）时，先在风格微调前删除（可开启语义换词匹配，基于没删前的整句理解意思、补字保持原意；语义换词匹配生效时直接返回删词补意结果、不再叠加回复后风格微调，仅字面删词命中时仍继续回复后微调）。",
       "author": {
@@ -9761,7 +9762,7 @@
       },
       "host_application": {
         "min_version": "1.4.8",
-        "max_version": "1.4.8"
+        "max_version": "1.4.9"
       },
       "sdk": {
         "min_version": "2.23.0",
@@ -20793,7 +20794,7 @@
     "id": "kamionichan.search_hub",
     "manifest": {
       "manifest_version": 2,
-      "version": "0.6.1",
+      "version": "0.6.2",
       "name": "MaiBot 搜索中枢",
       "description": "文字搜索与以图搜图：自动组合多个搜索来源，截图可认番剧、角色和出处；长搜索转后台不占用聊天，结果带编号自然接回对话。",
       "author": {
@@ -20831,7 +20832,7 @@
         {
           "type": "python_package",
           "name": "httpx",
-          "version_spec": ">=0.28.1,<0.29"
+          "version_spec": ">=0.28.1,<0.30"
         }
       ],
       "display": {
@@ -23780,8 +23781,8 @@
           "fallback": "volume-2"
         }
       },
-      "version": "1.2.0",
-      "description": "Fish Audio TTS 与音色克隆 MaiBot 插件，适配 /v1/tts (s2.1-pro-free / s2.1-pro / s2-pro / drama-3)，支持行内情绪与语气标签自动注入（LLM + 规则混合与原文防篡改校验）、/fishaudio [emo] 强制语音命令、Planner 自主决策语音回复、独立温度/概率滑块、云端 reference_id 与本地 voices/ MessagePack 即时复刻、三段式超时控制、退避重试、失败自动退回文字与 ffmpeg 本地调音",
+      "version": "1.3.0",
+      "description": "Fish Audio TTS 与音色克隆 MaiBot 插件，适配 /v1/tts (默认 s3-pro-free，支持 s3-pro / drama-3 / s2.1-pro / s2-pro / s1)，支持从官方文档实时获取与刷新模型列表、前置 Prompt 语音裁决 ([voice_gate])、行内情绪与语气标签自动注入、/fishaudio [emo] 强制语音命令、Planner 自主决策语音回复、独立温度/概率滑块、云端 reference_id 与本地 voices/ MessagePack 即时复刻及 ffmpeg 本地调音",
       "author": {
         "name": "met-tk",
         "url": "https://github.com/met-tk"
@@ -23961,7 +23962,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "maibot-cmd-sandbox",
-      "version": "1.5.0",
+      "version": "1.7.0",
       "name": "沙盒终端与全能系统控制 | Sandbox Terminal & Full System Control",
       "display": {
         "icon": {
@@ -23970,7 +23971,7 @@
           "fallback": "terminal"
         }
       },
-      "description": "为麦麦提供多显示器桌面截图、文件安全读写与沙盒约束、终端命令执行、进程管理、应用启动及系统电源控制，支持私聊与指定授权群聊自然语言及前缀指令。",
+      "description": "为麦麦提供多显示器桌面截图、文件安全读写与沙盒约束、终端命令执行、自主任务拆解与定时调度、沙盒工具工坊、进程管理、应用启动及系统电源控制，支持私聊与指定授权群聊自然语言及前缀指令。",
       "author": {
         "name": "met-tk",
         "url": "https://github.com/met-tk"
@@ -24005,12 +24006,21 @@
       "capabilities": [
         "send.text",
         "send.image",
+        "send.forward",
         "config.get",
+        "chat.get_all_streams",
         "chat.get_private_streams",
         "chat.get_stream_by_user_id",
         "chat.get_group_streams",
         "chat.get_stream_by_group_id",
-        "message.get_recent"
+        "message.get_recent",
+        "llm.generate",
+        "llm.generate_with_tools",
+        "llm.get_available_models",
+        "web.search",
+        "web.fetch",
+        "maisaka.reply.generate",
+        "maisaka.context.append"
       ],
       "i18n": {
         "default_locale": "zh-CN",
@@ -24913,9 +24923,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "feiyu.arknights-wiki",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "name": "明日方舟wiki插件",
-      "description": "《明日方舟》PRTS Wiki 查询与工具插件：支持方舟黑话语境感知与自定义外号、干员技能/模组/材料/总账/语音/当期活动/公招保底计算、2x 黑曜石金箔风格卡片与帮助图渲染、高清立绘直发，支持多平台与黑白名单（纯代码 MIT，按需本地缓存）。",
+      "description": "《明日方舟》PRTS Wiki 全能查询与互动插件：支持方舟黑话语境感知与自定义外号、干员技能/模组/材料/总账/语音/档案/双栏对比、企鹅物流×一图流刷材效率、公招保底与截图识图、BOSS 天赋与机制、当期活动卡池与人设口吻到期提醒、每日运势签与真实水位模拟十连，搭载「PRTS Night-Ops」黑曜战术 2x 高清卡片与 L2 磁盘极速缓存（纯代码 MIT）。",
       "author": {
         "name": "Allure-Gui",
         "url": "https://github.com/Allure-Gui"
@@ -25663,7 +25673,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.arkmaster.arknights-master",
-      "version": "2.6.6",
+      "version": "2.6.8",
       "name": "憧憬成为明日方舟糕手",
       "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒，自带回复延迟和黑白名单。",
       "author": {
@@ -25694,7 +25704,18 @@
         "max_version": "2.50.99"
       },
       "plugin_type": "extension",
-      "dependencies": [],
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "Pillow",
+          "version_spec": ">=10.0.0"
+        },
+        {
+          "type": "python_package",
+          "name": "numpy",
+          "version_spec": ">=1.24.0"
+        }
+      ],
       "capabilities": [
         "send.text",
         "send.image",
@@ -25826,7 +25847,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.nethielchou.mai-wardrobe",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "plugin_type": "game",
       "name": "麦麦衣橱，换装大作战",
       "description": "给麦麦一座自己的衣柜：她按人设、天气和场合自己决定穿什么、戴什么、带什么，连发型和妆容一起搭；穿过的会记下来，也能自己买新的、丢掉旧的；管理员可以干涉。",
@@ -26259,7 +26280,7 @@
       "manifest_version": 2,
       "id": "frbkas.say-something",
       "name": "麦叠没话找话",
-      "version": "1.5.2",
+      "version": "1.6.3",
       "description": "群里安静久了，它会自己找点话说：顺手翻到条新闻，先把原文链接甩出来，再补一句自己的吐槽——像群里那个平时潜水、偶尔冒泡还带点梗的人。读哪条、发不发、什么时候发都由它自己判断，可能一连几天不提资讯，也可能一晚上聊好几条，这不是坏了。",
       "author": {
         "name": "frbkas",
