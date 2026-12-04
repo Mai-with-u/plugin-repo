@@ -77546,6 +77546,86 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.7.0",
+          "tag": "v1.7.0",
+          "commit": "de2db130453faec9d3c78f61fb6e9774634b762f",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-03T11:19:17Z",
+          "release_url": "https://github.com/met-tk/maibot-cmd-sandbox/releases/tag/v1.7.0",
+          "release_notes": "## 更新亮点\n\n- **自然语言自主任务引擎与定时调度**：支持即时、延时、固定间隔与 5 字段 Cron 定时任务（\\/task\\ 与 \\manage_agent_task\\），后台独立多轮 Harness 循环自主拆解步骤、执行并向发起会话汇报。\n- **沙盒工具工坊（Toolsmith）**：支持 Agent 自主编写、静态安检、语法校验及在独立 \\.venv\\ 中按需安装依赖并复用自建工具（\\/tools\\ 与 \\manage_workspace_tools\\），支持周期任务编译型快路径与报错自愈。\n- **高危操作策略扩展（\\high_risk_policy\\）**：新增 \\\u0007gent_eval\\（独立安全评审 Agent 依据 \\safety_rules\\ 自动裁决，Fail-Closed）与 \\\reject\\ 模式，保留 \\confirm\\ 双重确认模式。\n- **群聊净室安全门禁与平台作用域隔离**：支持 \\platform:id\\ 跨平台防冒用、未授权群聊动态剥离系统工具、点名触发门禁、\\logical_turn_id\\ 轮次锁定及独立净室 LLM 意图核验。\n- **单元测试补充**：新增 \\\tests/\\ 测试套件覆盖 Cron 解析、任务存储、任务代理、工具工坊、安全审计与插件集成场景。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-cmd-sandbox",
+            "version": "1.7.0",
+            "name": "沙盒终端与全能系统控制 | Sandbox Terminal & Full System Control",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "terminal"
+              }
+            },
+            "description": "为麦麦提供多显示器桌面截图、文件安全读写与沙盒约束、终端命令执行、自主任务拆解与定时调度、沙盒工具工坊、进程管理、应用启动及系统电源控制，支持私聊与指定授权群聊自然语言及前缀指令。",
+            "author": {
+              "name": "met-tk",
+              "url": "https://github.com/met-tk"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/met-tk/maibot-cmd-sandbox",
+              "homepage": "https://github.com/met-tk/maibot-cmd-sandbox",
+              "documentation": "https://github.com/met-tk/maibot-cmd-sandbox#readme",
+              "issues": "https://github.com/met-tk/maibot-cmd-sandbox/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "1.0.0",
+              "max_version": "2.9.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "mss",
+                "version_spec": ">=9.0.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "config.get",
+              "chat.get_all_streams",
+              "chat.get_private_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_group_streams",
+              "chat.get_stream_by_group_id",
+              "message.get_recent",
+              "llm.generate",
+              "llm.generate_with_tools",
+              "llm.get_available_models",
+              "web.search",
+              "web.fetch",
+              "maisaka.reply.generate",
+              "maisaka.context.append"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.5.0",
           "tag": "v1.5.0",
           "commit": "ea7107a40eb75ea7146fbfc95188019cba342ca8",
