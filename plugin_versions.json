@@ -82171,6 +82171,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.8",
+          "tag": "v2.6.8",
+          "commit": "1fa296cce756ece70f636bf4f16d00670f13c571",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-03T17:08:44Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.8",
+          "release_notes": "## 2.6.8 — 收尾修复\n\nv2.6.7 大更新之后的收尾版本，处理第二轮复审遗留的 5 项，并把回归测试补齐。\n\n### 卸载与资源释放\n- `on_unload()` 现在的顺序是：先等在途任务排空（15s 主等待 + 2s 收尾），**再**关闭服务、素材库与 HTTP 连接池。\n  之前是「15s 一到就关资源」，仍在跑的渲染/抓取线程会撞上已关闭的 store 与连接池，日志里会刷一串写盘失败。\n\n### 公告解析\n- 新增 `_top_sections()`：公告页优先按二级标题（`== 标题 ==`）切节，`=== 子标题 ===` 不再截断父节正文。\n  此前带子标题的公告（如「卫戍寻访」这类只在公告里出现的特殊池）会整条解析失败而丢失。\n\n### 载荷瘦身\n- 移除 WebUI 日历载荷中的 `highlights` 死字段（声明式页面时代遗留，前端从未引用），\n  每次刷新少编 6 张 JPEG，首屏更快、内存更省。\n\n### 测试\n- 补充公告子标题的回归用例；WebUI 结构断言改为校验 `highlights` 已移除。\n- 全量 `tests/test_plugin.py` 通过（1 个跳过：替身 SDK 无 config 模块，属预期）。\n\n---\n\n## 本版同时包含 2.6.7 的大更新\n\n- **WebUI 版本日历全面重构**：PRTS 风格视觉、官方高清原图海报（两阶段渐进加载，绕开宿主 512 KiB RPC 上限）、Bento 卡片 1~8 列自适应、卡池按优先级排序。\n- **常驻玩法与 7 天分块**：集成战略、生息演算、卫戍协议等长周期内容按周分块展示，不再被当作「一个活动」拉成上百天。\n- **当日开放资源本看板**：按 04:00 换日，识别节假日全开放。\n- **`[calendar]` 保留期配置面板**：已结束活动保留天数、即将开启预告天数、常驻玩法保留天数、海报/素材缓存天数均可调。\n- **拉取提速与防卡死**：Calendar 拉取改为多线程 + 共享页面缓存；WebUI 强制刷新改为后台任务（4.5s 等待上限 + 轮询），治好 504；新增「同步数据」按钮与分步进度抽屉。\n- **磁盘缓存治理**：新增 `AssetStore.prune_disk()` / `Calendar.prune_cache()` / `Prts.prune_cache()` / `ArkService.cleanup_cache()`，总量按 300MB LRU 上限管理，过期页面缓存自动清理。\n- **一批前端与稳定性修复**：弹窗定位改用宿主 viewport 变量、移除 `body{min-height:100vh}` 修掉 iframe 高度棘轮、公告/专题页 ≤24h 偏差导致的重复卡池合并等。\n\n## 安装\n\n1. 下载 `arkmaster_arknights_master.zip`。\n2. 解压到 MaiBot 的 `plugins/` 目录（保持目录名 `github_arkmaster_arknights-master`）。\n3. 重启 MaiBot，在插件配置里按需调整 `[basic]` 前缀、`[access]` 黑白名单、`[calendar]` 保留期与 `[broadcast]` 提醒群。\n\n即插即用：`@Tool` 两个（干员数值、材料掉率），WebUI 一个自定义页面（方舟日历），其余功能全部通过 `/ark` 指令或自然语言触发。\n\n## 已知限制\n\n- 首次使用会拉一次全量数据（约 20~40 秒），之后走本地缓存。\n- 活动提醒依赖机器人当时在线；错过提醒窗口 12 小时内会补发，再久则跳过。\n- 高清海报受宿主 RPC 大小限制，单张按 tier 逐级降质，极端情况下会回退到低清。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.8",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒，自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.6.5",
           "tag": "v2.6.5",
           "commit": "a61f23fd2b5eb18c8cd7d28561cb75e3386daaab",
