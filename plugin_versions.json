@@ -53066,6 +53066,71 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.7.0",
+          "tag": "v0.7.0",
+          "commit": "1ae3e7577f2ccbe3bcc6b2db2a46697966570084",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-04T08:52:21Z",
+          "release_url": "https://github.com/SoulString-Dev/maibot-mimo-voice/releases/tag/v0.7.0",
+          "release_notes": "### 新增\n\n- **唱歌点播（`[songs]`，默认 `false`）**：管理员先发音频（语音条、mp3/wav/flac 文件或 QQ 文件消息），120 秒内用 `/voice sing add <歌名>` 入库；所有人可用 `/voice sing list` 看清单、`/voice sing <歌名/别名/标签>` 点播。最多 50 首、单首 5 分钟、单文件 20 MB；wav 默认降采样到 16 kHz 单声道（mp3/flac 原样保留）。曲库跟 `filters` 的群聊 / 私聊放行名单，不单独分群。\n- **入库流水线不拦截消息**：入站音频走 `chat.receive.after_process` 观察钩子旁路落盘到 `pending/`（不 abort、不改写原文），其他插件仍能拿到原始消息与下载链接；临时池 1 小时过期、总量超 300 MB 按最旧清理，兼作跨插件取音频的共享入口（`pending/index.json`）。\n- **维护命令**：`set <歌名> name/alias/tags <值>`（全量替换，全角/半角逗号、顿号、空格都算分隔符）、`addforce`（覆盖同名）、`del`（只认歌名，文件移到 `songs/.trash/`）。歌名与别名在库内唯一，重名请改用标签。\n- **意图层（不用打命令也能点歌）**：群里被 @ 或点名后说「唱一首雨爱」，插件把曲库候选注入本轮 planner 请求（`maisaka.planner.before_request`），模型判断要播就调用 `mimo_voice_play_song` 工具，语音条由插件直接发出。触发是正则（`songs.intent_patterns`，配置页一行一条，写错的跳过并告警），默认 `(?:唱|来|放|点)一?(?:首|个)`；`require_mention` 默认开（群里必须 @ 或点名，私聊不要求；点名按 `bot.nickname` / `alias_names` + `intent_names` 自己判，因为宿主的 `is_mentioned` 要等 `register_message` 才补）；同会话 30 秒内最多注入一次；上一轮注入的提示会在下次 planner 请求前清掉；播放工具只在该轮命中意图时暴露（曲库为空或没命中都隐藏）。\n- **随机发歌（`/voice sing random`）**：从曲库随机发一首，自动避开本会话最近放过的 3 首；可用歌不够（≤3 首）时退化为全库随机。意图层同步支持：群里被 @ 或点名后说「随机来一首」「随便放一个」也算命中（`songs.random_patterns`），模型调用 `mimo_voice_play_random` 发语音条。随机只支持全库，暂不支持按标签筛。\n- **定向发歌（管理员，仅私聊）**：`/voice sing send <目标> <歌名/别名/标签>` 把指定歌发到群或 QQ（目标写法与 `/voice say` 相同），`/voice sing random <目标>` 随机一首发过去。目标必须在 `filters` 放行名单里且没被 `/voice off` 关；不设「同目标多久只能收一次」的额外限制，冷却只算发起人（30 / 10 秒）。\n- **文件消息补链接**：QQ 私聊文件段只有 `file_id`、没有 url，插件用 `api.call` 调适配器公开的 `message.get_*_msg_history` + `file.get_*_file_url` 自己补下载地址（`songs.lookup_file_url`，默认开）；不需要改适配器。QQ 文件 CDN 只给 http，下载器因此允许 http，但内网/本机地址仍拒绝。\n\n### 加固\n\n- **重复投递判定带消息号**：同一份音频被入站钩子跑两遍（防抖插件合并后重投递）仍会挡下，但 10 分钟内真的再发一次同一首时不会再被误挡，`/voice sing addforce` 可以正常覆盖。\n- **文本里的下载链接只认 QQ 域名**：任何人照着 `[文件] x.mp3，链接: http://…` 的格式伪造一条消息，以前会让插件去下载任意公网地址；现在文本来源的链接只接受 `*.qq.com` / `*.qpic.cn` / IP 主机且路径以 `/qqdownload` 开头，适配器 API 补出来的链接不受影响。\n- **曲库总容量上限**：新增 `songs.max_total_mb`（默认 500 MB），已用空间 + 新文件超限就拒绝入库并提示先删；`addforce` 原地替换不额外占空间。\n- **曲库读写加锁**：`songs.json` 的「读 → 改 → 写」串行化，两个管理员同时 `add` / `set` 不会互相覆盖。\n- **后台维护**：每 10 分钟清一次过期的暂存音频；`songs/.trash/` 里超过 7 天的文件自动删除（以前只进不出）。\n- **`/voice sing list` 改成合并转发**：清单发成一张卡片（表头一个节点、之后**每首歌一个节点并带序号**，别名/标签再多也不会挤在一起），歌多了也不会刷屏；适配器不支持合并转发时自动退回单条文本。\n- **入库不跨会话**：临时池只认同一会话里刚发的音频（写死）。先发到群里、再去私聊 `add` 会提示「没收到音频」，入库/删除/改名仍然只能在私聊里做。\n- **下载链接每一跳都校验**：不再自动跟随跳转，跳转最多 3 次且每次重新检查域名（防公网地址 302 到内网）；域名解析结果也必须全是公网地址（防 DNS 指向内网）。\n- **意图正则设上限**：单条最多 200 字符、最多 20 条，超出的跳过并告警（匹配每条消息都要跑，防灾难性回溯）。\n- **曲库文件名校验**：`songs.json` 里带路径分隔符或 `..` 的条目直接丢弃（防被篡改后读到曲库目录之外）。\n\n### 修改\n\n- `plugin.config_version` 升到 0.7.0；`config.example.toml` 新增 `[songs]` 段 21 项（总配置 55 → 76 项）。\n- `/voice` 命令的「仅私聊」规则放开一个例外：`/voice sing`（含 `list`、点歌、`random`）在群聊里也能用；入库 / 删除 / 改名 / 定向发歌仍是仅私聊、仅管理员。\n- 新增纯标准库音频探测（`core/song_media.py`）：mp3 逐帧算时长、flac 读 STREAMINFO、wav 用 `wave`，**不依赖 ffmpeg**。\n- 时长探测失败的文件仍然可以入库和播放（发送不依赖时长），清单里显示「时长未知」而不是 `0:00`。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.SoulString-Dev.maibot-mimo-voice",
+            "version": "0.7.0",
+            "name": "MiMo TTS 语音回复",
+            "description": "用 MiMo 免费 API 音色克隆把回复按比例换成语音：内置理塘王、可爱少女、MiMo 默认女音色，可换自定义参考音频；含朗读清洗与风格指令、音色对齐与尾音修正，随机/模型请求双触发，超时自动回退文字。",
+            "author": {
+              "name": "SoulString",
+              "url": "https://github.com/SoulString-Dev"
+            },
+            "license": "MIT",
+            "plugin_type": "media",
+            "urls": {
+              "repository": "https://github.com/SoulString-Dev/maibot-mimo-voice",
+              "homepage": "https://github.com/SoulString-Dev/maibot-mimo-voice",
+              "documentation": "https://github.com/SoulString-Dev/maibot-mimo-voice/blob/main/README.md",
+              "issues": "https://github.com/SoulString-Dev/maibot-mimo-voice/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.3.99"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.12.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "chat.open_session",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "mic"
+              }
+            }
+          }
+        },
+        {
           "version": "0.6.0",
           "tag": "v0.6.0",
           "commit": "6606dced505f5dc70efabad2c167d121fbc82f71",
