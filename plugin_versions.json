@@ -83328,6 +83328,66 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.6.3",
+          "tag": "v1.6.3",
+          "commit": "fc5c75ab02570399d4c60c0e2ca47e9bb30f0c92",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-03T11:58:35Z",
+          "release_url": "https://github.com/frbkas/maimai-say-something/releases/tag/v1.6.3",
+          "release_notes": "- 规划器请求发出前会摘掉历史里堆积的旧主动任务，只留最新一条，上下文不再随轮次累积。\n- 静默时间的下限就是 30 分钟，填更短的值会被抬到下限，不再重置成默认值。\n- 规划器请求异常时的熔断保留，只当保险丝用。\n- 升级时自动撤销旧版本遗留的熔断暂停，迁移结果当场写回状态文件，重启不会反复迁移。\n- 以上改动在面板重载插件后自动生效，无需清理数据或重启 MaiBot。\n\n覆盖插件目录文件后，在面板点「重载插件」即可。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "frbkas.say-something",
+            "name": "麦叠没话找话",
+            "version": "1.6.3",
+            "description": "群里安静久了，它会自己找点话说：顺手翻到条新闻，先把原文链接甩出来，再补一句自己的吐槽——像群里那个平时潜水、偶尔冒泡还带点梗的人。读哪条、发不发、什么时候发都由它自己判断，可能一连几天不提资讯，也可能一晚上聊好几条，这不是坏了。",
+            "author": {
+              "name": "frbkas",
+              "url": "https://github.com/frbkas"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/frbkas/maimai-say-something",
+              "homepage": "https://github.com/frbkas/maimai-say-something",
+              "documentation": "https://github.com/frbkas/maimai-say-something#readme",
+              "issues": "https://github.com/frbkas/maimai-say-something/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "dependencies": [],
+            "llm_providers": [],
+            "capabilities": [
+              "chat.get_all_streams",
+              "message.get_by_time_in_chat",
+              "maisaka.proactive.trigger",
+              "send.text",
+              "send.custom"
+            ],
+            "plugin_type": "chat",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "newspaper"
+              }
+            },
+            "changelog": "CHANGELOG.md"
+          }
+        },
+        {
           "version": "1.4.0",
           "tag": "v1.4.0",
           "commit": "1ade816e8120f2d15ee96a63094733ac0e8b9ec5",
