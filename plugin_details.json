@@ -664,7 +664,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "namchengwuqiu.gemini_drawer",
-      "version": "1.16.6",
+      "version": "1.16.7",
       "name": "Gemini 绘图",
       "description": "使用 Google Gemini API或着其他第三方平台提供的绘图服务，根据图片和提示词生成新图片。（现已支持视频生成）",
       "author": {
@@ -1269,7 +1269,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "wentaoxian6-svg.rule-horror-plugin",
-      "version": "2.4.0",
+      "version": "2.7.0",
       "name": "规则怪谈插件",
       "description": "生成规则怪谈并进行互动游戏，支持 LLM 生成、提示、推理和多种结局判定。",
       "author": {
@@ -1280,17 +1280,17 @@
       "urls": {
         "repository": "https://github.com/wentaoxian6-svg/MaiBot-rule_horror_plugin",
         "homepage": "https://github.com/wentaoxian6-svg/MaiBot-rule_horror_plugin",
-        "documentation": "https://docs.mai-mai.org/develop/plugin-dev/",
+        "documentation": "https://github.com/wentaoxian6-svg/MaiBot-rule_horror_plugin/blob/main/README.md",
         "issues": "https://github.com/wentaoxian6-svg/MaiBot-rule_horror_plugin/issues"
       },
       "host_application": {
-        "min_version": "1.0.0",
-        "max_version": "1.99.99"
+        "min_version": "1.0.0"
       },
       "sdk": {
         "min_version": "2.4.0",
         "max_version": "2.99.99"
       },
+      "plugin_type": "game",
       "dependencies": [],
       "capabilities": [
         "send.text",
@@ -9884,8 +9884,8 @@
       "manifest_version": 2,
       "id": "fulawa.maibot-expenses-summary-plus",
       "name": "麦麦财务总结优化",
-      "version": "2.0.11",
-      "description": "统计当天模型调用次数和花费，支持按量/订阅/混合三种计费口径（续费日周期、自动汇率），以默认或麦晨风模式生成转发消息财报。v2.0 起改为定时抓取官方价格页、按缓存命中/未命中/输出三分与峰谷时段计价，支持超阈值挂起与管理员确认，并可用真实牌价重建账本。v2.0.2 起比价前先按币种归一化，避免 USD/CNY 混比造成误报。v2.0.8 让 /价格刷新 成功后也发一张价目表卡片。v2.0.10 修复价带错配导致的变更卡自相矛盾，并在卡片上标注供应商。v2.0.11 接入中国法定节假日与调休日历，峰谷时段判定不再误算节假日和补班日。",
+      "version": "2.1.0",
+      "description": "统计当天模型调用次数与花费：按官方牌价逐小时计价（缓存命中/未命中/输出三分、峰谷时段、法定节假日），支持按量 / 固定月费订阅 / 混合三种计费口径与账本人工修正；输出今日财报图与近期消耗趋势（按任务拆分，竖屏/大屏），可定时推送到群、可附在每日财报里。仅适配 MaiBot 1.2.x（实测 1.2.3），不兼容 1.3+ / 当前最新 1.4.9。",
       "author": {
         "name": "fulawa",
         "url": "https://github.com/ji-or-ji"
@@ -9915,6 +9915,7 @@
         "chat.get_stream_by_group_id",
         "chat.get_stream_by_user_id",
         "chat.open_session",
+        "config.get",
         "render.html2png",
         "llm.generate",
         "statistics.local.model_trend",
@@ -11809,9 +11810,9 @@
     "id": "ggsfly.stellasora-plugin",
     "manifest": {
       "manifest_version": 2,
-      "version": "1.6.0",
+      "version": "1.6.1",
       "name": "星塔旅人攻略查询",
-      "description": "星塔旅人（Stella Sora）攻略与排行榜插件（QQ 群/私聊）：how 返回一图流攻略原图（GameKee wiki / B站猫猫球，可切换或双源同查，GameKee 附队伍码）；WHAT 资料查询默认关闭，启用后由操作员 /st_update 独立建库，按问题返回带出处的 GameKee 客观文字证据；当期排行榜覆盖全部服务器（国服/日服/国际服/韩服/台服/全球总榜），提供 /st_bb・/st_fe 命令（可加区服参数）与自然语言工具 stellasora_leaderboard 两个入口，可发图或纯文字；操作员 /st_update 更新数据、/st_status 查看状态。数据源：GameKee + B站@铃儿的猫猫球 + ssleaderboard。",
+      "description": "星塔旅人（Stella Sora）攻略与排行榜插件（QQ 群/私聊）：how 返回一图流攻略原图（GameKee wiki / B站猫猫球，可切换或双源同查，GameKee 附队伍码）；WHAT 资料查询默认关闭，启用后由操作员 /st_update 独立建库，按问题返回带出处的客观文字证据（资料源为 GameKee + xtlrwiki，双源按事实来源标注出处）；当期排行榜覆盖全部服务器（国服/日服/国际服/韩服/台服/全球总榜），提供 /st_bb・/st_fe 命令（可加区服参数）与自然语言工具 stellasora_leaderboard 两个入口，可发图或纯文字；操作员 /st_update 更新数据、/st_status 查看状态。数据源：GameKee + xtlrwiki + B站@铃儿的猫猫球 + ssleaderboard。",
       "author": {
         "name": "ggsfly",
         "url": "https://github.com/ggsfly"
@@ -11836,8 +11837,8 @@
       "plugin_type": "tool",
       "display": {
         "icon": {
-          "type": "lucide",
-          "value": "compass"
+          "type": "local",
+          "value": "assets/icon.webp"
         }
       },
       "capabilities": [
@@ -11856,6 +11857,9 @@
         ]
       },
       "id": "ggsfly.stellasora-plugin"
+    },
+    "assets": {
+      "icon_64": "icons/ggsfly.stellasora-plugin.webp"
     }
   },
   {
@@ -20794,7 +20798,7 @@
     "id": "kamionichan.search_hub",
     "manifest": {
       "manifest_version": 2,
-      "version": "0.6.3",
+      "version": "0.6.4",
       "name": "MaiBot 搜索中枢",
       "description": "文字搜索与以图搜图：自动组合多个搜索来源，截图可认番剧、角色和出处；长搜索转后台不占用聊天，结果带编号自然接回对话。",
       "author": {
@@ -23074,7 +23078,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.fsqhn.image-searcher",
-      "version": "0.9.23",
+      "version": "0.9.24",
       "name": "麦麦寻人",
       "description": "把群里的图片反查原始出处与社交账号：Google Lens / Yandex / 百度 / SauceNAO 多引擎搜索，用图片指纹验证是否同一张图；指纹全灭时并行走视觉复核与 Grok 核对候选。也可以叫「麦麦找鸡」——本质一样，都是搜图，都是按图找出处、找人。输出平台、匹配方式、名字与账号，并附 AI 生成概率参考。",
       "author": {
@@ -26280,8 +26284,8 @@
       "manifest_version": 2,
       "id": "frbkas.say-something",
       "name": "麦叠没话找话",
-      "version": "1.6.3",
-      "description": "群里安静久了，它会自己找点话说：顺手翻到条新闻，先把原文链接甩出来，再补一句自己的吐槽——像群里那个平时潜水、偶尔冒泡还带点梗的人。读哪条、发不发、什么时候发都由它自己判断，可能一连几天不提资讯，也可能一晚上聊好几条，这不是坏了。",
+      "version": "1.7.4",
+      "description": "专治群里冷场。闲着没事就去 B 站、知乎、V2EX、IT之家逛一圈，刷到好玩的视频、新闻或者热帖，就甩个链接进群聊两句；没刷到好东西就继续潜水。全程不用登录，也不需要任何账号 Cookie。",
       "author": {
         "name": "frbkas",
         "url": "https://github.com/frbkas"
