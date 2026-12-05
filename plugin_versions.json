@@ -2313,6 +2313,85 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.16.7",
+          "tag": "v1.16.7",
+          "commit": "cd356914794b06cc53d913827a0a5fd4ae7f0c69",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-05T15:25:57Z",
+          "release_url": "https://github.com/namchengwuqiu/gemini_drawer/releases/tag/v1.16.7",
+          "release_notes": "- 修复 GPT Image 图片接口在选择分辨率档位后固定请求方形尺寸、导致部分中转把竖图或横图拉伸的问题。优先读取提示词中的画幅比例（如 `图片比例9:16`、`--ar 16:9`），未指定时沿用第一张参考图的比例，并识别照片的 EXIF 旋转方向。\n- `1K`、`2K`、`4K` 按目标长边计算宽高，再按模型限制调整像素数并对齐到 16 像素。例如 `2K` + `9:16` 请求 `1152×2048`；选择「渠道默认」且已知比例时，也发送明确宽高，兼容将 `auto` 当作正方形的中转。参考图保持原始字节上传，不做拉伸或重新编码。\n- 保留未指定比例且无有效参考图时的原有默认行为；旧版 GPT Image 1 系列按横、竖、方形选择支持的标准尺寸。同步更新 README 和渠道管理页的分辨率说明。\n- 用真实渠道验证了两组图生图请求。指定 `9:16` 时返回 `1152×2048`，测试图中的圆形保持原比例。使用 `772×1280` 参考图生成自拍时返回 `1232×2048`，人物比例无明显拉伸。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "namchengwuqiu.gemini_drawer",
+            "version": "1.16.7",
+            "name": "Gemini 绘图",
+            "description": "使用 Google Gemini API或着其他第三方平台提供的绘图服务，根据图片和提示词生成新图片。（现已支持视频生成）",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/gemini_drawer",
+              "homepage": "https://github.com/namchengwuqiu/gemini_drawer",
+              "documentation": "https://github.com/namchengwuqiu/gemini_drawer#readme",
+              "issues": "https://github.com/namchengwuqiu/gemini_drawer/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.4.5"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.26.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "toml",
+                "version_spec": ">=0.10.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "send.hybrid",
+              "api.call",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_time_in_chat",
+              "message.get_by_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "image",
+                "background": "#071b3d"
+              }
+            },
+            "plugin_type": "creative"
+          }
+        },
+        {
           "version": "1.16.6",
           "tag": "v1.16.6",
           "commit": "787f1ec49a28b8ad7dae191a5d012f2e3d541fb7",
