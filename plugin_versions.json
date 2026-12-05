@@ -23207,6 +23207,67 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.1.0",
+          "tag": "v2.1.0",
+          "commit": "c8b8a9c1aa4a8a31a0db3687436b907896e1b8ce",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-05T11:03:39Z",
+          "release_url": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/releases/tag/v2.1.0",
+          "release_notes": "> ⚠️ **兼容性提示**：本版本仅适配 MaiBot 1.2.x（实测 1.2.3），**不兼容当前最新版 1.4.9**，也不兼容 1.3.x。装在 1.3+ 宿主上会被 manifest 范围校验拦下，详见文末「兼容性」。\n\n## v2.1.0 — 近期消耗分析\n\n### 新增\n\n**`/消耗` 近期消耗分析**\n近 N 天（默认 30，可配 3-90）每日消耗趋势 + 今日开销按任务拆分。\n按模型分只能说明用了哪个渠道，看不出钱花在哪个环节——planner 一次决策的 token 量往往是 replyer 的几倍。\n\n**竖屏 / 大屏两种版式**\n- 竖屏 750px（默认，适配手机，单栏一气读完）\n- 大屏 1400px（适配电脑），额外多三块：近 7 天任务开销、本周 vs 上周环比、今日 token 结构（缓存命中 / 未命中 / 输出 + 命中率）\n\n**附在每日财报里**\n`[trend].in_report = true` 后，财报转发卡片变成「开场 → 财报图 → 消耗分析图 → 感谢」（默认关闭）。\n`[trend].report_layout` 可单独指定附图版式，留空跟随 `layout`（即默认竖屏）。\n\n**新增 Tool**\n`expenses_trend`，麦麦被问「最近花了多少钱」时可以直接出图。\n\n### 修复与加固\n\n- `llm_usage` 的只读连接补上 `mode=ro`，不再只依赖 `PRAGMA query_only`\n- manifest 补 `config.get` 能力声明（与 `_resolve_bot_nickname` 的实际调用对齐）\n- 趋势查询对 `task_name` / `request_type` 缺列逐层降级（`task_name → request_type → 无任务维度`），宿主改表不至于整张图开天窗\n- `expenses_summary` / `expenses_trend` 两个 Tool 与命令同口径鉴权，避免 `query_admin_only` 打开后模型绕过命令直接出图\n\n### 兼容性（重要）\n\n**本版本不兼容最新版 MaiBot。**\n\n| | 实测 | 声明范围 |\n| --- | --- | --- |\n| MaiBot 宿主 | 1.2.3 | `1.2.0 ~ 1.2.99` |\n| maibot-plugin-sdk | 2.8.0 | `2.6.0 ~ 2.8.99` |\n\n截至本次发布，MaiBot 最新稳定版为 **1.4.9**。本插件的全部功能与回归测试跑在 1.2.3 上，尚未适配 1.3.x / 1.4.x。\n在 1.3+ 宿主上安装会被 manifest 的范围校验拦下；手动绕过范围限制的安装不做行为保证。\n适配新版需要单独做一轮回归，不在本次发布范围内。\n\n### 升级方式\n\n替换 `plugin.py` 与 `_manifest.json`，在 `config.toml` 里补一个 `[trend]` 节（字段见 `config.example.toml`），然后重载插件：\n\n```toml\n[trend]\nin_report = false        # 是否把趋势图附在每日财报里，默认关闭\nlayout = \"portrait\"      # /消耗 的默认版式：portrait 竖屏 / wide 大屏\nreport_layout = \"\"       # 附图版式，留空跟随 layout\ndays = 30                # 趋势天数，3-90\ntitle = \"近期消耗分析\"\ntop_tasks = 6            # 今日任务展示条数，其余合并为「其他」\n```\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "fulawa.maibot-expenses-summary-plus",
+            "name": "麦麦财务总结优化",
+            "version": "2.1.0",
+            "description": "统计当天模型调用次数与花费：按官方牌价逐小时计价（缓存命中/未命中/输出三分、峰谷时段、法定节假日），支持按量 / 固定月费订阅 / 混合三种计费口径与账本人工修正；输出今日财报图与近期消耗趋势（按任务拆分，竖屏/大屏），可定时推送到群、可附在每日财报里。仅适配 MaiBot 1.2.x（实测 1.2.3），不兼容 1.3+ / 当前最新 1.4.9。",
+            "author": {
+              "name": "fulawa",
+              "url": "https://github.com/ji-or-ji"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/ji-or-ji/maibot-expenses-summary-plus",
+              "homepage": "https://github.com/ji-or-ji/maibot-expenses-summary-plus",
+              "documentation": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/blob/main/README.md",
+              "issues": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/issues"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.2.99"
+            },
+            "sdk": {
+              "min_version": "2.6.0",
+              "max_version": "2.8.99"
+            },
+            "dependencies": [],
+            "plugin_type": "utility",
+            "capabilities": [
+              "send.forward",
+              "send.text",
+              "send.image",
+              "chat",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "chat.open_session",
+              "config.get",
+              "render.html2png",
+              "llm.generate",
+              "statistics.local.model_trend",
+              "statistics.local.message_trend"
+            ],
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "💸"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        },
+        {
           "version": "2.0.11",
           "tag": "v2.0.11",
           "commit": "df165330b9ae7edddafee5c590221c3f432c0e10",
