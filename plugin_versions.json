@@ -68199,6 +68199,69 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.6.4",
+          "tag": "0.6.4",
+          "commit": "2c6e9958bd875dcce048a81b7bc99c71c01b5c7b",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-05T00:44:50Z",
+          "release_url": "https://github.com/kamionichan/maibot-search-hub/releases/tag/0.6.4",
+          "release_notes": "### 新增\n\n- **问缩写时查拼音缩写词典**：有人问“yyds 是什么意思”“xswl 是什么梗”时，麦麦搜索时会把被问的缩写另外填进 search 工具新增的 `abbr` 参数，插件据此再查“能不能好好说话”缩写词库（网友投稿、人工审核），查到的可能含义作为一条结果，和网页结果一起交给核查和麦麦判断。查不到、查不通都不影响普通搜索；小圈子自造的缩写词库里多半没有，仍可能哪里都查不到。\n  - 查哪个词由麦麦决定，插件不从问题里猜：只发出 `abbr` 里填的词，不发搜索词和聊天内容。插件只检查格式：每一段都得是 2–6 位小写字母或数字、至少有一个字母，最多 3 个；**有一段不合格式（中文、网址、路径、@账号、带符号的、太长的）或超过 3 个，就整个不查**，不会挑出其中像缩写的几段发出去；填的不是文字（比如 true、一组数据）当没填。麦麦没填就不查。\n  - 点名只用某个来源搜索时不查词典。\n  - 同一个搜索还在进行时又填了缩写：只合并到那次搜索，不另查词典，回复里会说这次没有另查。\n  - 中途关掉词典：已经在排队或正在等重试的搜索也不再发词典请求；这样没查成词典的搜索结果不进缓存，重新打开后再问同样的问题会重新查。\n  - 麦麦偶尔可能把人名之类误填进来，这时发出去的就是那个词本身（不会带上别的内容）；介意的话可以关掉。\n  - 不想用可以在「常用」关掉“问缩写时查拼音缩写词典”（平时收起，打开“显示全部设置”能看到）。",
+          "manifest": {
+            "manifest_version": 2,
+            "version": "0.6.4",
+            "name": "MaiBot 搜索中枢",
+            "description": "文字搜索与以图搜图：自动组合多个搜索来源，截图可认番剧、角色和出处；长搜索转后台不占用聊天，结果带编号自然接回对话。",
+            "author": {
+              "name": "kamionichan",
+              "url": "https://github.com/kamionichan"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/kamionichan/maibot-search-hub",
+              "issues": "https://github.com/kamionichan/maibot-search-hub/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.17",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.99.0"
+            },
+            "capabilities": [
+              "maisaka.proactive.trigger",
+              "maisaka.context.resolve_image",
+              "send.text",
+              "web.search",
+              "web.fetch",
+              "api.call",
+              "component.list_loaded_plugins",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh_CN"
+            },
+            "id": "kamionichan.search_hub",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.28.1,<0.30"
+              }
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.svg",
+                "fallback": "search",
+                "background": "#4f7cff"
+              }
+            },
+            "changelog": "CHANGELOG.md"
+          }
+        },
+        {
           "version": "0.6.2",
           "tag": "0.6.2",
           "commit": "6716f5513c890b866cac7e40dae6dba98c14c7f2",
