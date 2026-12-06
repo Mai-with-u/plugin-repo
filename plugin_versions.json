@@ -83869,6 +83869,66 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.7.5",
+          "tag": "v1.7.5",
+          "commit": "9f5b9902fbcb3b226772c92cef33dd2217ef1fbd",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-05T18:43:14Z",
+          "release_url": "https://github.com/frbkas/maimai-say-something/releases/tag/v1.7.5",
+          "release_notes": "## 1.7.5\n\n- 简介换成 AI 人格生成版。\n- 说明页（README）精简重写：去重，补全指令、工具参数与排查表。\n- 版本号与配置结构版本同步到 1.7.5，无功能变化（与 1.7.4 内容相同，换版本号重新送审）。\n\n下载下方 zip，解压到 `plugins/` 目录即可；已有配置重载后自动沿用，不需要清数据。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "frbkas.say-something",
+            "name": "麦叠没话找话",
+            "version": "1.7.5",
+            "description": "群里要是安静久了，我就会自己去知乎、少数派等各处热榜转转，挑些合眼缘的新鲜事带上链接或摘要找大家随缘闲聊，不用登录也不用配置，装上勾选我就能自己跑起来。",
+            "author": {
+              "name": "frbkas",
+              "url": "https://github.com/frbkas"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/frbkas/maimai-say-something",
+              "homepage": "https://github.com/frbkas/maimai-say-something",
+              "documentation": "https://github.com/frbkas/maimai-say-something#readme",
+              "issues": "https://github.com/frbkas/maimai-say-something/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "dependencies": [],
+            "llm_providers": [],
+            "capabilities": [
+              "chat.get_all_streams",
+              "message.get_by_time_in_chat",
+              "maisaka.proactive.trigger",
+              "send.text",
+              "send.custom"
+            ],
+            "plugin_type": "chat",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "newspaper"
+              }
+            },
+            "changelog": "CHANGELOG.md"
+          }
+        },
+        {
           "version": "1.6.3",
           "tag": "v1.6.3",
           "commit": "fc5c75ab02570399d4c60c0e2ca47e9bb30f0c92",
