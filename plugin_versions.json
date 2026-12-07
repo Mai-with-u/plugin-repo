@@ -83133,6 +83133,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.10",
+          "tag": "v2.6.10",
+          "commit": "c410cc640a41b8f37ba49f7e5668c399fff3e48f",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T15:19:14Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.10",
+          "release_notes": "## v2.6.10 更新说明\n\n### 🧩 公招已勾选标签识图修复与防护\n- **支持识别已勾选高亮标签**：`recruit_scan.py` 新增亮蓝底白字（普通已勾选）与亮黄底黑字（资深/高资已勾选）双路文字抠取扫描，彻底修复公招截图中已点选标签漏识别的问题；实测含已勾选 5 标签截图 5/5 准确命中。\n- **识图资源与入口防护**：新增 ACL 静默前置拦截、单条消息最多扫描 12 段 / 接收 3 张 / 单张 ≤8 MB、解码前按 base64 魔数预筛并移出事件循环执行、每人每分钟 6 张静默限频，以及 40 MP 像素解前拦截、非原地 EXIF 自动扶正、单次最多保留 5 个高置信度标签与缺字体 `ScanUnavailable` 统一封装。\n\n### 🛡️ 全链路安全与稳定性深度加固\n- **网络防 SSRF 与流式防炸弹**：`net.py` 启用 `https`-only 与域名后缀白名单（仅放行 `prts.wiki`、`penguin-stats.cn`、`yituliu.cn` 及其子域，兼容系统代理），关闭自动重定向并改为逐跳校验（最多 5 跳）；响应体改为分块流式读取（每块检查 `deadline`）与增量解压（16 MiB 传输 / 32 MiB 解压上限），防 gzip 炸弹与大响应 OOM；新增 Windows 冲突重试的 `atomic_replace()`。\n- **自然语言防卡顿与防误触**：`_parse_natural()` 增加 300 字上限（10 KB 群聊长文 <50 ms 跳过）、`_fuzzy_item_name()` 限 64 字并加有界缓存；移除裸 `endswith(\"是什么\")` 技能误触兜底，减少日常对话误查 PRTS。\n- **渲染峰值内存优化与无字体降级**：`render.py` 精二立绘与对焦改为「先按原图坐标裁剪视窗再转 RGBA 并缩放」，消除 32 MP 大图整图放大的 OOM 尖峰；5 类卡片统一加入 12000 px 画布高度护栏与二分截断 `ellipsize()`；`FontLibrary` 缓存改为有界 `OrderedDict(128)` 并新增启动中文字体自检，敌人 / 技能 / 模组 / 公招 4 类卡片补齐渲染失败纯文本摘要降级；`AssetStore` 引入 32 MP 解码限幅与并发解码信号量（上限 3）。\n- **PRTS Cargo 分页与多源数据可靠性**：`prts.py` 为 `all_chars()` 与 `item_index()` 引入 500 条分页拉取，根治 PRTS Cargo 服务端 `limit=500` 静默截断；拆分含 `|` 标题避免破坏批量查询；`model.py` 修复 `Operator.rarity` 默认值并拒绝把普通词条误解析为干员；`drops.py` 按服务器隔离内存缓存并校验合法服务器名；`yituliu.py` 升级材料估值匹配（前缀优先 + 同长多歧义拒判）并联动清理旧取样量缓存；`wikitext.py` 单趟栈扫描模板并设 16 层递归上限；`recruit.py` 修复 `ROOKIE` 常量名与跨表稀有度污染。\n- **宿主并发隔离、配置热更新与日志脱敏**：`plugin.py` 拆分交互 / 后台 / WebUI 读三套独立线程池；`on_config_update()` 延迟退役旧 `ArkService` 避免打断在途请求，`ArkService.close()` 禁止复活 `store` 并唤醒等待中的掉率计算，`_sync_unlocked()` 设 300s 总预算与非阻塞池关闭；配置数值增加 Pydantic 边界与旧配置自动归一化（含 `NaN` 兜底）；`_tool_block()` / `_chat_context()` 加固群/私聊与畸形报文边界，`@Tool` 发图成功附加 `stop_after_execution=True`；常规拦截、关键词与播报日志对 QQ/群号中间打码且省略完整 `session_id`。\n\n### 🎨 WebUI 安全性、无闪烁轮询与无障碍升级\n- **图片白名单与原型污染防护**：`webui/calendar.html` 新增 `safeImgUrl()`（仅放行 `data:image/(webp|png|jpeg|gif);base64,` 与 `blob:`）、`normStatus()` 状态白名单、`ev.source === window.parent` 来源校验，所有查表统一改用 `hasOwn()` 防原型链键污染；后端 `calendar_webui_enrich()` 强化 UTF-8 实际字节 ≤485 KiB 裁剪，`api_calendar()` 接入严格布尔解析与 20s 冷却。\n- **60s 静默轮询防闪烁与退避分级**：引入渲染指纹 `computeRenderKey()`，数据未变化时跳过 `#content.innerHTML` 重建，彻底消除整页闪烁与焦点丢失；页面隐藏时暂停高清海报队列并在恢复可见时续跑；宿主 busy/429/超时瞬时错误退避重试而不消耗单图重试配额。\n- **键盘导航与视觉无障碍**：补全分页栏方向键（`ArrowLeft`/`ArrowRight`/`Home`/`End`）、roving `tabindex`、`aria-controls` / `role=\"tabpanel\"`，以及弹窗 `.wrap` `inert` 隔离与 `Tab`/`Shift+Tab` 焦点陷阱；提升 `--text-faint` 对比度至 WCAG AA ≥4.5:1，新增 `@media (prefers-reduced-motion: reduce)` 减动效适配。\n\n### 📝 工具链、文档与测试加固\n- **工具脚本升级**：`tools/validate_config.py` 动态读取 manifest 版本并在缺 `config.toml` 时自动回退校验 `config.example.toml`；`tools/check_version.py` 扩展校验 `CHANGELOG.md`、`PLUGIN_ID` 与配置段完整性；`tools/package.py` 增加 zip 产物净度强校验（严禁夹带 `config.toml` / `__pycache__` / `AUDIT*.md`），全新安装默认不拷贝仓库本地 `config.toml`。\n- **测试与文档**：`tests/test_plugin.py` 新增 `--strict` 参数、用例间状态隔离、两轮审计离线回归与扩展 Node.js WebUI 沙盒用例；`README.md` 补充 Python 版本要求、日志隐私与非官方版权声明；`.gitignore` 忽略 `/AUDIT*.md`。\n\n---\n\n### 📦 安装 / 更新说明\n- **麦麦插件市场用户**：在 MaiBot 管理后台「插件市场」中点击更新并重启 MaiBot 即可，个人 `config.toml` 配置会自动保留。\n- **手动安装用户**：下载下方附件 `arkmaster_arknights_master.zip`，解压覆盖至 `<MaiBot>/plugins/` 目录后重启 MaiBot（覆盖时请保留原有 `config.toml`）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.10",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒，自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.6.9",
           "tag": "v2.6.9",
           "commit": "33677fc1ad60ddd77f6e583834988f2110d362d7",
