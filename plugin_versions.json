@@ -2313,6 +2313,85 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.16.9",
+          "tag": "v1.16.9",
+          "commit": "5f2aac62d714161461e6ce702577317851cd57de",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T06:32:18Z",
+          "release_url": "https://github.com/namchengwuqiu/gemini_drawer/releases/tag/v1.16.9",
+          "release_notes": "### 主要功能\n\n- 渠道管理新增「测试生成」按钮，支持图片、视频渠道及内置参考图；使用已保存配置和首个可用 Key 执行单渠道测试，可查看进度、耗时、失败原因和图片预览。\n- 测试在后台执行，同渠道进行中的重复点击和同一操作重传共用原任务，刷新页面后可继续查询；结果须取得有效媒体才标记通过，图片测试同步到绘图记录。测试仅在管理页展示，不向聊天发送；页面说明真实生成会消耗渠道额度。\n- 禁用渠道也可手动测试，测试不改变渠道启用状态。最多同时测试 4 个渠道，测试窗口保留本次插件运行中的最近 50 次结果；渠道配置修改后，旧结果会提示「配置已变更」，避免将旧结果当作新配置的测试结论。\n\n### 验证\n\n- 全量 **997 项测试通过**，包含新增的 22 项渠道测试用例，覆盖单渠道隔离、有效媒体校验、重复提交、超时、错误脱敏、配置变更、结果保留与插件卸载。\n- 浏览器验证图片预览、视频结果、错误提示、禁用渠道测试、刷新恢复、配置变更提示及窄屏布局，测试使用临时数据与模拟上游。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "namchengwuqiu.gemini_drawer",
+            "version": "1.16.9",
+            "name": "Gemini 绘图",
+            "description": "使用 Google Gemini API或着其他第三方平台提供的绘图服务，根据图片和提示词生成新图片。（现已支持视频生成）",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/gemini_drawer",
+              "homepage": "https://github.com/namchengwuqiu/gemini_drawer",
+              "documentation": "https://github.com/namchengwuqiu/gemini_drawer#readme",
+              "issues": "https://github.com/namchengwuqiu/gemini_drawer/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.4.5"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.26.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "toml",
+                "version_spec": ">=0.10.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "send.hybrid",
+              "api.call",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_time_in_chat",
+              "message.get_by_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "image",
+                "background": "#071b3d"
+              }
+            },
+            "plugin_type": "creative"
+          }
+        },
+        {
           "version": "1.16.7",
           "tag": "v1.16.7",
           "commit": "cd356914794b06cc53d913827a0a5fd4ae7f0c69",
