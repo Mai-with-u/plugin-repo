@@ -84111,6 +84111,66 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.7.6",
+          "tag": "v1.7.6",
+          "commit": "76d1f99b9a6d2c73310ca826648e5202a7a421af",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-06T19:24:15Z",
+          "release_url": "https://github.com/frbkas/maimai-say-something/releases/tag/v1.7.6",
+          "release_notes": "## 1.7.6（相对上个发布版本 1.7.5）\n\n- **B 站双榜免登录直发（热门 + 全站榜）**：新增 `B站全站榜`，与 `B站热门` 组成 B 站双榜；免扫码、免 Cookie，挑中视频后自动读取「简介 + 标签 + 前 60 条弹幕」，再交给正常聊天回复顺嘴吐槽并附直达 BV 链接。\n- **去掉 Planner 代写台词的人机感**：`say_something_share` 改为只发纯原文链接，不再由规划器在参数里代写评语；链接发出后立刻走 `reply`（由宿主 `Replyer` 结合人设、表达方式库、拆句和表情包生成短句吐槽），语气与日常聊天一致。\n- **来源精简为 4 个免登录直达源**：默认全开 `B站热门`、`B站全站榜`、`爱范儿`（新增）、`IT之家`，PC 与手机 QQ 点开均无登录/验证码墙；下架知乎热榜、微博热搜、头条热榜、抖音热点、V2EX、少数派。旧版默认来源配置与队列残留条目在重载时自动迁移清理，手动改过的组合不受影响。\n- **IT之家质量把控与单源上限**：`IT之家` 优先拉 24h 日榜（`#d-1`，失败自动回退 RSS）再用最新 RSS 回填，单轮收录上限 20 条；强化促销/软文过滤（剔除 `→ XXX 元`、价格新低/史低、国补价/叠国补、直降/补货/以旧换新、新车先享价/权益价/预售万元、国行开售等），并在读盘和裁剪时自动清理历史残留。\n- **候选抽样与队列裁剪**：传给规划器的候选按「上榜优先 + 发布时间」排序、跨源标题去重，每源上限 20 条、轮询抽样总计最多 80 条；队列裁剪按来源保底且优先保留上榜条目。\n- **指令与试跑体验**：\n  - `/资讯试跑` 支持指定来源（如 `/资讯试跑 B站`、`/资讯试跑 全站榜`、`/资讯试跑 IT之家`，兼容简称与括号）；修复试跑提示词与默认静默规则冲突导致轻量模型直接 `wait` 不说话的问题，并将手动试跑优先级提至 `normal`。\n  - 合并 `/资讯来源测试` 与 `/资讯来源预览` 为单条汇总指令 `/资讯来源`（兼容两个旧别名）；取消指令 60 秒冷却（保留试跑并发锁）。\n- **侧栏面板与状态修复**：侧栏按钮升级为一键「复制全文」（受限时自动回退选中）并加防重入；修复面板时间按东八区显示、状态结算提前落盘等细节。\n\n> 约定：本文件只保留「相对上个发布版本」的本次更新说明，不堆叠旧版本历史（完整历史见 git tag / Release）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "frbkas.say-something",
+            "name": "麦叠没话找话",
+            "version": "1.7.6",
+            "description": "冷场救星：群里安静久了，它会自己逛 B站热门、B站全站榜（读视频简介、标签和弹幕再随口吐槽安利），以及爱范儿、IT之家（24h日榜优先+过滤促销），没眼缘就继续潜水。免登录直达，勾上群就能跑。",
+            "author": {
+              "name": "frbkas",
+              "url": "https://github.com/frbkas"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/frbkas/maimai-say-something",
+              "homepage": "https://github.com/frbkas/maimai-say-something",
+              "documentation": "https://github.com/frbkas/maimai-say-something#readme",
+              "issues": "https://github.com/frbkas/maimai-say-something/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "dependencies": [],
+            "llm_providers": [],
+            "capabilities": [
+              "chat.get_all_streams",
+              "message.get_by_time_in_chat",
+              "maisaka.proactive.trigger",
+              "send.text",
+              "send.custom"
+            ],
+            "plugin_type": "chat",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "newspaper"
+              }
+            },
+            "changelog": "CHANGELOG.md"
+          }
+        },
+        {
           "version": "1.7.5",
           "tag": "v1.7.5",
           "commit": "9f5b9902fbcb3b226772c92cef33dd2217ef1fbd",
