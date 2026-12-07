@@ -82754,6 +82754,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.9",
+          "tag": "v2.6.9",
+          "commit": "33677fc1ad60ddd77f6e583834988f2110d362d7",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-06T16:42:02Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.9",
+          "release_notes": "## v2.6.9 更新说明\n\n### 🚀 冷启动响应全面提速\n- **材料刷取与全量同步并发化（冷启动 ~18s → ~10s）**：\n  - `drop_card` 冷启动将企鹅物流 3 个接口、一图流 2 个接口与材料图标改为 6 路并发拉取；\n  - `ArkService.sync()` 改为按数据源多通道并发推进，并为 `Yituliu`、`Prts.all_chars()` 与 `Prts.all_enemies()` 补齐 single-flight，避免启动预热与用户首查重复请求。\n- **PRTS 批量拉取与版本日历去串行瀑布（冷启动 ~3.5s → ~1.1s）**：\n  - 新增 `Prts.wikitexts()` 与 `Prts.revisions_batch()`，基于 `action=query&prop=revisions` 单次请求批量拉取最多 25–40 页原始 wikitext 与修订时间，绕开服务端 `action=parse` 开销；\n  - `Calendar.snapshot()` 将卡池与基础页提前至与活动查询并发起跑（冷启动请求数由 22 次降至 6 次），`calendar_card()` 新增短时成品 PNG 缓存，多群重复查询毫秒级返回。\n- **干员 / 技能 / 模组 / 敌人卡冷启动加速**：\n  - 新增 `Prts.wikitext_resolved()` 单 RTT 直查与外号重定向跟随（外号冷查 `0.41s → 0.17s`，开机未预热完不卡等全表索引）；\n  - `Prts.enemy()` 改为惰性候选并去掉 `find_enemy` 命中后的多余 `resolve()`；敌人头像改为原图优先，避免缩略图超宽返回 HTTP 400 额外耗时 ~350ms；\n  - 干员立绘优先拉取 `900px`、缓存预裁透明边版本并改为原始字节后台异步落盘，立绘与半身像到位即并发计算精二对焦；技能专卡与模组专卡改用按需预取（`prefetch_skill` / `prefetch_module`），启动 `_warmup()` 并发预加载 `numpy`、`scipy.fft` 与常用字体。\n\n### 🧩 修复新干员模组图标缺失\n- **优先使用 PRTS 官方图床 ID**：`AssetStore` 与 `render.py` 优先使用 PRTS 模组模板提供的官方图床 ID（`torappu.prts.wiki/assets/uniequip_img/{icon}.png`），彻底修复莫菲丝、望、复奏等新干员模组图标连撞 3 次 404 不显示的问题；老干员空 ID 自动回落原中文文件名。\n\n### 🛡️ 稳定性加固与文档优化\n- **v2.6.8 复审加固收口**：\n  - `on_unload()` 升级为两阶段真中断时序（15s 优雅排空，仅超时后先关闭 Service / AssetStore / HTTP 连接池打断阻塞 I/O，再补等 2s 收尾）；\n  - `calendar._split_sections(level=2)` 升级为两端严格边界断言 `(?!=)` / `(?<!=)`，完整兼容 PRTS 含 `style=\"...\"` 等带 `=` 的二级标题；\n  - `Calendar` 单飞超时改为单线程原子接管，`activities` / `banners` 隔离刷新参数与活动集指纹并共享回填 `_page_cache`，冷缓存下常驻查询返回空 200 不再覆盖落盘；\n  - WebUI 精确对接 MaiBot 宿主桥接事件（`maibot:context` + `window.maibot.ready` 跟随宿主浅/深色切换，移除系统深色强制覆盖；`MutationObserver` 跟踪 `--maibot-viewport-*` 让原画弹窗实时居中；避免 `loadCalendar` 完成触发二次重复重载）；\n  - `AssetStore` 内存命中磁盘续命移出 `_lock` 执行并设记录表上限，同步在 `close()` 清理；清理死代码 `_jpeg_data_url` / `calendar_highlights()`；修复 `calendar_render.py` 中 `recent_ended_days=0` 的边界判断。\n- **文档与测试**：优化 GitHub README「功能特性」排版（消除左栏文字竖排挤压），补齐模组图床优先级、按需预取、PRTS 批量拉取与复审回归用例。\n\n---\n\n### 📦 安装 / 更新说明\n1. 在 MaiBot 管理后台 **插件市场** 搜索 **「憧憬成为明日方舟糕手」** 直接更新；\n2. 或下载下方附件 **`arkmaster_arknights_master.zip`** 解压覆盖至 `<MaiBot>/plugins/` 目录（保留现有 `config.toml`），重启 MaiBot 即可生效。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.9",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒，自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.6.8",
           "tag": "v2.6.8",
           "commit": "1fa296cce756ece70f636bf4f16d00670f13c571",
