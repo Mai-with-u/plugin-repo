@@ -28896,6 +28896,94 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.2",
+          "tag": "v2.6.2",
+          "commit": "1e61efc53e9dfc9be96bef2f6f583f9531e522dc",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T15:21:21Z",
+          "release_url": "https://github.com/cateyemizuki/cateye_better_post-processing/releases/tag/v2.6.2",
+          "release_notes": "自 v2.6.0 以来的更新（2.6.1 → 2.6.2）：\n\n## 2.6.2（2026-12-07）\n\n- 修复部分部署形态下维护页所有表情包图片显示「图片不可用」：宿主根目录发现不再依赖 `bot.py` 标记，无标记时（多 Bot 实例子目录、打包安装等）回退用宿主提供的数据目录推导可信根；自定义数据目录名也按 `数据目录/images` 直接取图。路径包含校验保持不变。\n- 修复 WebUI 侧栏分组显示插件包名（`github.cateye.better-post-processing`）：声明 `workspace_title` 为「更好的消息后处理」。\n- 维护页取图失败时输出调试日志（hash 前缀与宿主根数量），便于排查部署问题。\n\n## 2.6.1（2026-12-07）\n\n- 含义库维护页改为双视图：默认主页仍是含义维护，顶部「提示词与用量」页提供提示词修改与 token 消耗统计。\n- 新增含义生成 token 消耗统计：按 24 小时 / 7 天 / 30 天 / 累计显示生成次数（含动图次数）、输入/输出/总 tokens 与缓存命中；自本版本升级后开始记录。\n- 动图时序拼图阅读说明（GIF 等动图在基础提示词后追加的部分）在页面单独暴露，可覆盖、可清除回退内置说明；静态图与动图仍共用同一条基础提示词。\n\n---\n**修复说明**：2.6.0 用户在部分部署形态（无 bot.py 标记的多 Bot 子目录 / 打包安装）下维护页图片全部显示「图片不可用」，2.6.2 已修复；侧栏分组不再显示插件包名。更新本插件即可。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.cateye.better-post-processing",
+            "version": "2.6.2",
+            "name": "更好的消息后处理",
+            "description": "增强 QQ 消息回复：支持分段与打字节奏、错字注入和纠正、引用与 @ 权重、文本替换和过滤、表情包互动，以及自回复与重复回复拦截、跨聊私聊回忆。表情包含义库使用视觉模型识别内容与梗，GIF 通过抽帧和时序拼图理解动作变化。适用于 MaiBot 1.4.x，含义直接附加到聊天流消息。",
+            "author": {
+              "name": "cateye",
+              "url": "https://github.com/cateyemizuki"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/cateyemizuki/cateye_better_post-processing"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "jieba",
+                "version_spec": ">=0.42.1"
+              },
+              {
+                "type": "python_package",
+                "name": "pypinyin",
+                "version_spec": ">=0.54.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=11.3.0"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "component.disable",
+              "component.enable",
+              "config.get",
+              "message.get_by_id",
+              "message.get_by_time_in_chat",
+              "emoji.get_by_description",
+              "emoji.get_random",
+              "emoji.get_count",
+              "database.query",
+              "llm.generate",
+              "send.emoji",
+              "send.text",
+              "send.hybrid",
+              "send.forward",
+              "render.html2png",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "message.get_recent"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en"
+              ]
+            },
+            "plugin_type": "extension",
+            "changelog": "CHANGELOG.md",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/logo.png",
+                "fallback": "package",
+                "background": "#F2F1ED"
+              }
+            }
+          }
+        },
+        {
           "version": "2.6.0",
           "tag": "v2.6.0",
           "commit": "7e55215ce68c366c7dee9624dbe64252fcccd0e3",
