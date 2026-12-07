@@ -75857,6 +75857,73 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.9.25",
+          "tag": "v0.9.25",
+          "commit": "e4f5e48d56a6d35f3587791d74364b4af047a64b",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T04:34:55Z",
+          "release_url": "https://github.com/fsqhn2/com.fsqhn.image-searcher/releases/tag/v0.9.25",
+          "release_notes": "0.9.25 主要修市场审核 #1960 点出的权限边界问题，顺带修掉 X 阿拉伯语界面把整条标题当人名的问题。\n\n- 任务编号改成 `s-YYYYMMDD-HH-MM-<12位随机>`，不再用 4 位十六进制，随手猜不出来\n- 结果只对同会话的人和当初搜图的那个人可见；拿别人的编号来问，一律回「结果已经清掉了」，不暴露编号是否存在\n- 按 `msg_id` 取图加会话归属校验，图片缓存键带上会话，挡住跨会话取图\n- X 上纯题材名的集图号／约拍号降级成线索：首屏写「命中的是 X 上的集图号，不是作者本人」，再继续按名字／水印找人\n- X 标题连接词支持 `on`/`auf`/`sur`/`en`/`su`/`em`/`na`/`di`/`على`/`في`/`علی` 等本地化写法，名字末尾省略号一并剪掉——阿拉伯语界面下 `panpiano على X: …` 现在能正确读出 `panpiano`\n- 测试 1277 项全过\n\n附件 `com.fsqhn.image-searcher-0.9.25.zip`。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "com.fsqhn.image-searcher",
+            "version": "0.9.25",
+            "name": "麦麦寻人",
+            "description": "把群里的图片反查原始出处与社交账号：Google Lens / Yandex / 百度 / SauceNAO 多引擎搜索，用图片指纹验证是否同一张图；指纹全灭时并行走视觉复核与 Grok 核对候选。也可以叫「麦麦找鸡」——本质一样，都是搜图，都是按图找出处、找人。输出平台、匹配方式、名字与账号，并附 AI 生成概率参考。",
+            "author": {
+              "name": "fsqhn2",
+              "url": "https://github.com/fsqhn2"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/fsqhn2/com.fsqhn.image-searcher",
+              "homepage": "https://github.com/fsqhn2/com.fsqhn.image-searcher",
+              "documentation": "https://github.com/fsqhn2/com.fsqhn.image-searcher/blob/main/README.md",
+              "issues": "https://github.com/fsqhn2/com.fsqhn.image-searcher/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.9.999"
+            },
+            "sdk": {
+              "min_version": "2.6.0",
+              "max_version": "999.999.999"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "requests",
+                "version_spec": ">=2.31.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.forward",
+              "send.hybrid",
+              "message.get_by_id",
+              "message.get_recent",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "scan-search"
+              }
+            }
+          }
+        },
+        {
           "version": "0.9.23",
           "tag": "v0.9.23",
           "commit": "4a8e72795491d5ab6ef511c1b27f88b3af7dbd24",
