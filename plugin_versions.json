@@ -53521,6 +53521,71 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.8.0",
+          "tag": "v0.8.0",
+          "commit": "e42efd41ad8019f06dca00737595ef6cf52fd724",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T16:14:00Z",
+          "release_url": "https://github.com/SoulString-Dev/maibot-mimo-voice/releases/tag/v0.8.0",
+          "release_notes": "### 新增\n\n- **API 口令自动生成**：`api.token` 留空时，插件在首次启动生成 32 字符随机口令，写入插件数据目录 `api-token.txt`，重启沿用（不做轮换；换口令 = 删掉该文件再重启）。日志只提示「私聊 /voice status 查看」，不打印明文。\n- **`api.auth_enabled`**（口令校验开关，默认 `true`）：开 = 调用 `voice_say` 必须带对访问口令；关 = 完全不校验，日志启动时告警一次。宿主调用 API 不传调用方身份，关掉等于任何插件都能调用，只建议在完全可信的环境使用。0.8.0 开发期的 `auth_mode`（`token`/`off` 或「口令」/「关闭」）仍兼容，加载时换算成这个开关。\n- **`/voice status` 显示 API 口令**：仅管理员私聊可见；关掉口令校验时显示「认证=关闭（不校验口令）」。\n- **配置页全面汉化**：12 个小节共 77 个字段全部补 `json_schema_extra.label`（SDK 的字段名回退是英文），包括 `[[scheduled.entries]]` 与 `[[triggers.rules]]` 的列表项子字段；**所有下拉选项值也改成中文**——触发模式（纯随机 / 随机+模型 / 语音优先 / 全量语音）、超长处理（截断 / 保留文字）、英文策略（原样 / 只删口癖 / 全部删除）、放行方式（全部 / 白名单 / 黑名单）、内容类型（固定文本）。旧英文值在加载时由 `field_validator(mode=\"before\")` 自动换算，老 `config.toml` 不用手改；从配置页保存后会写成中文值。\n- **部分选项说明重写**：判定有效期、短句字数上限、点名优先有效期、自动整理参考音频、同时发语音和文字、文字在语音之前、音色对齐、峰值归一、候选数量都补上了「作用是什么 / 影响哪条路径」的白话说明。\n\n### 修改\n\n- 随机点歌的默认正则补上「唱」：`(?:随机|随便|任意)(?:唱|来|放)?(?:一)?(?:首|个)`（原来只认 来/放），「随机唱一首」现在也能命中。\n- `plugin.config_version` 升到 0.8.0；`config.example.toml` 新增 `api.auth_enabled`（模型字段 76 → 77 项，模板键 75 → 76）。\n- 新增单测：扫描全部配置模型，断言每个小节有中文 `__ui_label__`、每个字段与列表项子字段都有中文 label；旧英文选项值（random / whitelist / truncate / keep / token / text 等）换算成中文、未知值报错的兼容用例；API 侧覆盖自动口令落盘、重启沿用、配置优先、关闭校验、status 显示。\n- 实测：15 个测试文件 664 条断言全绿，`ruff check` 与 `mypy` 干净。\n\n### 不兼容变更\n\n- `api.token = \"\"` 的语义从「不校验」改为「自动生成并校验」。升级后原本不带 token 的调用方会收到「token 不正确」：要么让调用方改用 `/voice status` 里显示的口令，要么把 `api.auth_enabled` 关掉，要么手填一个固定 `token`。\n\n---\n\n**安装 / 升级**：插件市场搜「MiMo TTS」安装或更新；升级后建议重启一次核心，让新的配置页 schema（中文标签 / 开关）生效。旧 `config.toml` 无需手改——旧的英文选项值与 `api.auth_mode` 写法都会在加载时自动换算。\n\n**注意**：`api.token = \"\"` 的语义从「不校验」改为「自动生成并校验」，依赖免口令调用 `voice_say` 的插件需要带上 `api-token.txt` 里的口令，或关掉 `api.auth_enabled`。\n\nLicense: MIT（上游 [Ling-LA/ling-tts-bot](https://github.com/Ling-LA/ling-tts-bot)，保留其版权声明）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.SoulString-Dev.maibot-mimo-voice",
+            "version": "0.8.0",
+            "name": "MiMo TTS 语音回复",
+            "description": "用 MiMo 免费 API 音色克隆把回复按比例换成语音：内置理塘王、可爱少女、MiMo 默认女音色，可换自定义参考音频；含朗读清洗与风格指令、音色对齐与尾音修正，随机/模型请求双触发，超时自动回退文字。",
+            "author": {
+              "name": "SoulString",
+              "url": "https://github.com/SoulString-Dev"
+            },
+            "license": "MIT",
+            "plugin_type": "media",
+            "urls": {
+              "repository": "https://github.com/SoulString-Dev/maibot-mimo-voice",
+              "homepage": "https://github.com/SoulString-Dev/maibot-mimo-voice",
+              "documentation": "https://github.com/SoulString-Dev/maibot-mimo-voice/blob/main/README.md",
+              "issues": "https://github.com/SoulString-Dev/maibot-mimo-voice/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.3.99"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.12.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "chat.open_session",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "mic"
+              }
+            }
+          }
+        },
+        {
           "version": "0.7.0",
           "tag": "v0.7.0",
           "commit": "1ae3e7577f2ccbe3bcc6b2db2a46697966570084",
