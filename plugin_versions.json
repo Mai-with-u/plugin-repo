@@ -28818,6 +28818,94 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.0",
+          "tag": "v2.6.0",
+          "commit": "7e55215ce68c366c7dee9624dbe64252fcccd0e3",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-06T18:22:28Z",
+          "release_url": "https://github.com/cateyemizuki/cateye_better_post-processing/releases/tag/v2.6.0",
+          "release_notes": "自 v2.5.2 以来的全部更新（2.5.3 → 2.6.0）：\n\n## 2.6.0（2026-12-07）\n\n- 新增宿主 WebUI 侧栏「表情包含义库」维护页（自定义页，随包注册 `webui.json`）：卡片式显示表情包实际内容、宿主描述标签、含义、格式与收录时间；支持按收录时间 / 使用次数 / 最后使用时间三种排序（可正序/倒序）、状态筛选与关键词搜索。\n- 含义库新增 `use_count`（使用次数）与 `is_ban`（禁用标记）字段，旧库升级自动补齐（计数从 0 开始，升级后按聊天流附加次数统计）；收录时间沿用插件入库时间戳。\n- 维护页可手动修改含义、禁用/启用表情包：禁用只登记标记不删库，禁用后不再注入含义、不再补录或重生成，TTL 淘汰也跳过禁用记录。\n- 维护页可单条或勾选批量重生成含义（入队后由后台工作循环按批次生成）；生成提示词在页面可直接修改，保存为「页面覆盖」，优先于插件配置，清除后回退配置/内置默认。\n\n## 2.5.5（2026-11-25）\n\n- 回复后补发按当次 Planner 情绪或语气从「据为己用」中选最高分，缺少情绪时沿用原配置。群聊跟风用同一评分器综合最近 `threshold` 张表情。\n- 「旧版planner行为」更名为「planner行为调控」，移到「引用回复」前。保存 `stop` 开关后，新 Planner 请求立即同步工具列表。\n- 普通群聊和私聊默认在成功回复后以 50% 概率等待 15 秒。窗口内没有新消息时立即结束，无需再请求 Planner。联动生活插件可为陪伴目标私聊启用每次等待，并按 Bot 状态调整其他聊天的概率与时长。\n- 其他插件可通过公开 API 为当前 `reply` 指定等待概率和时长，仍遵守单次上限和当轮次数限制。\n- 表情包跟风始终忽略 bot 自身消息。补发和跟风发送前共用防重复检查：最近 5 条消息内已有 bot 表情包就跳过，不刷新冷却。检查条数可在「全局表情包」调整。\n\n## 2.5.4（2026-11-21）\n\n- WebUI 将 Planner 等待配置显示为「旧版planner行为」，默认提供可直接调用的 `stop`。按宿主兼容表停用整个模块或仅让位给宿主已有的 `stop`。\n- 普通聊天单独调用 `stop` 时保留工具名，WebUI 显示 `stop`。同批只有无参 `wait` 时去掉重复等待；若还有其他工具，则用无参 `wait` 静默截断整批。\n- `/bpp` 图片面板和文字版分别显示定时等待限制和 `stop` 的状态。\n\n## 2.5.3（2026-11-20）\n\n- MaiBot 1.4.4 及之后的 1.4.x：普通聊天流默认只允许一次连续定时 `wait`；达到上限后，`wait` 无参静默结束，执行 `reply` 后可以再次定时等待。\n\n---\n完整说明见 README；本版本对应 MaiBot 1.4.x（SDK ≥ 2.20）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.cateye.better-post-processing",
+            "version": "2.6.0",
+            "name": "更好的消息后处理",
+            "description": "增强 QQ 消息回复：支持分段与打字节奏、错字注入和纠正、引用与 @ 权重、文本替换和过滤、表情包互动，以及自回复与重复回复拦截、跨聊私聊回忆。表情包含义库使用视觉模型识别内容与梗，GIF 通过抽帧和时序拼图理解动作变化。适用于 MaiBot 1.4.x，含义直接附加到聊天流消息。",
+            "author": {
+              "name": "cateye",
+              "url": "https://github.com/cateyemizuki"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/cateyemizuki/cateye_better_post-processing"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "jieba",
+                "version_spec": ">=0.42.1"
+              },
+              {
+                "type": "python_package",
+                "name": "pypinyin",
+                "version_spec": ">=0.54.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=11.3.0"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "component.disable",
+              "component.enable",
+              "config.get",
+              "message.get_by_id",
+              "message.get_by_time_in_chat",
+              "emoji.get_by_description",
+              "emoji.get_random",
+              "emoji.get_count",
+              "database.query",
+              "llm.generate",
+              "send.emoji",
+              "send.text",
+              "send.hybrid",
+              "send.forward",
+              "render.html2png",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "message.get_recent"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en"
+              ]
+            },
+            "plugin_type": "extension",
+            "changelog": "CHANGELOG.md",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/logo.png",
+                "fallback": "package",
+                "background": "#F2F1ED"
+              }
+            }
+          }
+        },
+        {
           "version": "2.5.2",
           "tag": "v2.5.2",
           "commit": "36e19ff685368a610dde68fd6cd6c559866d021b",
