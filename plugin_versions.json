@@ -83908,6 +83908,70 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.5.0",
+          "tag": "v0.5.0",
+          "commit": "4bfb51e3ba01cf1d6bb5fe6c2d2fac1832f59ea5",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-08T09:53:48Z",
+          "release_url": "https://github.com/NethielChou/maibot-wardrobe/releases/tag/v0.5.0",
+          "release_notes": "﻿## 麦麦衣橱 v0.5.0\n\n新增与「麦生活」「麦织」的插件联动，**用户在配置页自行决定是否开启**。\n\n### 三个开关，默认全部关闭\n\n配置页 → **插件联动**：\n\n| 开关 | 作用 |\n|---|---|\n| 读取麦生活的位置 | 用它的城市与时区判断季节、查天气 |\n| 读取麦织的生活状态 | 当前位置、在做什么、睡没睡、体力压力、天气 |\n| 允许他插件读取今日穿搭 | 供麦生活生图参考 |\n\n**关闭时完全不访问其他插件**，行为与 0.4.x 完全一致。\n\n### 麦织联动：按生活场景穿衣\n\n读到的状态会拼进生成提示词。例如：\n\n```\n## 你现在的生活（来自生活引擎，供参考）\n- 你生活的地方：大庆\n- 你现在在：卧室\n- 你正在做：午后小憩，翻阅《诗经》（leisure）\n- 你的体力 79\n请让今天的穿着符合你此刻的生活状态。\n```\n\n体力低、压力高时会提示穿得舒适放松。麦织已查好的天气直接复用，避免两边数据打架。\n\n### 麦生活联动：位置与时区\n\n城市和时区自动对齐，不用两处各配一遍。用户在麦生活里关闭位置分享时自动回落。\n\n### 设计原则\n\n- **默认全关**：不开启时零副作用\n- **失败静默降级**：插件未安装、版本过低、调用异常、用户关闭分享——全部回落到手动配置，绝不让衣橱加载失败\n- **不形成强依赖**：只走公开 API，不读对方的文件或数据库\n\n### 兼容性\n\n- 需要麦生活 **v1.28.0+**、麦织 **v0.13.5+**\n- manifest 新增 `api.call` 能力\n- `get_today_outfit` 受「允许他插件读取今日穿搭」控制，关闭时返回 `available: false`\n\n### 隐私架构重构\n\n本版同时包含一次隐私架构重构：\n\n- 聊天、图卡、管理页、跨插件接口**统一按受众投影**\n- 受限视图从**可见实物**重建展示名和妆造，不再使用模型自由文本\n- 无法确认会话类型时隐藏贴身层\n- 新增 `test_privacy_contracts.py`：用两座临时衣柜对照全部注册入口\n\n全部 33 项测试通过。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.nethielchou.mai-wardrobe",
+            "version": "0.5.0",
+            "plugin_type": "game",
+            "name": "麦麦衣橱，换装大作战",
+            "description": "给麦麦一座自己的衣柜：她按人设、天气和场合自己决定穿什么、戴什么、带什么，连发型和妆容一起搭；穿过的会记下来，也能自己买新的、丢掉旧的；管理员可以干涉。",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "shirt",
+                "background": "#C24D24"
+              }
+            },
+            "author": {
+              "name": "NethielChou",
+              "url": "https://github.com/NethielChou"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/NethielChou/maibot-wardrobe",
+              "homepage": "https://github.com/NethielChou/maibot-wardrobe",
+              "documentation": "https://github.com/NethielChou/maibot-wardrobe/blob/main/README.md",
+              "issues": "https://github.com/NethielChou/maibot-wardrobe/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.13",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "llm.generate",
+              "config.get",
+              "render.html2png",
+              "message.get_recent",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.4.3",
           "tag": "v0.4.3",
           "commit": "f38661c0290fd50e65fa03dc7d3a3684de50fed4",
