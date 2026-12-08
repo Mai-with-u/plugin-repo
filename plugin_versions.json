@@ -28896,6 +28896,94 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.3",
+          "tag": "v2.6.3",
+          "commit": "f2373797a05cd60b621d95f33ed77aa3a4e989fe",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-08T17:25:33Z",
+          "release_url": "https://github.com/cateyemizuki/cateye_better_post-processing/releases/tag/v2.6.3",
+          "release_notes": "## 2.6.3（2026-12-08）\n\n- 修正 2.6.2 取图回退的根目录层级错误：插件 `data_dir` 是 `data/plugins/<插件ID>`，2.6.2 误把它和 `plugins/` 当宿主根，导致无 `bot.py` 标记的部署仍然取不到图（日志表现为「宿主根=2 个」但约定路径与 full_path 均失败）。现按标准布局向上推导 Bot 实例根（与宿主图片路径解析同口径），相对 `full_path` 与实例根内绝对路径都能正确读取。\n\n---\n**给 2.6.0–2.6.2 用户**：维护页表情包图片显示「图片不可用」的问题在本版本彻底修复（2.6.2 的回退根目录层级有误）。更新本插件后刷新页面即可；若仍有个别图片取不到，插件日志会有「维护页取图失败」调试行可供排查。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.cateye.better-post-processing",
+            "version": "2.6.3",
+            "name": "更好的消息后处理",
+            "description": "增强 QQ 消息回复：支持分段与打字节奏、错字注入和纠正、引用与 @ 权重、文本替换和过滤、表情包互动，以及自回复与重复回复拦截、跨聊私聊回忆。表情包含义库使用视觉模型识别内容与梗，GIF 通过抽帧和时序拼图理解动作变化。适用于 MaiBot 1.4.x，含义直接附加到聊天流消息。",
+            "author": {
+              "name": "cateye",
+              "url": "https://github.com/cateyemizuki"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/cateyemizuki/cateye_better_post-processing"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "jieba",
+                "version_spec": ">=0.42.1"
+              },
+              {
+                "type": "python_package",
+                "name": "pypinyin",
+                "version_spec": ">=0.54.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=11.3.0"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "component.disable",
+              "component.enable",
+              "config.get",
+              "message.get_by_id",
+              "message.get_by_time_in_chat",
+              "emoji.get_by_description",
+              "emoji.get_random",
+              "emoji.get_count",
+              "database.query",
+              "llm.generate",
+              "send.emoji",
+              "send.text",
+              "send.hybrid",
+              "send.forward",
+              "render.html2png",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "message.get_recent"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en"
+              ]
+            },
+            "plugin_type": "extension",
+            "changelog": "CHANGELOG.md",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/logo.png",
+                "fallback": "package",
+                "background": "#F2F1ED"
+              }
+            }
+          }
+        },
+        {
           "version": "2.6.2",
           "tag": "v2.6.2",
           "commit": "1e61efc53e9dfc9be96bef2f6f583f9531e522dc",
