@@ -53609,6 +53609,71 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.8.1",
+          "tag": "v0.8.1",
+          "commit": "8c12f3e9d4c735b947c7da47149994bdfbc487a8",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-08T14:46:55Z",
+          "release_url": "https://github.com/SoulString-Dev/maibot-mimo-voice/releases/tag/v0.8.1",
+          "release_notes": "> 说明：本版本合并了原先拆开的 0.8.1（时长告警 + 首版样音）与 0.8.2（只改样音的补丁）。两者都还没进商店索引，已收回重打，对外只保留 0.8.1。\n\n### 新增\n\n- **商店页试听样音**：`samples/sample-litang.mp3`（「这是麦麦的语音回复，用的是理塘王音色，来听听效果。」约 6.0 秒）与 `samples/sample-keai.mp3`（「你好，我是可爱少女。这是 MiMo 语音回复的预设音色。」约 3.7 秒），README 用 `<audio>` 内嵌（插件市场详情页可直接播放；GitHub 页面给下载链接）。生成脚本 `tools/render_sample.py` 一并发布。首版样音把「理塘王」按冒号断成三字、并把「MiMo」读成「maimo」，已重录替换。\n- **入库时告警「时长探测失败」**：`/voice sing add|addforce` 遇到读不出时长的音频（损坏、非标准编码）时，回执显示「时长未知」+ 告警，日志记 warning；仍允许入库，播放按真实长度。\n\n### 修改\n\n- `plugin.config_version` 升到 0.8.1；`config.example.toml` 与 `_manifest.json` 同步。\n- 测试 15 个文件 664 → 670 条（`tests/test_songs.py` 新增 6 条：告警文案、时长未知、仍入库、时长记 0、日志 warning）。\n\n---\n\n**说明**：本版本合并了原先拆开的 0.8.1 与只改样音的 0.8.2（两者都未进商店索引，已收回重打）。\n\n**安装 / 升级**：插件市场搜「MiMo TTS」安装或更新；`config_version` 仅标记，无配置结构变更，旧 `config.toml` 不用动。\n\n**试听**：`samples/sample-litang.mp3`（约 6.0 秒）、`samples/sample-keai.mp3`（约 3.7 秒）。\n\nLicense: MIT（上游 [Ling-LA/ling-tts-bot](https://github.com/Ling-LA/ling-tts-bot)，保留其版权声明）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.SoulString-Dev.maibot-mimo-voice",
+            "version": "0.8.1",
+            "name": "MiMo TTS 语音回复",
+            "description": "用 MiMo 免费 API 音色克隆把回复按比例换成语音：内置理塘王、可爱少女、MiMo 默认女音色，可换自定义参考音频；含朗读清洗与风格指令、音色对齐与尾音修正，随机/模型请求双触发，超时自动回退文字。",
+            "author": {
+              "name": "SoulString",
+              "url": "https://github.com/SoulString-Dev"
+            },
+            "license": "MIT",
+            "plugin_type": "media",
+            "urls": {
+              "repository": "https://github.com/SoulString-Dev/maibot-mimo-voice",
+              "homepage": "https://github.com/SoulString-Dev/maibot-mimo-voice",
+              "documentation": "https://github.com/SoulString-Dev/maibot-mimo-voice/blob/main/README.md",
+              "issues": "https://github.com/SoulString-Dev/maibot-mimo-voice/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.3.99"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.12.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "chat.open_session",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "mic"
+              }
+            }
+          }
+        },
+        {
           "version": "0.8.0",
           "tag": "v0.8.0",
           "commit": "e42efd41ad8019f06dca00737595ef6cf52fd724",
