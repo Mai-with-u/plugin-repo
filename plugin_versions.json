@@ -75537,6 +75537,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.4.3",
+          "tag": "v1.4.3",
+          "commit": "ff83f81d7d464e78002b617a322dc4d6fdfc2347",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-09T12:04:02Z",
+          "release_url": "https://github.com/ShuangziG/maibot-body-emulator/releases/tag/v1.4.3",
+          "release_notes": "## v1.4.3 · 血糖曲线陡度、肌糖原，与「泛称菜名」落地\n\n### 新增\n- **肌糖原**（肝糖原之外的第二条糖原通道）：容量 400 g，餐后由胰岛素驱动填充、运动时原地烧掉供能；因为肌肉缺葡萄糖-6-磷酸酶，它**不回补血糖** —— 这正是「练完为什么饿、却没低血糖」的机制。与肝糖原分开记账，随存档持久化。\n- 运动后一段时间**胰岛素敏感性上调**（最长 12 小时衰减），幅度由肌糖原亏空比例决定。\n\n### 修复\n- **血糖曲线不再是一条平线**。旧版除饭点后一小时外几乎不动，一天只有 9 个拐点、餐后峰从不过 7.8。本版把三段真实节奏补回去：空腹段缓降与黎明抬升、餐后约 45 分钟陡峰、两小时内回落到基线（胃排空收紧、S_G 0.020→0.015、胰岛素一阶滞后、储存分池、反调节软化、高糖削峰）。9 天仿真：日均 CV 9.1% → 约 14%，达峰 43 分钟。\n- **补上「氧化耗糖」这条血糖去路**，糖原收支才闭合。此前每天净积存 62 g 糖原、肝糖原 30 天从 385 g 掉到 31 g（靠糖异生硬撑，曲线好看但储备见底）。补上后系统自收敛到 100~120 g 稳态。\n- **肝糖原上限 800 → 130 g**（旧值把肌糖原也算了进去）；储存分配改为按空位归一化；储存加胰岛素门控。\n- **日程写「吃外卖」不再吃不到具体菜**：认出「外卖」但没认出来名时，从 12 道外卖常见菜里抽一份，不再回落成「米饭 + 汤」。\n- **日程写「盖饭」不再只吃到「米饭 + 汤」**：`FOOD_ALIASES` 原把「盖饭」硬映射成一碗白米饭（200 mL，低于正餐下限 620 mL），补足逻辑随即塞一碗汤。现在从库里现成的 6 道盖饭里挑一份（卤肉饭 / 咖喱饭 / 煲仔饭 / 石锅拌饭 / 蛋炒饭 / 扬州炒饭），饭和浇头在一起；写了「红烧肉盖饭」这类具体菜名的仍按菜名走，不会被泛称抢走。\n- 两条路径都用**文本哈希定种**，同一段日程重放 / 回填 / 重启后都是同一道菜；并跳过 `body_eat` 的 utils 二次拆解（否则「煲仔饭」会被模型拆回「米饭 + 猪肉」）。\n\n### 兼容性\n- 配置项无增删；存档只新增一个字段 `muscle_glycogen`，旧存档自动回落到 300 g，可直接沿用。\n- **没有新增任何食物条目**，「盖饭」候选全部取自库内已有条目。\n\n**完整改动**：[CHANGELOG](https://github.com/ShuangziG/maibot-body-emulator/blob/main/CHANGELOG.md) · **机制说明**：[血糖与糖原收支机制](https://github.com/ShuangziG/maibot-body-emulator/blob/main/docs/%E8%A1%80%E7%B3%96%E4%B8%8E%E7%B3%96%E5%8E%9F%E6%94%B6%E6%94%AF%E6%9C%BA%E5%88%B6.md)\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-body-emulator",
+            "name": "麦麦身体",
+            "version": "1.4.3",
+            "description": "让麦麦有一副真实运转的身体：心血管、呼吸、代谢、肾脏、内分泌、体温、消化道、血液与免疫连续仿真，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯，支持与 麦生活/麦织 联动，仿真引擎不消耗token。",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.15",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "render.html2png",
+              "api.call",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "maibody.png",
+                "fallback": "heart-pulse",
+                "background": "#F9D5E5"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-body-emulator",
+              "homepage": "https://github.com/ShuangziG/maibot-body-emulator",
+              "documentation": "https://github.com/ShuangziG/maibot-body-emulator/blob/main/README.md"
+            }
+          }
+        },
+        {
           "version": "1.4.2",
           "tag": "v1.4.2",
           "commit": "b6f23a1b4efbcd85e4e1fc7c2ace99ba2835a0e7",
