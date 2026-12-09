@@ -2313,6 +2313,85 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.16.10",
+          "tag": "v1.16.10",
+          "commit": "5af5d686d087c7bc567718eb7a5a41785749d15d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-09T05:21:06Z",
+          "release_url": "https://github.com/namchengwuqiu/gemini_drawer/releases/tag/v1.16.10",
+          "release_notes": "### 主要功能\n\n- 新增自拍识图。用户附图或引用图片问「这是你吗？」时，插件通过 Gemini Decisions API 将图片与人设底图比对，等结果返回后再回复。证据不足时表达不确定。\n- 「自拍识图模型」填写麦麦模型库中的模型名称，默认 `gemini-decision-1`。请求使用模型条目关联的供应商，支持 Google 直连与已配置 Decisions 插件通道的 New API 中转。\n\n### 验证\n\n- 全量 1004 项测试通过，覆盖附图、引用取图、图片序号、置信度与回复时序。使用测试图验证了 Google 直连和 New API 中转的识图请求。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "namchengwuqiu.gemini_drawer",
+            "version": "1.16.10",
+            "name": "Gemini 绘图",
+            "description": "使用 Google Gemini API或着其他第三方平台提供的绘图服务，根据图片和提示词生成新图片。（现已支持视频生成）",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/gemini_drawer",
+              "homepage": "https://github.com/namchengwuqiu/gemini_drawer",
+              "documentation": "https://github.com/namchengwuqiu/gemini_drawer#readme",
+              "issues": "https://github.com/namchengwuqiu/gemini_drawer/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.4.5"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.26.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "toml",
+                "version_spec": ">=0.10.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "send.hybrid",
+              "api.call",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_time_in_chat",
+              "message.get_by_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "image",
+                "background": "#071b3d"
+              }
+            },
+            "plugin_type": "creative"
+          }
+        },
+        {
           "version": "1.16.9",
           "tag": "v1.16.9",
           "commit": "5f2aac62d714161461e6ce702577317851cd57de",
