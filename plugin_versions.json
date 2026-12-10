@@ -33123,6 +33123,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.28.0",
+          "tag": "v1.28.0",
+          "commit": "b990c2b50667d8028a0feaab53c20bf9e53faceb",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T12:48:50Z",
+          "release_url": "https://github.com/octmicy/Mai_life/releases/tag/v1.28.0",
+          "release_notes": "### 新增\n- **只重排今天剩余的日程**（#38）：主人私聊提到「加班」「取消」等关键词，或天气在干燥、雨、雪之间变化时，麦麦会先判断是否需要调整。已结束的安排和场景不变。也可用 `/麦麦重排今天 [原因]` 或在「记忆与牵挂 → 作息模板」手动重排，不占自动额度。自动重排默认至少间隔 60 分钟，每天最多成功 3 次，23:00 起停止。\n- **麦麦衣橱联动**（#39）：公开只读接口 `get_location` 默认共享麦麦配置的城市和时区，不是聊天用户的位置；可用 `share_location` 关闭。生图时读取今日穿搭需要麦麦衣橱 v0.4.5 提供的接口，并单独开启 `wardrobe_enabled`（默认关闭）。见[双向接口与返回示例](https://github.com/octmicy/Mai_life/blob/v1.28.0/docs/location-wardrobe-api.md)。\n\n### 修复\n- **插件重载卡在「加载中」**（#40）：当天日程生成、场景细化和天气刷新改在后台执行。启动后面板可能暂时没有日程，生成完成后会补齐。\n- **书柜和日记长文触发 30000 像素停页**：长正文和列表改为在面板内滚动。连续加载下一章时保留阅读位置，换书时回到开头。\n- **创作失败却归档占位正文**（#36）：没有可用模型时仍支持本地占位创作；有模型但提纲或正文生成失败时，只记录失败，不把占位文本存入书柜。`/麦麦立即创作` 先回执，完成后另发结果。\n\n### 验证\n提交前单进程回归 716 项通过、0 跳过。独立浏览器复验中，连续阅读 22 万字时书柜页上报高度为 1449～1463 像素，未触发宿主停页限制。\n\n[与 v1.27.1 比较](https://github.com/octmicy/Mai_life/compare/v1.27.1...v1.28.0)\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-community.mai-life",
+            "name": "麦生活",
+            "version": "1.28.0",
+            "description": "让麦麦拥有持续生活、消息体验、低频联网见闻以及自己的书柜与创作",
+            "author": {
+              "name": "octmicy",
+              "url": "https://github.com/octmicy/Mai_life"
+            },
+            "license": "GPL-3.0",
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.91.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_private_streams",
+              "chat.get_stream_by_group_id",
+              "chat.get_group_streams",
+              "chat.open_session",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_id",
+              "api.call",
+              "webui.claim_upload",
+              "maisaka.proactive.trigger",
+              "config.get",
+              "component.list_loaded_plugins",
+              "web.search",
+              "web.fetch"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "urls": {
+              "repository": "https://github.com/octmicy/Mai_life",
+              "homepage": "https://github.com/octmicy/Mai_life",
+              "documentation": "https://docs.mai-mai.org"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "mailife.png",
+                "fallback": "fish",
+                "background": "#BFE3F2"
+              }
+            }
+          }
+        },
+        {
           "version": "1.27.1",
           "tag": "v1.27.1",
           "commit": "6d59b67a1951179e1925759ba10bec681f892f21",
