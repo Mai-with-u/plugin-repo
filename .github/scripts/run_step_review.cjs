@@ -30,7 +30,7 @@ async function runReview({ promptFile, outputFile, prefix, structured = false, c
     `\n\n工作目录：${process.cwd()}。` +
     `\n检查预算为 ${limits.maxTurns} 轮、${limits.inspectionMs / 60000} 分钟，先到即结束检查，预留 ${limits.conclusionMs / 60000} 分钟输出结论。` +
     (structured ? buildStructuredInstructions() : '');
-  const args = ['--print', '--mode', 'json', '--model', process.env.STEP_MODEL || 'step-5-preview',
+  const args = ['--print', '--mode', 'json', '--model', process.env.STEP_MODEL || 'step-5',
     '--thinking', 'medium',
     '--no-session', '--no-extensions', '--no-skills', '--approval-mode', 'auto',
     '--tools', READ_ONLY_TOOLS, '--extension', path.join(__dirname, 'review_budget.mjs'), prompt];
