@@ -84450,6 +84450,65 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.2.6",
+          "tag": "0.2.6",
+          "commit": "7b934a87064f69b071862898e335a4a9bbe1f4bc",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-10T03:11:40Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_battlenet/releases/tag/0.2.6",
+          "release_notes": "## 更新内容\n\n- **适配最新 MaiBot 与 SDK**：将插件兼容声明扩展至 **MaiBot 1.4.8–1.4.10**、**插件 SDK 2.23.0–2.24.0**（向下兼容 1.4.8 / 2.23.0）。\n- **同步宿主下载补丁**：更新 `tools/host-webui-downloads.patch` 以适配 MaiBot 1.4.10 `dashboard/src/components/plugin-custom-page.tsx` 的新行号并通过 `git apply --check`。\n- **更新兼容性检查脚本**：`tools/check_compat.py` 与 `tools/check_host_loader.py` 改为按 manifest 区间校验 Host / SDK 源码版本。\n- **优化 README 说明**：使用更通俗易懂的语言重写安装、3 步首次登录、3 步开启 QQ 通知、命令速查与日常按钮说明，并将进阶排障和开发命令折叠整理。\n\n## 验证摘要\n\n- Host `1.4.10` / `1.4.8` × SDK `2.24.0` / `2.23.0` 契约、隔离加载与 6 组 `ManifestValidator` 版本矩阵校验通过。\n- 61 项单元测试、26 种命令分发、Host `1.4.10` WebUI 双沙箱（30 次串行 bridge 调用）桌面/移动端实测通过。\n- `ruff check --select F`、`git diff --check` 与 ZIP 逐文件字节/CRC 校验通过。\n\n> 说明：本版本为实验版，真实国服战网账号登录、真实 QQ 适配器送达、`FRIENDS 7` 真实隐私权限与 Linux Docker 环境仍待真机联调验证。\n\n## 安装包校验\n\n- 文件：`maibot_battlenet-0.2.6.zip`\n- SHA-256：`662a6393fae7a4ebcf56edadf4d6dd73ecc3f5997c1cfcc7bcf01bf4fc6ee863`\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.battlenet",
+            "version": "0.2.6",
+            "name": "国服战网（实验版）",
+            "description": "国服战网好友查询、战网及游戏上下线通知、登录凭证备份与失效提醒。需要电脑辅助完成官方网页登录；协议兼容性待真实账号验证。",
+            "author": {
+              "name": "本地项目维护者",
+              "url": "http://localhost/local.battlenet"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_battlenet"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.4.10"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "cryptography",
+                "version_spec": ">=50.0.0,<51"
+              }
+            ],
+            "plugin_type": "game",
+            "capabilities": [
+              "send.text",
+              "chat.open_session"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon/battlenet.svg",
+                "fallback": "gamepad-2",
+                "background": "#148EFF"
+              }
+            }
+          }
+        },
+        {
           "version": "0.2.5",
           "tag": "0.2.5",
           "commit": "a5ed7326ebabf8833856ae745d35432560d6d423",
