@@ -78146,6 +78146,85 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.2.0",
+          "tag": "v0.2.0",
+          "commit": "d946d972756c5bb314adef45f462b1feca4cda26",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-10T09:31:19Z",
+          "release_url": "https://github.com/Stanley-233/MaiBot-Matrix-Adapter/releases/tag/v0.2.0",
+          "release_notes": "- 支持在插件配置页修改 Matrix 账号昵称和头像。保存配置后，点击“应用账号资料”即可生效。\r\n- 机器人可通过 `matrix_react` 对当前聊天的消息添加 emoji 表态。\r\n- 机器人可通过 `matrix_edit` 编辑自己发出的纯文本，通过 `matrix_recall` 撤回整条消息。新版发送的分段消息重启后仍可整条操作，升级前的消息可按 Matrix 事件 ID 逐段操作。\r\n- 对方编辑或撤回消息后，后续回复引用会显示更新后的正文或撤回标记。\r\n- 修复关闭 `ignore_unverified_devices` 后仍向未验证设备分享密钥的问题。从宽松模式切换后，重连时会撤销此前保存的设备例外。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "stanley.matrix-adapter",
+            "version": "0.2.0",
+            "name": "Matrix 适配器",
+            "description": "基于 matrix-nio 与 vodozemac 的 Matrix 双向消息网关，支持加密房间、图片、贴纸、语音、@、回复引用、表态收发，以及机器人消息的编辑与撤回。",
+            "author": {
+              "name": "Stanley-233",
+              "url": "https://github.com/Stanley-233"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Stanley-233/MaiBot-Matrix-Adapter",
+              "homepage": "https://github.com/Stanley-233/MaiBot-Matrix-Adapter",
+              "documentation": "https://github.com/Stanley-233/MaiBot-Matrix-Adapter/blob/main/README.md",
+              "issues": "https://github.com/Stanley-233/MaiBot-Matrix-Adapter/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "plugin_type": "adapter",
+            "host_application": {
+              "min_version": "1.3.18",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "matrix-nio",
+                "version_spec": ">=0.26.0,<0.27"
+              },
+              {
+                "type": "python_package",
+                "name": "vodozemac",
+                "version_spec": ">=0.9.0.post2,<0.11"
+              },
+              {
+                "type": "python_package",
+                "name": "peewee",
+                "version_spec": "~=3.14"
+              },
+              {
+                "type": "python_package",
+                "name": "cachetools",
+                "version_spec": ">=5.3"
+              },
+              {
+                "type": "python_package",
+                "name": "atomicwrites",
+                "version_spec": "~=1.4"
+              },
+              {
+                "type": "python_package",
+                "name": "msgpack",
+                "version_spec": ">=1.0"
+              }
+            ],
+            "capabilities": [
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.1.0",
           "tag": "v0.1.0",
           "commit": "b3aa02b73bae1aca507c709fcbda52503e6696fe",
