@@ -23536,6 +23536,67 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.1.1",
+          "tag": "v2.1.1",
+          "commit": "d2a4b0ef234b683134b845d00d6f79e3b85f38b5",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-12T06:38:16Z",
+          "release_url": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/releases/tag/v2.1.1",
+          "release_notes": "## 本次变更\n\n**文档：新增「免费与定额渠道」一节**，无代码变更。\n\n社区推理平台、厂商试用端点这类渠道有真实用量，但按额度限流而不是按 token 计价。账面会退回到原生 `cost`；若原生 `cost` 也是 0，就分不清「已知免费」还是「没配上价格」。新章节给出登记 0 价条目的做法，让账目能区分这两种情况。\n\n- 键名规则：`供应商||模型名`，与 `llm_usage` 的 `model_api_provider_name` / `model_name` 一字不差才匹配。\n- 保留规则：每日抓取只保留最近 30 天仍有用量的模型条目；供应商没配 `pricing.sources` 时抓取直接跳过，不报错，也不会清走手工条目。\n- 边界：按次计费（每请求固定价）当前无法表达，这类渠道仍走原生 `cost` 或人工修正。\n\n## 版本适配范围\n\n**本版本不兼容最新版 MaiBot。** 截至发布时，MaiBot 最新稳定版为 **1.4.9**，本插件全部功能与回归测试跑在 **1.2.3** 上。\n\n| 组件 | 实测通过 | manifest 声明范围 |\n| --- | --- | --- |\n| MaiBot 宿主 | 1.2.3 | `1.2.0 ~ 1.2.99` |\n| maibot-plugin-sdk | 2.8.0 | `2.6.0 ~ 2.8.99` |\n\n宿主从 1.3 起调整了部分内部结构，插件依赖的统计能力与 `llm_usage` 表未做新版回归。在 1.3+ 上安装会被 manifest 的范围校验拦下；即便手动绕过，行为也不做保证。适配新版需要单独做一轮回归，不在本次发布范围内。\n\n## 升级方式\n\n替换 `plugin.py`、`_manifest.json`、`README.md`，然后重载插件。本版未改配置结构，现有 `config.toml` 与 `data/plugins/` 下的 `prices.json` 无需迁移。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "fulawa.maibot-expenses-summary-plus",
+            "name": "麦麦财务总结优化",
+            "version": "2.1.1",
+            "description": "统计当天模型调用次数与花费：按官方牌价逐小时计价（缓存命中/未命中/输出三分、峰谷时段、法定节假日），支持按量 / 固定月费订阅 / 混合三种计费口径与账本人工修正；输出今日财报图与近期消耗趋势（按任务拆分，竖屏/大屏），可定时推送到群、可附在每日财报里。仅适配 MaiBot 1.2.x（实测 1.2.3），不兼容 1.3+ / 当前最新 1.4.9。",
+            "author": {
+              "name": "fulawa",
+              "url": "https://github.com/ji-or-ji"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/ji-or-ji/maibot-expenses-summary-plus",
+              "homepage": "https://github.com/ji-or-ji/maibot-expenses-summary-plus",
+              "documentation": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/blob/main/README.md",
+              "issues": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/issues"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.2.99"
+            },
+            "sdk": {
+              "min_version": "2.6.0",
+              "max_version": "2.8.99"
+            },
+            "dependencies": [],
+            "plugin_type": "utility",
+            "capabilities": [
+              "send.forward",
+              "send.text",
+              "send.image",
+              "chat",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "chat.open_session",
+              "config.get",
+              "render.html2png",
+              "llm.generate",
+              "statistics.local.model_trend",
+              "statistics.local.message_trend"
+            ],
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "💸"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        },
+        {
           "version": "2.1.0",
           "tag": "v2.1.0",
           "commit": "c8b8a9c1aa4a8a31a0db3687436b907896e1b8ce",
