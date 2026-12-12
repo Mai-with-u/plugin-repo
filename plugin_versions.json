@@ -41122,6 +41122,80 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.8.1",
+          "tag": "v1.8.1",
+          "commit": "2c180ff1e7b8e5a0e3060755bf16159a908865e2",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-12T15:33:41Z",
+          "release_url": "https://github.com/NetaJuutilainen/Maibot_plugin_qq_group_daily_analysis/releases/tag/v1.8.1",
+          "release_notes": "- **优化 `bluefish`（深夜潜航 · 鲸鱼娘）内联 HTML 体积**：6 张 3:2 深海场景图改为通过 CSS 变量 `--sc-img` 在主图与水下倒影层间共享单份内联数据，消除重复 Base64 编码，单份日报 HTML 体积减少约 **1.8 MB**（视觉效果保持一致），降低存档占用并加快渲染解析速度。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-plugin-qq-group-daily-analysis",
+            "version": "1.8.1",
+            "changelog": "CHANGELOG.md",
+            "name": "群聊每日分析",
+            "description": "每天自动生成群聊日报，并支持多天汇总与定时周报：高光话题、神人称号、金句宝藏瓶、聊天质量锐评，13 套主题可选，支持上传 QQ 群相册；还能把单日或多天最热话题画成漫画（需麦麦绘图插件）。",
+            "author": {
+              "name": "NetaJuutilainen",
+              "url": "https://github.com/NetaJuutilainen"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/NetaJuutilainen/Maibot_plugin_qq_group_daily_analysis",
+              "issues": "https://github.com/NetaJuutilainen/Maibot_plugin_qq_group_daily_analysis/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.23.99"
+            },
+            "plugin_type": "data",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "jinja2",
+                "version_spec": ">=3.1"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              }
+            ],
+            "capabilities": [
+              "send.image",
+              "send.text",
+              "llm.generate",
+              "llm.get_available_models",
+              "database.query",
+              "render.html2png",
+              "message.get_by_time_in_chat",
+              "chat.get_avatar",
+              "webui.claim_upload",
+              "api.call",
+              "api.get",
+              "personality.get_current",
+              "component.enable",
+              "component.disable"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "./assets/icon.svg",
+                "fallback": "newspaper"
+              }
+            }
+          }
+        },
+        {
           "version": "1.7.0",
           "tag": "v1.7.0",
           "commit": "75fca16e1dab700a0dfa18af75a5f31b5cfd1396",
