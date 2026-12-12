@@ -84168,6 +84168,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.12",
+          "tag": "v2.6.12",
+          "commit": "cd510eb0e2e1f419df1462a35fb844ff5131dd2a",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-11T12:03:22Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.12",
+          "release_notes": "## v2.6.12 更新说明\r\n\r\n### 🎨 阿米娅升变态干员卡材料区优化\r\n- **升变解锁条件替代空白精英化区**：\u0007rkmaster/model.py 自动识别带 {{异格干员/升变}} 且无独立精英化材料的阿米娅升变形态（近卫 / 医疗，并自动兼容未来新升变形态），动态解析 PRTS {{干员获得方式|覆盖=...}} 中的解锁关卡。\r\n- **底部双栏紧凑排布**：\u0007rkmaster/render.py 为阿米娅升变态保留左侧 340px 栏位展示极简「升变解锁条件」（前置：术师阿米娅达到精英阶段 2 + 关卡：通关主线关卡 JT8-2 / 14-22），右侧双技能专精恢复匀称排布，彻底消除大面积留白；术师本体 阿米娅 原有精一/精二材料排布不受影响；纯文本降级摘要同步补齐解锁条件。\r\n\r\n### 🛡️ 技能卡 / 模组卡自然语言触发收紧\r\n- **全面对齐干员卡强意图标准**：plugin.py 收紧 _parse_skill_natural() 与 _parse_module_natural()，免前缀自然语言路径必须同时命中「已知干员名 + 技能/模组定位 + 明确数值/查卡强意图词」（如 铃兰x模数值、逻各斯2技能面板、令y模升级材料）。\r\n- **彻底杜绝日常词误弹卡片**：移除宽泛查询词及免前缀下的裸技能名/模组名触发与无意图短句/疑问句触发，修复群内闲聊发送「孩子们」（铃兰模组名）、「火山」「令y模」「我给令开了y模」等直接误弹模组卡/技能卡的问题；/ark 前缀指令（如 /ark 令 y模、/ark 技能 爆裂黎明、/ark 模组 孩子们）保持完整兼容。\r\n\r\n### 📝 文档与回归测试\r\n- **README 视觉与结构重构**：重新设计 README.md 布局并补充效果预览图，干员 / 技能 / 模组预览图统一更新为铃兰，同步更新免前缀触发示例与帮助文案。\r\n- **专项回归覆盖**：\tests/test_plugin.py 新增 \test_amiya_class_change_and_trigger_tighten 离线回归测试，覆盖阿米娅近卫/医疗/术师解析与渲染，以及技能/模组自然语言正反用例与 /ark 前缀兼容。\r\n\r\n---\r\n\r\n### 📦 安装 / 更新说明\r\n- **插件市场更新（推荐）**：在 MaiBot 后台「插件市场」中找到 **憧憬成为明日方舟糕手** 直接点击更新，保留原有 config.toml 个人配置。\r\n- **手动安装 / 覆盖更新**：下载下方附件 `arkmaster_arknights_master.zip`，解压覆盖到 <MaiBot>/plugins/ 目录后重启或重载插件即可（请勿覆盖已有 config.toml）。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.12",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒、活动期 B 站摆完挂机攻略监测（实验性），自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.6.11",
           "tag": "v2.6.11",
           "commit": "08ce5c336fee5d246c94c91bfe09f724051eaa65",
