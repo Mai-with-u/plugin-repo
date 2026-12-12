@@ -51041,6 +51041,89 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.9.0",
+          "tag": "v0.9.0",
+          "commit": "f987a7164296e1b996901e5df0a4943c3046a189",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-12T03:43:48Z",
+          "release_url": "https://github.com/namchengwuqiu/bilibili_autopilot/releases/tag/v0.9.0",
+          "release_notes": "- 新一级评论分两次核对访客最新评论首页、按编号查询及发布账号的展示差异。管理页与活动记录显示核对结果。连续 3 条、每条两次均异常时默认暂缓一级评论，浏览与跟进继续。\n- 同一楼内按网友 ID 隔离对话，优先使用直接回复链。每位网友和整楼分别计次，保留已有整楼限制。\n- 近期一级评论中的惯用词会提示生成模型减少使用。多次重复的开头或结尾会在发送前拦截。\n- 群分享生成阶段为复核预留时间，普通复核不再传空草稿。卡片暂时读不到时最多再查两次同一条消息，未确认时停止发送感想，不重发卡片。\n\n本版在 MaiBot 1.4.10 和 SDK 2.23.0 环境完成加载、管理页及只读评论核对，宿主支持上限更新到 1.4.10。升级保留配置和登录状态，自动新增核对表。旧记录不回填。新增配置及恢复操作见 README。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.bilibili-autopilot",
+            "name": "B站自主浏览与评论",
+            "version": "0.9.0",
+            "description": "自主决定何时浏览 B 站和发表评论，检查别人对麦麦评论的回复并决定是否接话，支持预览、管理页、限额和持久化去重。",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/bilibili_autopilot",
+              "homepage": "https://github.com/namchengwuqiu/bilibili_autopilot",
+              "documentation": "https://github.com/namchengwuqiu/bilibili_autopilot#readme",
+              "issues": "https://github.com/namchengwuqiu/bilibili_autopilot/issues"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.10",
+              "max_version": "1.4.10"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": "==17.4.2"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=8,<9"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10"
+              }
+            ],
+            "capabilities": [
+              "llm.generate",
+              "config.get",
+              "send.text",
+              "send.image",
+              "send.custom",
+              "maisaka.context.append",
+              "api.call",
+              "chat.get_group_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "integration",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "play",
+                "background": "#E7F9FF"
+              }
+            }
+          }
+        },
+        {
           "version": "0.8.16",
           "tag": "v0.8.16",
           "commit": "600d988f531d4ec73f52915e0a476d565faac1cf",
