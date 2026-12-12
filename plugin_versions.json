@@ -2313,6 +2313,84 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.17.1",
+          "tag": "v1.17.1",
+          "commit": "ef06889e8959431c8ea3b044514ecd214d5e2f8e",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-12T13:09:05Z",
+          "release_url": "https://github.com/namchengwuqiu/gemini_drawer/releases/tag/v1.17.1",
+          "release_notes": "### 修复与改进\n\n- 修复管理员使用 `/查看提示词` 查不到大香蕉词条的问题。现在可用短名称、带编号的名称或完整路径查看全文，无需附图。\n- 名称匹配规则与 `/+` 一致。本地预设优先，多个同名词条会列出可直接发送的编号指令。查询遵循词库启用和限制级显示设置。\n- 修正未找到词条时仍返回“查看成功”的状态，补充聊天帮助和 README 使用示例。\n\n### 验证\n\n- 全部 1038 项测试通过。使用实际词库副本核对了短名称、完整路径和重名编号返回的正文，并验证了非管理员无法查看。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "namchengwuqiu.gemini_drawer",
+            "version": "1.17.1",
+            "name": "Gemini 绘图",
+            "description": "使用 Google Gemini API或着其他第三方平台提供的绘图服务，根据图片和提示词生成新图片。（现已支持视频生成）",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/gemini_drawer",
+              "homepage": "https://github.com/namchengwuqiu/gemini_drawer",
+              "documentation": "https://github.com/namchengwuqiu/gemini_drawer#readme",
+              "issues": "https://github.com/namchengwuqiu/gemini_drawer/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.4.5"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.26.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "toml",
+                "version_spec": ">=0.10.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "send.hybrid",
+              "api.call",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "image",
+                "background": "#071b3d"
+              }
+            },
+            "plugin_type": "creative"
+          }
+        },
+        {
           "version": "1.16.10",
           "tag": "v1.16.10",
           "commit": "5af5d686d087c7bc567718eb7a5a41785749d15d",
