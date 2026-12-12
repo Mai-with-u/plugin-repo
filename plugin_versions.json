@@ -53759,6 +53759,71 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "17f55ac56d595e75b2bf5d3f36ca3a6a42235818",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-11T10:05:45Z",
+          "release_url": "https://github.com/SoulString-Dev/maibot-mimo-voice/releases/tag/v1.0.0",
+          "release_notes": "> 首个稳定基线版本：从 1.0.0 起，配置键、`/voice` 命令与 `voice_say` API 视为稳定契约，1.x 只做兼容性增强，破坏性改动留给 2.x。不新增配置项；`plugin.config_version` 升到 `1.0.0`（旧配置会自动重建，键值不变）。`voice_say` 新增可选 `timeout_ms` 与失败 `code` 均为向后兼容。**有少量用户可见行为变化**（点歌精确匹配、歌名/别名长度上限、意图正则空行=关闭、下载超时上限收到 25 秒），见下方「修复」与「性能」。\n\n### 对外 API\n\n- `voice_say` 新增可选 `timeout_ms`：0 = 沿用 `general.timeout`，否则 1000–130000，作为「排队 + 合成 + 后处理」的总预算；超时返回 `code=timeout`。\n- 所有失败结果新增稳定 `code`（`api_disabled` / `auth_failed` / `empty_text` / `text_too_long` / `invalid_timeout` / `rate_limited` / `empty_after_clean` / `busy` / `timeout` / `synthesis_failed` / `send_failed`），原 `error` 文案保留，旧调用方不受影响。\n\n### 修复\n\n- **点歌精确匹配**：`/voice sing 晴天` 不再随机命中「晴天娃娃」；`play_song` 与 `/voice sing` 统一走 `best_matches`（精确名 → 别名 → 标签 → 包含，只取最高层）；`play_random` 仍从全库随机（避开最近 3 首）。\n- **共享音频文件**：入库文件名改为 `sha 前缀 + 随机后缀`；addforce / delete 只删除不再被其他歌曲引用的文件，入库失败清理新文件，不再误删或留孤儿。\n- **`/voice off` 一致性**：`play_song` 改走统一投递 `_deliver_song`，遵守会话开关、单文件大小上限，并记录最近播放。\n- **临时池路径逃逸**：`PendingItem.from_dict` 拒绝 `C:\\...`、`../` 等非平铺文件名；索引读改写加锁，并改为唯一临时名 + `os.replace` 原子写。\n- **链接/中文**：`https://a.com很棒` 不再把「很棒」一起当链接删掉；坏 URL 不再中断整条消息的媒体收集。\n- **时长显示**：59.6s / 3599.5s 不再显示成 `0:60` / `59:60`。\n- **歌名与别名**：新增长度上限（歌名 40、别名/标签 24），改名不能撞自己的别名；按标签删除时提示用词正确。\n- **热更新**：重建合成 Semaphore 不再导致在途任务释放到新对象（并发翻倍）；卸载时取消定时任务；`/voice status` 在 API 关闭时不再生成/落盘口令。\n- **安全**：`xiaomimimo.com.evil.com` 不再被当作官方地址；`127.1` / `10.1` 这类旧式 IPv4 写法按内网处理；文件消息回查按发送者过滤（缺发送者信息时不再放行）；API 口令比较改用 `hmac.compare_digest`（按 UTF-8 bytes 比较，非 ASCII 口令不再抛异常）。\n- **合成失败回退**：回退文字时同时消费一次性语音许可与触发词窗口，下一条无关消息不会被接着转语音。\n- **旧配置下载超时夹值**：`songs.download_timeout_seconds` 上限收到 25 秒后，旧配置里更大的值在加载时夹到 25 并产生配置告警，不再让整份配置校验失败、插件停摆。\n\n### 性能\n\n- 曲库按 `mtime + size` 缓存，planner 的 `_song_tool_ready` 不再每条消息重复解析 `songs.json`；放行名单、@ 称呼只计算一次。\n- 入站音频下载加 2 路并发闸门；`download_timeout_seconds` 上限从 120 收到 **25**（默认 20，旧配置更大的值加载时夹到 25 并告警，不会校验失败），且总超时现在包住信号量排队（不再 4 跳 × 20s 最坏 80s，也不会在 Hook 预算里无限等槽位）；语音下行的 hash + base64 移到线程，点歌大文件不卡事件循环。\n- 合成 + 后处理合并为 `_synthesize_audio`，四处重复逻辑归一；参考音频构建加锁并按实际素材文件做失效指纹。\n\n### 可维护性\n\n- 新增 `core/atomic.py`（原子写 + 重试），临时池、曲库、API 口令、参考缓存统一使用。\n- 意图正则 `compile_patterns([])` 与「全是空行」（如配置页删空后的 `[\"\"]`）都表示「显式关闭」，不再静默回退默认；告警带配置键名。\n- `_is_private_host`、`_pick_file_id`、`_send_voice` 等边界行为补注释与单元测试。\n\n### 测试\n\n- 新增 `tests/test_regressions.py`（48 条），覆盖上述修复；测试总数 670 → 731，`run_all.py` 16 个文件。\n- `mypy tests tools` 清零（36 个文件 0 错），`ruff check .` 保持干净。\n\n### 安装\n\n- 插件市场搜索「MiMo TTS 语音回复」，或把仓库放进 `plugins/maibot-mimo-voice`。\n- 首次启动自动生成 `config.toml`；需要离麦 SDK 2.12.0–2.12.99。\n- 1.0.0 起配置键、`/voice` 命令与 `voice_say` API 视为稳定契约；1.x 只做兼容性增强，破坏性改动留给 2.x。\n\n### 兼容性\n\n- 旧 `config.toml` 可直接加载；`songs.download_timeout_seconds > 25` 会在加载时夹到 25 并告警，不会校验失败。\n- 对外 API `voice_say` 向后兼容：新增可选 `timeout_ms` 与失败 `code`。\n\n### License\n\n思路参考并保留 [Ling-LA/ling-tts-bot](https://github.com/Ling-LA/ling-tts-bot)（MIT）的版权声明；本项目以 MIT 发布。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.SoulString-Dev.maibot-mimo-voice",
+            "version": "1.0.0",
+            "name": "MiMo TTS 语音回复",
+            "description": "用 MiMo 免费 API 音色克隆把回复按比例换成语音：内置理塘王、可爱少女、MiMo 默认女音色，可换自定义参考音频；含朗读清洗与风格指令、音色对齐与尾音修正，随机/模型请求双触发，超时自动回退文字。",
+            "author": {
+              "name": "SoulString",
+              "url": "https://github.com/SoulString-Dev"
+            },
+            "license": "MIT",
+            "plugin_type": "media",
+            "urls": {
+              "repository": "https://github.com/SoulString-Dev/maibot-mimo-voice",
+              "homepage": "https://github.com/SoulString-Dev/maibot-mimo-voice",
+              "documentation": "https://github.com/SoulString-Dev/maibot-mimo-voice/blob/main/README.md",
+              "issues": "https://github.com/SoulString-Dev/maibot-mimo-voice/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.3.99"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.12.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "chat.open_session",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "mic"
+              }
+            }
+          }
+        },
+        {
           "version": "0.8.1",
           "tag": "v0.8.1",
           "commit": "8c12f3e9d4c735b947c7da47149994bdfbc487a8",
