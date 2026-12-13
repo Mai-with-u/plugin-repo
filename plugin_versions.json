@@ -23739,6 +23739,67 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.1.3",
+          "tag": "v2.1.3",
+          "commit": "51d407d3991c5ab11274a6579c282d02864c19b6",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-13T03:33:45Z",
+          "release_url": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/releases/tag/v2.1.3",
+          "release_notes": "修正 plugin_type：utility -> data（2.0.9 被驳回的原因）；兼容声明收紧到 host 1.2.0 ~ 1.4.99、sdk 2.24.99。无代码变更。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "fulawa.maibot-expenses-summary-plus",
+            "name": "麦麦财务总结优化",
+            "version": "2.1.3",
+            "description": "统计当天模型调用次数与花费：按官方牌价逐小时计价（缓存命中/未命中/输出三分、峰谷时段、法定节假日），支持按量 / 固定月费订阅 / 混合三种计费口径与账本人工修正；输出今日财报图与近期消耗趋势（按任务拆分，竖屏/大屏），可定时推送到群、可附在每日财报里。兼容 MaiBot 1.2.0 及以上，已在 1.4.10 + SDK 2.24.0 实测。",
+            "author": {
+              "name": "fulawa",
+              "url": "https://github.com/ji-or-ji"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/ji-or-ji/maibot-expenses-summary-plus",
+              "homepage": "https://github.com/ji-or-ji/maibot-expenses-summary-plus",
+              "documentation": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/blob/main/README.md",
+              "issues": "https://github.com/ji-or-ji/maibot-expenses-summary-plus/issues"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.6.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "plugin_type": "data",
+            "capabilities": [
+              "send.forward",
+              "send.text",
+              "send.image",
+              "chat",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "chat.open_session",
+              "config.get",
+              "render.html2png",
+              "llm.generate",
+              "statistics.local.model_trend",
+              "statistics.local.message_trend"
+            ],
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "💸"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        },
+        {
           "version": "2.1.1",
           "tag": "v2.1.1",
           "commit": "d2a4b0ef234b683134b845d00d6f79e3b85f38b5",
