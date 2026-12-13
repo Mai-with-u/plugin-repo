@@ -66897,6 +66897,88 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.13.8",
+          "tag": "v0.13.8",
+          "commit": "20c075ca6b203c4ff97f71615878cfc10d7baf0a",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-13T13:42:34Z",
+          "release_url": "https://github.com/ilworkcn/MaiWeave/releases/tag/v0.13.8",
+          "release_notes": "以前一起开过的玩笑，过了很久再提起，只要叫出当时那个名字，麦麦也能想起来。现在还能给她留点零花钱，或是每个月固定打一次生活费。\n\n### 💬 还记得「锅底天文台」吗？\n\n麦麦会按话题和别名找回共同经历。群里一起开的玩笑，和你们私下聊过的事，各自留在原来的聊天里。简单应一声时，带入的生活信息也更少了。\n\n<p align=\"center\"><img width=\"720\" src=\"https://raw.githubusercontent.com/ilworkcn/MaiWeave/v0.13.8/assets/observatory-joke.webp\" alt=\"本地聊天室实机演示，麦麦接着聊锅底天文台\"></p>\n\n### 🏡 生活费、休息和常去的地方\n\n- 私聊说「给你 200 元零花钱」，麦麦的虚拟钱包就能收到这笔钱。刚借过车费时，明确说「零花钱」也能把赠送和借款分开。\n- 在「插件配置 → 日程与成长 → 经济设置」设置每月生活费。默认关闭，首次开启发当月这一笔，之后每月先到账再缴费。\n- 睡眠债按每 24 小时实际睡眠结算，午睡也算，睡满 7 小时就不再增加。在「麦麦的近况」可单独清除睡眠债，或恢复全部状态并结束当前情绪影响。\n- 在生活地图选中地点就能改名、编辑描述或删除。删除前会检查回家路线和已有安排。\n\n<p align=\"center\"><img width=\"780\" src=\"https://raw.githubusercontent.com/ilworkcn/MaiWeave/v0.13.8/assets/life-overview.webp\" alt=\"此刻生活实机演示，查看麦麦的行程、状态和钱包\"></p>\n\n### 🎨 魔搭生图与聊天工具\n\n- 支持 ModelScope 魔搭异步生图，聊天、主动分享、空间配图和试画都能用。支持图片编辑的模型可带角色参考图。拿到任务编号后，查询和下载重试沿用原任务。\n- 日程默认查从今天起的七天，减少大段历史反复进入 Planner。聊天里翻目录每页 5 章，WebUI 仍为 20 章。修复翻页漏章，长网页可以接着往下读。\n\n### 🔧 兼容与修复\n\n适配 MaiBot 1.4.11 和 SDK 2.24，保留原有最低版本。修复临睡道别时查询失败导致生活停止推进的问题。宿主暂时查不到回执时，钱包报信等待下轮核对。已确认送达的分段消息可从工具回执还原。\n\n[完整更新记录](https://github.com/ilworkcn/MaiWeave/blob/v0.13.8/CHANGELOG.md) · [安装与实机演示](https://github.com/ilworkcn/MaiWeave/blob/v0.13.8/README.md) · [配置指南](https://github.com/ilworkcn/MaiWeave/blob/v0.13.8/docs/配置指南.md)\n\n**安装包** `MaiWeave-0.13.8.zip`  \n**对应提交** `20c075ca6b203c4ff97f71615878cfc10d7baf0a`  \n**SHA-256** `cf7615ac2b2c1246076f457b9c0dde01b50d84e1c174db7e6d24bc7589f206d2`",
+          "manifest": {
+            "manifest_version": 2,
+            "plugin_type": "chat",
+            "id": "ilworkcn.maiweave",
+            "name": "MaiWeave · 麦织｜生活与情感引擎",
+            "version": "0.13.8",
+            "description": "让麦麦有自己的生活，也让你成为她生活的一部分。她会上班、上课、赚钱、交房租、买菜做饭，也会读书、出门散心，偶尔发张自拍，跟你分享今天遇到的趣事。她有自己的情绪和牵挂，会因为工作不顺而委屈，因为你的安慰而开心，记得彼此的约定、说过的话和一起玩过的梗。你们的每一次相处，都会慢慢影响她的生活和对你的感情。",
+            "author": {
+              "name": "ilworkcn",
+              "url": "https://github.com/ilworkcn"
+            },
+            "license": "GPL-3.0-only",
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "lunar_python",
+                "version_spec": ">=1.4.8"
+              },
+              {
+                "type": "python_package",
+                "name": "tzdata",
+                "version_spec": ">=2024.1"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0"
+              }
+            ],
+            "capabilities": [
+              "llm.generate",
+              "database.get",
+              "config.get",
+              "send.text",
+              "maisaka.proactive.trigger",
+              "web.search",
+              "web.fetch",
+              "chat.open_session",
+              "person.get_value",
+              "chat.get_all_streams",
+              "chat.get_avatar",
+              "message.get_by_time_in_chat",
+              "person.get_id",
+              "llm.get_available_models",
+              "maisaka.reply.generate",
+              "api.call",
+              "send.image"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "urls": {
+              "repository": "https://github.com/ilworkcn/MaiWeave"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            }
+          }
+        },
+        {
           "version": "0.13.7",
           "tag": "v0.13.7",
           "commit": "a87b103cf59e40c4855d50e880330d64b58100ee",
