@@ -85114,6 +85114,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.13",
+          "tag": "v2.6.13",
+          "commit": "d14dc6b458a73b6cf232320acb5290afc131d3fd",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-13T07:25:51Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.13",
+          "release_notes": "## v2.6.13 更新说明\n\n### 🧩 MaiBot 1.4.10 公招识图适配与代理容错\n- **修复 MaiBot 1.4.10 公招截图无法识别**：MaiBot 1.4.10 在 `chat.receive.after_process` 阶段传参 `include_binary_data=False`，导致消息中的图片原始二进制数据被剥离。`plugin.py` 新增 `chat.receive.before_process` 阻塞钩子 `arknights_recruit_image_handler`，在图片二进制仍可用时自动执行公招识图，并通过有界消息去重（30s TTL / 256 条）保留 `after_process` 对旧版宿主与离线测试的兼容，避免常规图片重复扫描。\n- **修复系统代理 `NO_PROXY=[::1]` 下 `httpx` 初始化崩溃**：`arkmaster/net.py` 为 `httpx.Client(trust_env=True)` 构造增加异常兜底，在 Windows 系统代理包含 `httpx` 不兼容的 `NO_PROXY` 条目时记录一条清晰告警并自动降级为标准库 `urllib`，避免每次网络请求均因 `InvalidURL` 反复重试失败；重载时 `reopen_http_pool()` 自动重置状态。\n\n### 🛡️ 安全纵深与权限防线加固\n- **阻断 `@Tool` 路径 LLM 参数伪造管理员越权**：`plugin.py` 为 `_access_block()` 引入 `allow_admin_bypass` 开关；在 MaiBot 1.4.10 `@Tool` 无宿主 `message` 对象的调用路径下，强制关闭管理员白名单豁免，且优先采用本地受信任会话表 `_session_ctx` / `_known_sessions` 还原 `group_id`，防止被注入的 `user_id`/`group_id` 绕过群黑白名单。\n- **公招识图解前静默限频**：`plugin.py` 新增只读 `_has_recruit_quota()` 预检，在 `base64.b64decode` 与图像解析前先行拒绝超限用户的图片，降低高频刷图时的 CPU/内存开销。\n- **CQ 码注入与素材文件名纵深防护**：`plugin.py` 的 `_validate_persona_output()` 拦截 `[cq:`、`[cq,` 与 `&#91;` 等畸形/伪装 CQ 码；`arkmaster/assets.py` 在 `AssetStore._normalize_filename()` 入口统一拦截空名、超长（>200 字符）、路径分隔符、上级目录 `..` 与控制字符。\n\n### 🚀 并发背压、全链路预算与成品卡缓存\n- **纯内存有界成品卡 LRU 缓存**：`arkmaster/service.py` 为干员卡、敌人卡、技能卡与模组卡新增纯内存有界 LRU 缓存（最多 24 张、总上限 20 MiB、900s TTL，零磁盘写入不触发宿主 `watchfiles` 热重载），按对象内容 SHA-1 指纹与 `max_width` 精确寻址，并在 `sync()` 与 `close()` 时自动清空，高频热点查卡无需重复 PIL 渲染。\n- **交互线程池背压与统一超时预算**：`plugin.py` 为交互线程池新增在途请求上限（16 并发）与 `_PoolBusyError` 优雅降级；`_answer()` 为干员 / 敌人 / 技能 / 模组 / 材料掉率查询统一采用单次剩余时间预算 `_rem_budget()`，彻底消除「拉数据 + 渲染」双段串联导致的超时翻倍。\n\n### 📝 回归测试与仓库卫生\n- **消除时间窗口脆弱用例与真实渲染离线冒烟**：`tests/test_plugin.py` 修复两处依赖当前时刻偏移而在北京时间 10:00–16:00 窗口失败的播报回归用例，新增测试临时子插件自动卸载收尾与 `test_v2613_audit_and_recruit_before_process` 专项回归（覆盖真实 PIL 离线渲染冒烟、`before_process` 公招识图与去重、以及全部安全/代理/并发/缓存修复点）。\n- **清理仓库忽略项**：`.gitignore` 补充忽略 `*.log`、`.coverage`、`htmlcov/`。\n\n---\n\n### 📦 安装 / 更新说明\n- **插件市场更新（推荐）**：在 MaiBot 后台「插件市场」中找到 **憧憬成为明日方舟糕手** 直接点击更新，保留原有 `config.toml` 个人配置。\n- **手动安装 / 覆盖更新**：下载下方附件 `arkmaster_arknights_master.zip`，解压覆盖到 `<MaiBot>/plugins/` 目录后重启或重载插件即可（请勿覆盖已有 `config.toml`）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.13",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒、活动期 B 站摆完挂机攻略监测（实验性），自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.6.12",
           "tag": "v2.6.12",
           "commit": "cd510eb0e2e1f419df1462a35fb844ff5131dd2a",
