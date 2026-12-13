@@ -76801,6 +76801,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.0",
+          "tag": "v1.5.0",
+          "commit": "7859b1f94973f1a4e0689c5eadccc015e9421c29",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-13T06:07:40Z",
+          "release_url": "https://github.com/ShuangziG/maibot-body-emulator/releases/tag/v1.5.0",
+          "release_notes": "## v1.5.0 · 卡片四种版式 + 药品与药代动力学\n\n这一版两件事：**网页面板退回 v1.4.3 的样子**，风格只留给聊天里那张卡片；\n以及身体加上了**药品与药代动力学**——常见药目录、血药浓度一室室模型、对症退热与对因清除，\n外加长期特质「久病成医」和面向学生插件的吃药联动接口。\n\n### 新增\n- **`/body` 四种版式**，全在 `[card] style` 一个选项里：`大字报`（默认，纸白墨黑、超大时钟、六项体征逐行）、`监护仪`（深色仪表盘、ECG 示意波形、体征带正常带游标）、`暖纸手账`（米色纸、圆角卡片、01–05 编号小节）、`旧版手环`（v1.4.1 的原版式，一字未改）。\n- 三种新版式是独立渲染器（`body/card_poster.py` / `card_monitor.py` / `card_journal.py`），共用一层取值逻辑；样式与图标全在文件里，断网、换机器出同一张图。\n- **常见药目录（6 种）**：对乙酰氨基酚（扑热息痛 / 泰诺林）、布洛芬（芬必得 / 美林）、复方感冒药（999 感冒灵等）、奥司他韦（达菲 / 可威）、阿莫西林、蒙脱石散（思密达）。口语名都认。\n- **药代动力学**：一室室 + 一阶吸收。每剂先进胃肠道隔室、按吸收半衰期转入血浆、再按消除半衰期衰减（半衰期取文献值，见 REFERENCES R72~R77）；效应按饱和式 Emax 映射，起效「快升 — 峰值 — 拖尾」。\n- **久病成医**（长期特质）：初始熟练度 75（= 自购找对率 75%），找对 +1%、找错或去医院 +0.5%，上限 100，自购成功率另封顶 95%；随存档持久。\n- **吃药联动接口**：`request_medication`（生病申请 → 身体决定开不开、开什么，开出后回调学生插件 `set_medication`）、`log_medication`（每剂进药代动力学）、`medication_snapshot`（只读快照）。\n- 为即将发布的日程插件更新了 api，**只新增，不改既有字段与语义**。\n\n### 变化\n- **四个网页面板回到 v1.4.3**：一套版式，颜色、字体、圆角取宿主 `--maibot-*`，装什么主题就长什么样。不再有皮肤、不再有 `webui_ui` 查询，顶栏只显示版本与生成时间。\n- **`[ui]` 段取消**，`style` 并进 `[card]`；`[card] theme`（深色 / 浅色）取消 —— 每种卡片风格自带配色，旧版手环固定深色。\n- 紧凑档是「整张按比例缩小」，四种版式都不重排，小屏上字会小一些；`style` 写错或留空按 `大字报`，不会出不了图。\n- **疗效两条线，互不越界**：解热镇痛只压症状、不改变病程；抗病毒药只对病毒性感染有效、抗生素只对细菌性感染有效（错服无疗效也无额外伤害）；蒙脱石散只对胃肠道感染的不适起效。\n- **去医院 vs 自己找药**：生病申请按 `[pharma] self_med_ratio`（默认 0.5）分流。医院诊断必定正确、开的药必定对症、医保后自付 6~20 元、不多开；自购按久病成医熟练度掷骰子，可能买错。\n- **WebUI**：「血液免疫」页新增**用药**分组（血药浓度、退热缓解、抗病原清除强度），备注显示久病成医熟练度与累计计数。\n- **时间线**：开药与每剂服药都会记一条 `med` 事件。\n\n### 升级\n`config_version` 由 `1.4.0` 升到 `1.5.0`，旧写法自动迁移，不会因旧配置拒绝启动：\n\n| 旧值 | 新值 | 说明 |\n|---|---|---|\n| `[ui] style = \"监护仪\"` | `[card] style = \"监护仪\"` | 整段搬进卡片，`[ui]` 随后删除 |\n| `[ui] style` 与 `[card] style` 并存 | `[card] style` 为准 | 卡片段显式值不会被覆盖 |\n| `[card] theme = \"深色\"` / `\"浅色\"` | （删除） | 配色随风格，旧版手环固定深色 |\n| `[card] size = \"large\"` / `\"compact\"` | `\"标准\"` / `\"紧凑\"` | 标准 900 宽，紧凑 780 宽 |\n| `style = \"poster\"` / `\"monitor\"` / `\"journal\"` / `\"band\"` | 对应中文名 | 内部键仍接受 |\n\n- **存档只加不删**：新增 14 个药代与久病成医字段全部有默认值，旧 `body_state.json` 直接读回，无需重建。\n- **配置无需改动**：缺 `[pharma]` 节时按默认值（启用、自购比例 0.5）处理。\n\n### 已知\n- **网页不能再换风格**：四种版式只作用于 `/body`。想让网页也换长相，得等以后单独做一版页面。\n- **卡片不跟宿主明暗**：四种各一套固定配色，旧版手环是原来那套深色。\n- **没有毒性模型**：常规剂量下错药只是无效，不伤肝伤肾；剂量是相对量（1 剂 = 1.0），没有 mg/kg 深度建模。\n- 上一版（四套网页皮肤）没有保留：tag 与 Release 名复用 `v1.5.0`，实现只留在工作区备份里。\n\n**完整改动**：[CHANGELOG](https://github.com/ShuangziG/maibot-body-emulator/blob/main/CHANGELOG.md) · **做法与验证**：[更新报告 v1.5.0](https://github.com/ShuangziG/maibot-body-emulator/blob/main/docs/%E6%9B%B4%E6%96%B0%E6%8A%A5%E5%91%8A_v1.5.0.md) · [更新报告 v1.5.0 · 药品与药代](https://github.com/ShuangziG/maibot-body-emulator/blob/main/docs/%E6%9B%B4%E6%96%B0%E6%8A%A5%E5%91%8A_v1.5.0-%E8%8D%AF%E5%93%81%E4%B8%8E%E8%8D%AF%E4%BB%A3.md) · **页面说明**：[WebUI 页面说明](https://github.com/ShuangziG/maibot-body-emulator/blob/main/docs/WebUI%E9%A1%B5%E9%9D%A2%E8%AF%B4%E6%98%8E.md)\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-body-emulator",
+            "name": "麦麦身体",
+            "version": "1.5.0",
+            "description": "让麦麦有一副会饿、会困、会生病、会吃药的真实运转的身体。12 个生理系统，纯离线零 token。支持四种卡片风格，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯。支持与 麦生活/麦织/麦麦生活-可能是学生 等日程插件联动。",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.15",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "render.html2png",
+              "api.call",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "maibody.png",
+                "fallback": "heart-pulse",
+                "background": "#F9D5E5"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-body-emulator",
+              "homepage": "https://github.com/ShuangziG/maibot-body-emulator",
+              "documentation": "https://github.com/ShuangziG/maibot-body-emulator/blob/main/README.md"
+            }
+          }
+        },
+        {
           "version": "1.4.3",
           "tag": "v1.4.3",
           "commit": "ff83f81d7d464e78002b617a322dc4d6fdfc2347",
