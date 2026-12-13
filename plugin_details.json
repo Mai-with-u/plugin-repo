@@ -2183,7 +2183,7 @@
       "manifest_version": 2,
       "id": "maimai-drawpic-plugin",
       "plugin_type": "creative",
-      "version": "2.3.7",
+      "version": "2.3.8",
       "name": "麦麦绘图",
       "description": "让麦麦拥有绘图能力，提供LLM工具、命令调用、在线WebUI，支持多平台多实例、文生图与图生图、模型与风格管理、任务追踪及插件联动",
       "author": {
@@ -2203,7 +2203,7 @@
       },
       "sdk": {
         "min_version": "2.20.0",
-        "max_version": "2.23.0"
+        "max_version": "2.24.0"
       },
       "dependencies": [
         {
@@ -4490,7 +4490,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.pan-ice.plugins-uumessage",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "name": "群友语录",
       "description": "群聊图片语录，支持固定编号、随机查看和按编号删除，以及在 MaiBot WebUI 中跨群查阅和管理。",
       "author": {
@@ -4506,7 +4506,7 @@
       },
       "host_application": {
         "min_version": "1.4.0",
-        "max_version": "1.99.99"
+        "max_version": "1.4.99"
       },
       "sdk": {
         "min_version": "2.20.0",
@@ -4524,6 +4524,7 @@
         "send.hybrid",
         "chat.get_group_streams",
         "message.get_by_id",
+        "image.get_by_hash",
         "config.get",
         "api.call"
       ],
@@ -9770,10 +9771,10 @@
     "id": "haitai-git.chat-style-translator",
     "manifest": {
       "manifest_version": 2,
-      "version": "1.0.2",
+      "version": "1.1.2",
       "plugin_type": "chat",
       "name": "聊天风格转译",
-      "description": "绑定 QQ 群后自动收集群友对话（也可用 /风格拉取历史 从 NapCat 直接回填历史消息），在后台用 LLM 分析群聊场景、说话对象与每位群友的聊天风格，生成可审核、可融合、可编辑的风格模型；通过黑名单语义过滤剔除不合语境的语句；审核通过后，AI 自身行为风格保持不变，每次生成回复草稿后检索该群风格并做轻度微调（只改几个词，原意严格不变）。内置回复乱码拦截：AI 回复出现乱码、指令残片或内部标识符泄漏时自动要求回复器重新生成。内置微调前黑名单：回复草稿中出现黑名单词（仅支持中文词条）时，先在风格微调前删除（可开启语义换词匹配，基于没删前的整句理解意思、补字保持原意；语义换词匹配生效时直接返回删词补意结果、不再叠加回复后风格微调，仅字面删词命中时仍继续回复后微调）。",
+      "description": "让麦麦的回复更像群友。可为每个 QQ 群选择风格，按话题调整语气，减少重复的口头禅。",
       "author": {
         "name": "haitai-git",
         "url": "https://github.com/haitai-git"
@@ -9909,7 +9910,7 @@
       "manifest_version": 2,
       "id": "fulawa.maibot-expenses-summary-plus",
       "name": "麦麦财务总结优化",
-      "version": "2.1.2",
+      "version": "2.1.3",
       "description": "统计当天模型调用次数与花费：按官方牌价逐小时计价（缓存命中/未命中/输出三分、峰谷时段、法定节假日），支持按量 / 固定月费订阅 / 混合三种计费口径与账本人工修正；输出今日财报图与近期消耗趋势（按任务拆分，竖屏/大屏），可定时推送到群、可附在每日财报里。兼容 MaiBot 1.2.0 及以上，已在 1.4.10 + SDK 2.24.0 实测。",
       "author": {
         "name": "fulawa",
@@ -9924,14 +9925,14 @@
       },
       "host_application": {
         "min_version": "1.2.0",
-        "max_version": "1.99.99"
+        "max_version": "1.4.99"
       },
       "sdk": {
         "min_version": "2.6.0",
-        "max_version": "2.99.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [],
-      "plugin_type": "utility",
+      "plugin_type": "data",
       "capabilities": [
         "send.forward",
         "send.text",
@@ -14922,7 +14923,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "ji-or-ji.maibot-dsh-bridge",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "name": "麦麦×dsh 桥",
       "description": "把 DeepSeek Harness (dsh) 接入麦麦：用 /dsh 命令或 dsh_run 工具把较重的任务外包给 dsh 在服务器上执行，过程以合并转发回传。权限支持白/黑名单双模式，默认白名单。兼容 MaiBot 1.2.0 及以上，已在 1.4.10 + SDK 2.24.0 实测。",
       "author": {
@@ -14938,11 +14939,11 @@
       },
       "host_application": {
         "min_version": "1.2.0",
-        "max_version": "1.99.99"
+        "max_version": "1.4.99"
       },
       "sdk": {
         "min_version": "2.0.0",
-        "max_version": "2.99.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [],
       "capabilities": [
@@ -14957,7 +14958,8 @@
         "supported_locales": [
           "zh-CN"
         ]
-      }
+      },
+      "plugin_type": "integration"
     }
   },
   {
@@ -14965,7 +14967,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "ji-or-ji.maibot-plugin-installer",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "name": "插件安装审批器",
       "description": "把待安装的 MaiBot 插件经管理员批准后自动安装并启用；在发起任务的聊天流里请求审批。",
       "author": {
@@ -14981,11 +14983,11 @@
       },
       "host_application": {
         "min_version": "1.0.0",
-        "max_version": "1.99.99"
+        "max_version": "1.4.99"
       },
       "sdk": {
         "min_version": "2.0.0",
-        "max_version": "2.99.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -15003,7 +15005,8 @@
         "supported_locales": [
           "zh-CN"
         ]
-      }
+      },
+      "plugin_type": "management"
     }
   },
   {
@@ -20343,9 +20346,9 @@
       "manifest_version": 2,
       "plugin_type": "chat",
       "id": "ilworkcn.maiweave",
-      "name": "MaiWeave · 麦织｜角色生活引擎",
-      "version": "0.13.7",
-      "description": "让麦麦有自己的生活，你的对话也能影响它的生活；随着相处积累熟悉、信任与亲近，记住你的近况、生日和彼此的约定，主动问候、关心后续；读你上传的书，记下进度、感想与疑问，下次继续读，也能和你聊聊书里的故事；参考真实天气和城市地点安排活动，上网寻找新见闻，把一天的经历写进日记，整理成随笔发到 QQ 空间。",
+      "name": "MaiWeave · 麦织｜生活与情感引擎",
+      "version": "0.13.8",
+      "description": "让麦麦有自己的生活，也让你成为她生活的一部分。她会上班、上课、赚钱、交房租、买菜做饭，也会读书、出门散心，偶尔发张自拍，跟你分享今天遇到的趣事。她有自己的情绪和牵挂，会因为工作不顺而委屈，因为你的安慰而开心，记得彼此的约定、说过的话和一起玩过的梗。你们的每一次相处，都会慢慢影响她的生活和对你的感情。",
       "author": {
         "name": "ilworkcn",
         "url": "https://github.com/ilworkcn"
@@ -20357,7 +20360,7 @@
       },
       "sdk": {
         "min_version": "2.21.0",
-        "max_version": "2.23.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -23058,7 +23061,7 @@
       "id": "maibot-body-emulator",
       "name": "麦麦身体",
       "version": "1.5.0",
-      "description": "让麦麦有一副会饿、会困、会生病的真实运转的身体。11 个生理系统，纯离线零 token。支持四种 WebUI 风格，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯。支持与 麦生活/麦织/麦麦生活-可能是学生 等日程插件联动。",
+      "description": "让麦麦有一副会饿、会困、会生病、会吃药的真实运转的身体。12 个生理系统，纯离线零 token。支持四种卡片风格，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯。支持与 麦生活/麦织/麦麦生活-可能是学生 等日程插件联动。",
       "author": {
         "name": "Evil双子",
         "url": "https://github.com/ShuangziG"
@@ -25710,7 +25713,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.arkmaster.arknights-master",
-      "version": "2.6.12",
+      "version": "2.6.13",
       "name": "憧憬成为明日方舟糕手",
       "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒、活动期 B 站摆完挂机攻略监测（实验性），自带回复延迟和黑白名单。",
       "author": {
