@@ -16475,7 +16475,66 @@
       "manifest_id": "github.pan-ice.plugins-uumessage",
       "repositoryUrl": "https://github.com/pan-ice/plugins-uumessage",
       "mode": "releases",
-      "versions": [],
+      "versions": [
+        {
+          "version": "1.2.1",
+          "tag": "v1.2.1",
+          "commit": "b2b768ae7aa18ab0bf73b598e68b1c918d18ea2e",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-13T12:46:06Z",
+          "release_url": "https://github.com/pan-ice/plugins-uumessage/releases/tag/v1.2.1",
+          "release_notes": "**兼容范围**　MaiBot 1.4.0–1.4.99，插件 SDK 2.20.0–2.99.99。SDK 还需满足所用 MaiBot 主程序的要求。\n\n### 图片投稿\n\n- 修复在 MaiBot 1.4.10 上刚发图片就回复 `/投稿`，却提示消息可能已过期的问题。\n- 优先使用被回复消息自带的图片，旧版 MaiBot 仍可沿用原来的取图方式。\n- 若图片数据缺失或无效，且消息中有图片哈希，插件会尝试通过 `image.get_by_hash` 从 MaiBot 图片库取回图片并核对 SHA-256。该接口从 MaiBot 1.4.9 起可用。\n- 无法取回或核验图片时，本次投稿不会写入语录库。请重新发送原图后再回复 `/投稿`。\n\n### 安装与升级\n\n首次安装时，将附件 `group-quotes-v1.2.1.zip` 解压到 MaiBot 的 `plugins` 目录。升级时请将压缩包内 `group-quotes` 文件夹中的内容覆盖到原插件目录，保留本地配置。重载插件或重启 MaiBot 即可，原有语录和编号保持不变。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.pan-ice.plugins-uumessage",
+            "version": "1.2.1",
+            "name": "群友语录",
+            "description": "群聊图片语录，支持固定编号、随机查看和按编号删除，以及在 MaiBot WebUI 中跨群查阅和管理。",
+            "author": {
+              "name": "pan-ice",
+              "url": "https://github.com/pan-ice"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/pan-ice/plugins-uumessage",
+              "homepage": "https://github.com/pan-ice/plugins-uumessage",
+              "documentation": "https://github.com/pan-ice/plugins-uumessage/blob/main/README.md",
+              "issues": "https://github.com/pan-ice/plugins-uumessage/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_group_streams",
+              "message.get_by_id",
+              "image.get_by_hash",
+              "config.get",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
       "ignored_tags": [],
       "rejected_releases": []
     },
