@@ -66980,6 +66980,88 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.13.9",
+          "tag": "v0.13.9",
+          "commit": "82b9e2df585741be2925be982baf0c34bdd1eb09",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-14T03:07:54Z",
+          "release_url": "https://github.com/ilworkcn/MaiWeave/releases/tag/v0.13.9",
+          "release_notes": "这次打开「此刻生活」，就能看到麦麦最近和谁分享了什么、为什么想聊这件事，以及对方怎么接的话。\n\n### 人物关系与共同经历\n- 自动判断会一起核对人物画像和生效事实，默认每 7 天复核。聊天里明确确认了关系变化，麦麦会提前复核。已经删除的旧事实会跳过，同一人物的自动档案会同步关系。\n- 手动设定关系后，熟悉、信任和亲近分数按亲密等级初始化，后续互动继续累积。手动档案跳过自动复核。\n- 在主动交流卡片上点击关系标签或进度条就能打开个人资料。展开「为什么分享」可以看分享缘由，展开「一起经历过的事」可以回看最近四件小事。\n\n### 工作与休息\n固定工作可以选周六、周日双休，也可以指定休息日。默认沿用职业排班，课程和手动改过的安排保持原样。\n\n### 性能与清理\n减少生活推进、主动交流和首页刷新时的重复读取。清理预览会列出各聊天流受保护的共同经历和笑点，自动清理也会移除没有待办的空分享索引。演示图经无损压缩和去重，图片合计减少约 963 KiB。\n\n### 实机演示\n以下使用示例人物和记录。\n\n![主动交流里的关系和分享详情](https://raw.githubusercontent.com/ilworkcn/MaiWeave/v0.13.9/assets/life-relationships.webp)\n\n![一起经历过的事](https://raw.githubusercontent.com/ilworkcn/MaiWeave/v0.13.9/assets/life-shared-moments.webp)\n\n### 安装与校验\n[下载 MaiWeave-0.13.9.zip](https://github.com/ilworkcn/MaiWeave/releases/download/v0.13.9/MaiWeave-0.13.9.zip) · [安装说明](https://github.com/ilworkcn/MaiWeave/blob/v0.13.9/README.md#-安装与设置) · [更新记录](https://github.com/ilworkcn/MaiWeave/blob/v0.13.9/CHANGELOG.md)\n\n解压后将 MaiWeave 文件夹放入 MaiBot 的 plugins 目录，重启 MaiBot。\n\n- main 合并提交  `82b9e2df585741be2925be982baf0c34bdd1eb09`\n- ZIP SHA-256  `610435401777e9a96c59facd526316ec54114c011c964807b589765d249f82db`",
+          "manifest": {
+            "manifest_version": 2,
+            "plugin_type": "chat",
+            "id": "ilworkcn.maiweave",
+            "name": "MaiWeave · 麦织｜生活与情感引擎",
+            "version": "0.13.9",
+            "description": "让麦麦有自己的生活，也让你成为她生活的一部分。她会上班、上课、赚钱、交房租、买菜做饭，也会读书、出门散心，偶尔发张自拍，跟你分享今天遇到的趣事。她有自己的情绪和牵挂，会因为工作不顺而委屈，因为你的安慰而开心，记得彼此的约定、说过的话和一起玩过的梗。你们的每一次相处，都会慢慢影响她的生活和对你的感情。",
+            "author": {
+              "name": "ilworkcn",
+              "url": "https://github.com/ilworkcn"
+            },
+            "license": "GPL-3.0-only",
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "lunar_python",
+                "version_spec": ">=1.4.8"
+              },
+              {
+                "type": "python_package",
+                "name": "tzdata",
+                "version_spec": ">=2024.1"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0"
+              }
+            ],
+            "capabilities": [
+              "llm.generate",
+              "database.get",
+              "config.get",
+              "send.text",
+              "maisaka.proactive.trigger",
+              "web.search",
+              "web.fetch",
+              "chat.open_session",
+              "person.get_value",
+              "chat.get_all_streams",
+              "chat.get_avatar",
+              "message.get_by_time_in_chat",
+              "person.get_id",
+              "llm.get_available_models",
+              "maisaka.reply.generate",
+              "api.call",
+              "send.image"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "urls": {
+              "repository": "https://github.com/ilworkcn/MaiWeave"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            }
+          }
+        },
+        {
           "version": "0.13.8",
           "tag": "v0.13.8",
           "commit": "20c075ca6b203c4ff97f71615878cfc10d7baf0a",
