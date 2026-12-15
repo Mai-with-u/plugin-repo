@@ -80183,6 +80183,86 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.4",
+          "tag": "v0.1.4",
+          "commit": "83b39ee2f9dd967c8536b833c44c7e7d450f9216",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-14T04:03:09Z",
+          "release_url": "https://github.com/ilworkcn/OpenAI-OAuth-MaiMbot/releases/tag/v0.1.4",
+          "release_notes": "👟 麦麦换上新鞋，跟上 MaiBot 1.4.11 啦！\n\n- 🧩 适配插件 SDK 2.24.x。还在用 SDK 2.23.x 的朋友也可以继续用。\n- 🎙️ 「分配任务」里去掉了语音合成选项。给麦麦换聊天模型时，原来的语音设置会保留。\n\n📦 **下载安装**  \n下载下方的 `OpenAI-OAuth-MaiMbot-0.1.4.zip`，解压到 MaiBot 的插件目录中，确保 `_manifest.json` 位于插件文件夹的第一层。\n\n📖 [安装与使用指南](https://github.com/ilworkcn/OpenAI-OAuth-MaiMbot/blob/v0.1.4/README.md)",
+          "manifest": {
+            "manifest_version": 2,
+            "plugin_type": "provider",
+            "id": "ilworkcn.openai-oauth",
+            "name": "OpenAI OAuth · 麦麦账号连接",
+            "version": "0.1.4",
+            "description": "在 WebUI 授权 ChatGPT 账号，让麦麦使用账号中的聊天模型；支持 Docker、图片理解与工具调用。",
+            "author": {
+              "name": "ilworkcn",
+              "url": "https://github.com/ilworkcn"
+            },
+            "license": "GPL-3.0-only",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "PyJWT",
+                "version_spec": ">=2.13,<3"
+              },
+              {
+                "type": "python_package",
+                "name": "cryptography",
+                "version_spec": ">=46"
+              },
+              {
+                "type": "python_package",
+                "name": "jsonschema",
+                "version_spec": ">=4.26,<5"
+              }
+            ],
+            "capabilities": [
+              "custom_pages",
+              "structured_arguments"
+            ],
+            "urls": {
+              "repository": "https://github.com/ilworkcn/OpenAI-OAuth-MaiMbot"
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "llm_providers": [
+              {
+                "client_type": "openai_oauth_maimbot",
+                "name": "ChatGPT 账号授权",
+                "description": "使用已授权的 ChatGPT 账号调用模型",
+                "version": "0.1.4"
+              }
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            }
+          }
+        },
+        {
           "version": "0.1.3",
           "tag": "v0.1.3",
           "commit": "e08fdb66fff877b7a5a20e4f762b5aa912ff267e",
