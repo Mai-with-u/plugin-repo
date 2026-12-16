@@ -88654,6 +88654,92 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.maibot-qzone",
+      "manifest_id": "local.maibot-qzone",
+      "repositoryUrl": "https://github.com/CharQin/maibot_plugin_qzone",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.9",
+          "tag": "v1.0.9",
+          "commit": "d3918a5765350af7cb575fe9f79b149d7cb4440c",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-13T13:24:23Z",
+          "release_url": "https://github.com/CharQin/maibot_plugin_qzone/releases/tag/v1.0.9",
+          "release_notes": "## 麦麦QQ空间 v1.0.9\n\n### 新功能与优化\n- **多模态看图评论（Vision）**：评论与回评带图说说时自动安全下载并压缩配图，以 Data URL 形式发给视觉模型（优先自动使用宿主 `vlm` 任务，支持 WebUI 下拉选择看图模型与最多看图张数），不支持或失败时无缝降级纯文本。\n- **完整 4 个 AI 主动空间工具**：升级 `qzone_view`（支持 `pos`、`count`、`selection`、`like` 点赞与短编号记忆），新增 `qzone_comment`、`qzone_publish`、`qzone_delete`；由「允许 AI 主动操作空间」与「AI 工具发帖与评论需审核」开关安全管控，删说说始终仅限管理员。\n- **自动评论扩展至好友与全部群成员**：通过好友列表与群成员列表构建随机候选池（支持配置目标范围与忽略群聊），遇到无权限陌生人空间自动记录并静默跳过；同一人默认 7 天内最多自动查看一次（手动指令不限次数）；每次仅从可配序号范围（默认 1～5）中随机查看 1 条说说；已评论说说永久持久化防重；支持 `/评说说 @QQ 随机` 与精确序号指定。\n- **定时发帖递增保底概率**：新增「定时发帖基础概率（%）」与「未触发时递增概率（%）」，未命中时持久化递增概率（上限 100%），触发一次后恢复为基础概率，WebUI 状态页实时显示当前概率。\n- **双向时间漂移简化**：将发帖提前/延后秒数简化为单一的「发帖时间漂移（±分钟）」（旧配置自动迁移），同时为定时评论新增「评论时间漂移（±分钟）」。\n- **新增独立「回评设置」分区与自动回评**：独立配置回评提示词、启用自动回评、自动回评需管理员审核、检查间隔、检查自己最近说说条数与忽略名单。\n\n### 安装包校验\n- `maibot_qzone.zip` SHA256: `687F427641C50198F06C55874AB233EBAE42B8221A52CA57D001EE7D8BBB1484`\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.maibot-qzone",
+            "version": "1.0.9",
+            "name": "麦麦QQ空间",
+            "description": "MaiBot QQ 空间插件：查看好友动态、发送图文说说、点赞、AI 写帖与评论、管理员审核和可视化定时任务。",
+            "author": {
+              "name": "CharQin",
+              "url": "https://github.com/CharQin"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/CharQin/maibot_plugin_qzone",
+              "homepage": "https://github.com/CharQin/maibot_plugin_qzone"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "puzzle"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.14.3,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "pydantic",
+                "version_spec": ">=2.11.7,<3"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "send.text",
+              "send.image",
+              "message.get_by_id",
+              "message.get_recent",
+              "message.get_by_time_in_chat",
+              "llm.generate",
+              "llm.get_available_models",
+              "personality.get_current",
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
