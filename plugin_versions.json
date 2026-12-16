@@ -15015,6 +15015,62 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.6",
+          "tag": "v1.5.6",
+          "commit": "8b633c4627f767d21993007fa64d9f38fd177bea",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-16T02:24:43Z",
+          "release_url": "https://github.com/Chi8wah/f1-info-plugin/releases/tag/v1.5.6",
+          "release_notes": "\n- F1 Meme 按原帖合并发送待发图片，保留原图顺序。每条 QQ 消息最多 9 张，超过时在同一轮依次发出。首条附原帖正文和署名，续图标注批次。\n- 发送前检查整批消息的体积。超出 MaiBot 通信帧预算时压缩发送副本，本地保留原图。\n- 某批发送失败或结果不明时结束当前轮次。已经发起的批次跳过自动重发，尚未发起的图片在下一发送时点优先续发。\n- 将 MaiBot 插件 SDK 的兼容上限提高至 `2.24.99`。\n\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chi8wah.f1-info-plugin",
+            "version": "1.5.6",
+            "name": "F1 资讯插件",
+            "description": "查询 F1 赛历、赛果和新闻，定时采集发送 F1 Meme，并向模型注入可编辑的车手群聊上下文。",
+            "author": {
+              "name": "chi8wah",
+              "url": "https://github.com/Chi8wah"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Chi8wah/f1-info-plugin",
+              "homepage": "https://github.com/Chi8wah/f1-info-plugin",
+              "documentation": "https://github.com/Chi8wah/f1-info-plugin/blob/main/README.md",
+              "issues": "https://github.com/Chi8wah/f1-info-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.12",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_stream_by_group_id",
+              "render.html2png",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "./poleposition.png"
+              }
+            }
+          }
+        },
+        {
           "version": "1.5.5",
           "tag": "v1.5.5",
           "commit": "52d635ef8c4c4fff6009e31629969113c6d6828b",
