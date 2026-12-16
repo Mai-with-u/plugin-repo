@@ -88285,6 +88285,74 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.binbin0239.maimai-notes",
+      "manifest_id": "github.binbin0239.maimai-notes",
+      "repositoryUrl": "https://github.com/binbin0239/maimai-notes",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.6.0",
+          "tag": "v0.6.0",
+          "commit": "bfa756ea5a2ae42e19acb9c3210c255184a3b8b7",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-06T13:51:26Z",
+          "release_url": "https://github.com/binbin0239/maimai-notes/releases/tag/v0.6.0",
+          "release_notes": "首个市场收录版本。\n\n## 功能\n- 工具 `draw_svg`：写 SVG → 渲染 PNG → 直接发到聊天（支持中文标注）\n- 尺寸可选（默认 1280，上限 2560）\n- 画作归档 + 可选的按天数/张数自动清理\n- 群聊默认关闭（`chat_scope=private`），配置页改完自动热重载\n\n## 说明\n- 依赖 `resvg-py`（插件安装时自动处理）\n- 宿主机缺字体时，把 .otf/.ttf 放进 `data/fonts/` 即可渲染中文\n- 配置页字段均有中文名称与说明",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.binbin0239.maimai-notes",
+            "version": "0.6.0",
+            "name": "麦麦笔记",
+            "description": "让麦麦把自己的想法落成看得见的东西。当前提供画图能力（简笔画、示意图、流程图）；文档能力后续加入。",
+            "author": {
+              "name": "maimai-notes contributors",
+              "url": "https://github.com/binbin0239"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/binbin0239/maimai-notes"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "resvg-py",
+                "version_spec": ">=0.4.0"
+              }
+            ],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "📝"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "component.reload_plugin"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
