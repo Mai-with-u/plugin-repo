@@ -88867,6 +88867,65 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.2",
+          "tag": "v0.1.2",
+          "commit": "c2f21d92eb35af87f1e60e0570089215becea522",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-13T09:02:15Z",
+          "release_url": "https://github.com/hedgehogovo/Mai-Emotion/releases/tag/v0.1.2",
+          "release_notes": "- MaiBot 和 SDK 保留最低要求，取消对单一版本的锁定。新版沿用相同接口时，不再仅因版本号变化而超出声明范围。\r\n- 开发依赖允许安装更新的 SDK，增加清单版本范围的回归检查。\n\n兼容性验证：MaiBot 1.4.11、SDK 2.24.0、Dashboard 1.10.11；21 项 Python 测试与 6 项 WebUI 测试通过。未来版本仍需保留插件所用接口。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "orxilv.mai_emotion",
+            "name": "麦情绪",
+            "version": "0.1.2",
+            "description": "为 MaiBot 提供按人设、对话对象和日程变化的 PAD 情绪状态，可在 WebUI 查看趋势并调节回复表达。",
+            "author": {
+              "name": "orxil.v",
+              "url": "https://github.com/hedgehogovo"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/hedgehogovo/Mai-Emotion",
+              "documentation": "https://github.com/hedgehogovo/Mai-Emotion/blob/main/README.md",
+              "issues": "https://github.com/hedgehogovo/Mai-Emotion/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "9999.0.0"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "9999.0.0"
+            },
+            "dependencies": [],
+            "plugin_type": "chat",
+            "changelog": "CHANGELOG.md",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "activity"
+              }
+            },
+            "capabilities": [
+              "llm.generate",
+              "personality.get_current",
+              "api.call",
+              "chat.get_all_streams",
+              "custom_pages",
+              "structured_arguments"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.1.1",
           "tag": "v0.1.1",
           "commit": "56376dfff679e4d014ef1780310f36bf1d2a30e2",
