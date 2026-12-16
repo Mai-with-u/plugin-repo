@@ -33686,6 +33686,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.29.0",
+          "tag": "v1.29.0",
+          "commit": "97371c60327c0abc84aee9d4daba68bd57dbf638",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-15T16:06:36Z",
+          "release_url": "https://github.com/octmicy/Mai_life/releases/tag/v1.29.0",
+          "release_notes": "### 修复\n- **同一条见闻反复推荐**（#46）：新增按用户的推荐/分享冷却，同一笔记在冷却期内不再成为「最近想聊」首选；第一名冷却时允许本轮不推荐，不自动顶上第二名。完整见闻背景仍保留，用户主动问起时仍可引用。主动任务确认发送后使用更长分享冷却。\n- **场景细化虚构主人/用户经历**（#44）：场景只写麦麦自己的动作和眼前环境，机会只来自麦麦自己的生活；第三方以提示词约束为主。细化失败时使用安全场景且不生成主动机会，连续性提示词补充“用户否认或询问是否发生时不保留话题”。\n- **可分享度只有 0%/100% 或整列 0.3**（#41）：日程提示词补充 `shareability` 定义；bool、缺失、越界不再静默转成 1/0；整日生成和剩余重排都增加梯度闸门，并保留合法 0。\n- **「见闻与搜索」仍触发 30000px 停页**（#42）：搜索审计表补上内部滚动上限，并加入页面高度契约测试；保留完整审计摘要。\n- **导入书籍弹窗暗色不可读、不在当前视口**（#43）：弹窗移入主题作用域，补齐暗色前景/背景，并按「导入书籍」按钮锚定位置。\n- **连续空格导致话题去重漏判**（#45）：话题规范化集中到存储层，历史标题和新标题统一折叠空白并转小写。\n\n### 配置与数据\n- `[network]` 新增 `topic_recommend_cooldown_minutes`（默认 360）与 `topic_shared_cooldown_minutes`（默认 1440），0 表示关闭对应冷却。\n- SQLite Schema 升至 15，新增 `information_topic_state`；只幂等建表，不改动旧数据。\n\n### 验证\n- 单进程离线全量回归：742 项通过，0 失败、0 跳过。\n- 真实宿主 MaiBot 1.4.11 / WebUI 1.10.11：麦生活 v1.29.0 加载成功；搜索审计表注入长摘要后保持 900px 内部滚动；暗色导入弹窗对比度约 9.45 且在当前视口可见。\n- 真实宿主已确认 `schema_version=15`、新表存在，系统页显示两项新冷却配置。\n\n[与 v1.28.0 比较](https://github.com/octmicy/Mai_life/compare/v1.28.0...v1.29.0)\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-community.mai-life",
+            "name": "麦生活",
+            "version": "1.29.0",
+            "description": "让麦麦拥有持续生活、消息体验、低频联网见闻以及自己的书柜与创作",
+            "author": {
+              "name": "octmicy",
+              "url": "https://github.com/octmicy/Mai_life"
+            },
+            "license": "GPL-3.0",
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.91.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_private_streams",
+              "chat.get_stream_by_group_id",
+              "chat.get_group_streams",
+              "chat.open_session",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_id",
+              "api.call",
+              "webui.claim_upload",
+              "maisaka.proactive.trigger",
+              "config.get",
+              "component.list_loaded_plugins",
+              "web.search",
+              "web.fetch"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "urls": {
+              "repository": "https://github.com/octmicy/Mai_life",
+              "homepage": "https://github.com/octmicy/Mai_life",
+              "documentation": "https://docs.mai-mai.org"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "mailife.png",
+                "fallback": "fish",
+                "background": "#BFE3F2"
+              }
+            }
+          }
+        },
+        {
           "version": "1.28.0",
           "tag": "v1.28.0",
           "commit": "b990c2b50667d8028a0feaab53c20bf9e53faceb",
