@@ -88588,6 +88588,72 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "PPZSSQY.auto-banshi",
+      "manifest_id": "PPZSSQY.auto-banshi",
+      "repositoryUrl": "https://github.com/PPZSSQY/maibot-auto-banshi",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.4.1",
+          "tag": "v1.4.1",
+          "commit": "d15a5e1a6839ec7c1c03d5fd23189ec8d7777a6e",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-03T13:11:52Z",
+          "release_url": "https://github.com/PPZSSQY/maibot-auto-banshi/releases/tag/v1.4.1",
+          "release_notes": "# 自动化搬屎 v1.4.1\n\n首个公开发布候选版本：通过自定义规则筛选多个来源群的图片，自动转发到多个目标群。\n\n- 群聊下拉多选、筛选规则、自动转发、发送间隔和群聊禁言集中在统一页面。\n- 直接使用 MaiBot 的 `vlm` 识图任务，无需 Embedding。\n- 图片和动图都经模型判断，终端显示搬史/不搬理由。\n- 按目标群进行文件与像素精确去重，成功记录重启保留。\n- 单个目标发送失败不影响其他目标。\n\n兼容声明：MaiBot 1.4.9，maibot-plugin-sdk 2.23.0。插件免费，视觉模型 API 费用由使用者承担。\n\n安装后重载插件，在“插件扩展 → 插件页面 → 自动化搬屎 · 搬史与禁言”设置来源、目标和筛选规则，再保存开启自动转发。\n\n已知限制：有损压缩或裁剪后的同图可能重复转发；不补收关机期间消息；不解析合并转发聊天记录。详见 README。\n\n验证：29 项模拟接口测试；本地 MaiBot manifest、插件加载及 WebUI schema 检查。未完成所有适配器的实群验证。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "PPZSSQY.auto-banshi",
+            "version": "1.4.1",
+            "name": "自动化搬屎",
+            "description": "按自定义规则筛选多个来源群的图片和动图，转发至多个目标群；提供统一管理界面、精确去重、判断理由日志和群聊禁言。",
+            "author": {
+              "name": "PPZSSQY",
+              "url": "https://github.com/PPZSSQY"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/PPZSSQY/maibot-auto-banshi",
+              "homepage": "https://github.com/PPZSSQY/maibot-auto-banshi",
+              "documentation": "https://github.com/PPZSSQY/maibot-auto-banshi#readme",
+              "issues": "https://github.com/PPZSSQY/maibot-auto-banshi/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.9"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.23.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0"
+              }
+            ],
+            "capabilities": [
+              "chat.get_group_streams",
+              "llm.generate",
+              "send.image",
+              "send.emoji"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "automation"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
