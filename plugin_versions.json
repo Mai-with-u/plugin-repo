@@ -88284,6 +88284,60 @@
               }
             }
           }
+        },
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "3130cb4e453122bdf800c811f3f0d697d89cac97",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-11-28T03:39:19Z",
+          "release_url": "https://github.com/aaabhhh/context-summary-persist/releases/tag/v1.0.0",
+          "release_notes": "### Context Summary Persist v1.0.0\r\n\r\n面向 MaiBot 1.4.x（已在 1.4.6 实测）的上下文状态摘要持久化插件：\r\n- 自动原子落盘保存 Maisaka 的 `【上下文状态摘要-内部参考】` 并保留历史快照\r\n- 重启后自动补回上次保存的摘要，宿主生成新压缩摘要时自动交接并归档历史\r\n- WebUI 侧栏「上下文摘要管理」支持预览、在线编辑保存、历史快照回滚与直接覆盖注入\r\n- 跟随 `/clear` 自动清理缓存，全部子功能提供全中文独立开关",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "aaabhhh.context-summary-persist",
+            "version": "1.0.0",
+            "name": "上下文状态摘要持久化",
+            "description": "自动落盘保存 Maisaka 的【上下文状态摘要-内部参考】，并在 MaiBot 重启后按需自动恢复，避免重启导致未完事项与对话约定丢失。全部功能均支持 WebUI 独立开关。",
+            "author": {
+              "name": "aaabhhh",
+              "url": "https://github.com/aaabhhh"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/aaabhhh/context-summary-persist",
+              "homepage": "https://github.com/aaabhhh/context-summary-persist",
+              "documentation": "https://github.com/aaabhhh/context-summary-persist/blob/main/README.md",
+              "issues": "https://github.com/aaabhhh/context-summary-persist/issues"
+            },
+            "plugin_type": "data",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "chat.get_all_streams",
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "🧠"
+              }
+            }
+          }
         }
       ],
       "ignored_tags": [],
