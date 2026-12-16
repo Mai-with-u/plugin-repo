@@ -88294,7 +88294,66 @@
       "manifest_id": "local.search-video",
       "repositoryUrl": "https://github.com/CharQin/maibot_plugin_search_video",
       "mode": "releases",
-      "versions": [],
+      "versions": [
+        {
+          "version": "1.0.5",
+          "tag": "v1.0.5",
+          "commit": "bd495e6d3565e5d293213fa1afe64c3bb44fd65d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T12:38:38Z",
+          "release_url": "https://github.com/CharQin/maibot_plugin_search_video/releases/tag/v1.0.5",
+          "release_notes": "## 搜索视频 MaiBot 版 v1.0.5\n\n### 修复\n\n- 修复 MaiBot 文件服务关闭时误报“当前适配器未能发送视频”的问题，改为显示准确的配置提示。\n- 日志中保留文件服务 RPC 的具体失败原因，便于区分权限、上传和适配器错误。\n- 在 WebUI 和 README 中补充 10～50 MiB 视频需要开启文件服务及配置 `public_base_url` 的说明。\n\n### 使用要求\n\n10～50 MiB 视频依赖 MaiBot 文件服务。请将 `config/bot_config.toml` 中 `[capabilities]` 的 `files` 设为 `true`，并将 `host/config.toml` 的 `public_base_url` 设置为 NapCat/OneBot 适配器可访问的地址。同机 Docker 网络示例：`http://maibot:8001`。\n\n### 验证\n\n- 24 项回归测试通过。\n- MaiBot 1.4.9 PluginLoader 加载通过，`failed={}`。\n- 无额外 Python 依赖。\n- 继续声明基于饰乐（Zhalstar）的 AstrBot 原作 v1.4.2 适配。\n\n插件 ID：`local.search-video`  \n许可证：AGPL-3.0",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.search-video",
+            "version": "1.0.5",
+            "name": "搜索视频",
+            "description": "基于饰乐（Zhalstar）的 AstrBot 原作 astrbot_plugin_search_video 适配的 MaiBot 版。搜索 B 站和抖音视频，支持序号选片和麦麦自动选片。",
+            "author": {
+              "name": "饰乐（原作） / MaiBot 本地适配",
+              "url": "https://github.com/Zhalstar"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/CharQin/maibot_plugin_search_video",
+              "homepage": "https://github.com/Zhalstar/astrbot_plugin_search_video",
+              "issues": "https://github.com/CharQin/maibot_plugin_search_video/issues",
+              "documentation": "https://github.com/CharQin/maibot_plugin_search_video/blob/main/README.md"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.custom",
+              "llm.generate",
+              "files.upload",
+              "files.download"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png"
+              }
+            },
+            "plugin_type": "media"
+          }
+        }
+      ],
       "ignored_tags": [],
       "rejected_releases": []
     },
