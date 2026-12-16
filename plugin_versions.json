@@ -77093,6 +77093,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.1",
+          "tag": "v1.5.1",
+          "commit": "5e4b6ac87ccea14f45de58bca6b93c6445b25d27",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-15T13:55:07Z",
+          "release_url": "https://github.com/ShuangziG/maibot-body-emulator/releases/tag/v1.5.1",
+          "release_notes": "## v1.5.1 · WebUI 手风琴修复 + 睡眠唤醒接口\n\n这一版合并两件事：**WebUI 折叠区换成统一的小三角并默认收起**，以及身体新增公开接口 **`wake_by_message`**——学生插件在睡眠中收到目标私聊消息时，可以立刻把身体叫醒并维持一阵醒着。配置与存档格式不变，`config_version` 仍为 `1.5.0`。\n\n### 新增\n- **`wake_by_message(hold_minutes=0.0, label=\"\")`** 公开 API：学生插件（`maibot-student-life`）在睡眠中收到目标私聊消息时调用，立即把 `sleeping` / `sleep_stage` / `sleep_depth` 切到清醒状态，不必等下一拍 tick。\n- `hold_minutes > 0` 时设置保持分钟数（限制 1~120）；在保持窗口内再次调用只续期（重置 `wake_since`，返回 `extended=true`），不重复增加 `wake_count`。\n- 强制睡眠且 `force_sleep_wakeable=false` 时返回 `ok=false`（“强制睡眠中，叫不醒”）；可叫醒时清除强制睡眠标记并扣减 12 点精力（下限 10）。\n- 返回唤醒前后的睡眠分期、是否强制唤醒、保持时长与唤醒计数；公开接口计数更新为 15 个。\n- 学生插件 ID 引用统一为 `maibot-student-life`（`link.py` 与 `plugin.py` 的 `_STUDENT_PLUGIN_ID`）。\n\n### 变化\n- **WebUI 手风琴样式统一**：`内脏与食物库` 与 `体征与睡眠统计` 的折叠标题行改为右侧 CSS 向下小三角，展开时以 0.15 秒过渡旋转 180°。\n- **默认全部收起**：每次加载页面所有折叠区块处于收起状态，`localStorage` 折叠记忆已移除；展开后图表照常重绘。\n- **文档与报告合并**：更新日志合并为单一 v1.5.1 条目，更新报告合并为 `docs/更新报告_v1.5.1.md`；原计划的 v1.5.2 不单独发布。\n- 维护修复：默认分支上 5 个历史提交的 author/committer 邮箱统一为 `79075530+ShuangziG@users.noreply.github.com`，修正 GitHub Contributors 的贡献者归属。\n\n### 升级\n- `config_version` 仍为 `1.5.0`，`config.toml` 无需改动；没有新增配置字段。\n- 存档格式不变，`wake_pending` / `wake_since` / `wake_count` 等仍由身体引擎原有睡眠状态维护。\n- 联动开启时身体自己的聊天消息拦截保持原样；只有学生插件显式调用 `wake_by_message` 才会按本接口唤醒。\n- WebUI 部分只改展示与交互；API 部分只新增 `wake_by_message`，既有接口字段与身体仿真逻辑不变。\n\n### 说明\n- 原 v1.5.1（WebUI 手风琴修复）与 v1.5.2（`wake_by_message`）合并到这一个版本，v1.5.2 不再单独创建 tag / Release。\n- 历史 v1.5.0 的 tag、Release 与提交哈希引用保持不变。\n\n**完整改动**：[CHANGELOG](https://github.com/ShuangziG/maibot-body-emulator/blob/main/CHANGELOG.md) · **做法与验证**：[更新报告 v1.5.1](https://github.com/ShuangziG/maibot-body-emulator/blob/main/docs/%E6%9B%B4%E6%96%B0%E6%8A%A5%E5%91%8A_v1.5.1.md) · **页面说明**：[WebUI 页面说明](https://github.com/ShuangziG/maibot-body-emulator/blob/main/docs/WebUI%E9%A1%B5%E9%9D%A2%E8%AF%B4%E6%98%8E.md)\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-body-emulator",
+            "name": "麦麦身体",
+            "version": "1.5.1",
+            "description": "让麦麦有一副会饿、会困、会生病、会吃药的真实运转的身体。12 个生理系统，纯离线零 token。支持四种卡片风格，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯。支持与 麦生活/麦织/麦麦生活-可能是学生 等日程插件联动。",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.15",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "render.html2png",
+              "api.call",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "maibody.png",
+                "fallback": "heart-pulse",
+                "background": "#F9D5E5"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-body-emulator",
+              "homepage": "https://github.com/ShuangziG/maibot-body-emulator",
+              "documentation": "https://github.com/ShuangziG/maibot-body-emulator/blob/main/README.md"
+            }
+          }
+        },
+        {
           "version": "1.5.0",
           "tag": "v1.5.0",
           "commit": "7859b1f94973f1a4e0689c5eadccc015e9421c29",
