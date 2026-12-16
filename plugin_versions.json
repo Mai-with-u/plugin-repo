@@ -88070,6 +88070,162 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.media-parser",
+      "manifest_id": "local.media-parser",
+      "repositoryUrl": "https://github.com/CharQin/maibot_plugin_parser",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.6",
+          "tag": "v1.0.6",
+          "commit": "8204f56814824103afa51aaf8f64889f288253b4",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-13T10:21:57Z",
+          "release_url": "https://github.com/CharQin/maibot_plugin_parser/releases/tag/v1.0.6",
+          "release_notes": "## v1.0.6 更新内容\n\n### 安全与稳定性修复\n- **修复网易云直链与外链 SSRF / Cookie 泄露风险**：严格校验 URL 协议、主机名与解析 IP，拒绝 userinfo、私网/回环目标及危险重定向；平台 Cookie 仅允许发送至 `https://music.163.com` 接口请求，媒体下载绝不携带 Cookie。\n- **修复大视频频繁报错“媒体超过限制或此适配器不支持该类型”**：\n  - 补齐 `_manifest.json` 缺失的 `api.call` 能力声明（同步修复贴表情仲裁）。\n  - 将内联上限提升至安全区间（20 MiB），并对 NapCat / SnowLuma / OneBot 实现基于 `adapter.napcat.file.upload_file_stream` 的 2 MiB 分片流式上传，无需共享卷即可无损发送大视频和大文件。\n  - 新增 `general.auto_compress_video`，当适配器不支持流式上传时自动通过内置 `ffmpeg` 压缩大视频兜底。\n- 修复抖音画质探测超出大小上限时不回退较低画质、B 站时长检查时机与 0 字节缓存复用、视频音频 AAC-LC 非原子转码及 `FileContent` 文件名丢失问题。\n\n### 多适配器适配与失败提示控制\n- **全面适配 MaiBot 仓库内置适配器与 OneBot / SnowLuma / NapCat 适配器**：\n  - `general.adapter_mode` 新增 `auto`（默认按会话自动识别）、`telegram`、`weixin_clawbot` 模式。\n  - 适配 **QQ 官方**（MP4 容器校验、不支持语音格式自动降级为文件、大视频压缩）、**Telegram**（转发链接提取、多图自动合并相册、视频改发预览卡片并取消多余下载）、**微信 ClawBot** 与 **SnowLuma / NapCat**（新增 `get_emoji_likes` 兜底）。\n- **可选报错提示**：`general.show_download_fail_tip`（媒体获取失败提示）与新增 `general.show_parse_fail_tip`（链接解析失败提示）可分别关闭，关闭后静默跳过不发报错文本；开启时区分大小/时长/传输超限与不支持原因。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.media-parser",
+            "name": "万能链接解析器",
+            "version": "1.0.6",
+            "description": "基于饰乐（Zhalstar）的 AstrBot 原作 astrbot_plugin_parser 适配的 MaiBot 版；支持短视频、图集、音乐与分享卡片解析。",
+            "author": {
+              "name": "饰乐（原作） / MaiBot 本地适配",
+              "url": "https://github.com/Zhalstar"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/CharQin/maibot_plugin_parser",
+              "homepage": "https://github.com/Zhalstar/astrbot_plugin_parser",
+              "issues": "https://github.com/CharQin/maibot_plugin_parser/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "tqdm",
+                "version_spec": ">=4.67.1,<5.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "curl_cffi",
+                "version_spec": ">=0.13.0,<1.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "msgspec",
+                "version_spec": ">=0.20.0,<1.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "apilmoji",
+                "version_spec": ">=0.3.0,<1.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": ">=17.4.1,<18.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "yt-dlp",
+                "version_spec": ">=2025.12.8"
+              },
+              {
+                "type": "python_package",
+                "name": "gallery-dl",
+                "version_spec": ">=1.31.2"
+              },
+              {
+                "type": "python_package",
+                "name": "imageio-ffmpeg",
+                "version_spec": ">=0.6,<1.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "json5",
+                "version_spec": ">=0.9,<1.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10"
+              },
+              {
+                "type": "python_package",
+                "name": "aiofiles",
+                "version_spec": ">=23"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "beautifulsoup4",
+                "version_spec": ">=4.12,<5"
+              },
+              {
+                "type": "python_package",
+                "name": "APScheduler",
+                "version_spec": ">=3.10,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=7"
+              },
+              {
+                "type": "python_package",
+                "name": "typing-extensions",
+                "version_spec": ">=4.10"
+              },
+              {
+                "type": "python_package",
+                "name": "yarl",
+                "version_spec": ">=1.9"
+              },
+              {
+                "type": "python_package",
+                "name": "tzdata",
+                "version_spec": ">=2024.1"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "send.text",
+              "send.image",
+              "send.hybrid",
+              "send.forward"
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
