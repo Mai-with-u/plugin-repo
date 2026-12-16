@@ -88226,6 +88226,65 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.finnhub-us-quote",
+      "manifest_id": "local.finnhub-us-quote",
+      "repositoryUrl": "https://github.com/Tang908/maibot-finnhub-quote",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "commit": "9099d8e805dc4a7dbde3453cb1a3941203fc4534",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T16:41:33Z",
+          "release_url": "https://github.com/Tang908/maibot-finnhub-quote/releases/tag/v1.1.0",
+          "release_notes": "适用于 MaiBot 1.4.x。\r\n\r\n- Finnhub 提供美股最新报价与行情时间。\r\n- Twelve Data 提供指定美东交易日的收盘价和最近 30 天的收盘走势。\r\n- 下载下方 ZIP，解压到 MaiBot 实例的 `plugins/` 目录。升级时保留原 `config.toml`，并在插件设置中填写 Twelve Data API Key。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.finnhub-us-quote",
+            "version": "1.1.0",
+            "name": "Finnhub 美股行情",
+            "description": "使用 Finnhub 查美股最新报价，使用 Twelve Data 查指定日期收盘价或近 30 天走势。",
+            "author": {
+              "name": "Tang908",
+              "url": "https://github.com/Tang908"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Tang908/maibot-finnhub-quote",
+              "documentation": "https://github.com/Tang908/maibot-finnhub-quote#readme",
+              "issues": "https://github.com/Tang908/maibot-finnhub-quote/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.22.1",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "tzdata",
+                "version_spec": ">=2024.1"
+              }
+            ],
+            "capabilities": [
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "tool"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
