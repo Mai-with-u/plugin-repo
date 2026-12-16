@@ -88005,6 +88005,71 @@
           "error": "仓库根目录不能包含 config.toml"
         }
       ]
+    },
+    {
+      "id": "aaabhhh.context-summary-persist",
+      "manifest_id": "aaabhhh.context-summary-persist",
+      "repositoryUrl": "https://github.com/aaabhhh/context-summary-persist",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "commit": "5e926286fcc1137d172cfc3e747bdb7d1610e430",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-02T16:14:30Z",
+          "release_url": "https://github.com/aaabhhh/context-summary-persist/releases/tag/v1.0.1",
+          "release_notes": "### 变更说明\r\n- 在 `_manifest.json` 的 `capabilities` 中补齐 `custom_pages` 声明，与 `webui.json` 的 `required_capabilities` 保持一致。\r\n- 在单元测试中新增 `_manifest.json` 与 `webui.json` 能力声明一致性校验。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "aaabhhh.context-summary-persist",
+            "version": "1.0.1",
+            "name": "上下文状态摘要持久化",
+            "description": "自动落盘保存 Maisaka 的【上下文状态摘要-内部参考】，并在 MaiBot 重启后按需自动恢复，避免重启导致未完事项与对话约定丢失。全部功能均支持 WebUI 独立开关。",
+            "author": {
+              "name": "aaabhhh",
+              "url": "https://github.com/aaabhhh"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/aaabhhh/context-summary-persist",
+              "homepage": "https://github.com/aaabhhh/context-summary-persist",
+              "documentation": "https://github.com/aaabhhh/context-summary-persist/blob/main/README.md",
+              "issues": "https://github.com/aaabhhh/context-summary-persist/issues"
+            },
+            "plugin_type": "data",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "chat.get_all_streams",
+              "custom_pages",
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "🧠"
+              }
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
