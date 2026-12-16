@@ -87447,6 +87447,66 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.7.11",
+          "tag": "v1.7.11",
+          "commit": "72130db98224024deebca36fbf5c6956762de539",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-15T14:40:26Z",
+          "release_url": "https://github.com/frbkas/maimai-say-something/releases/tag/v1.7.11",
+          "release_notes": "## 1.7.11\n\n- **已分享正文不再反复重发**：规划器发起下一次请求前，把已分享成功、且本轮已进入后续回复步骤的 `say_something_read_article` 正文输出替换成一行短占位（保留来源与标题），避免几千字文章正文留在上下文里每轮重复消耗 Token；尚未分享或还在等 `reply` 的那篇保持原文，不影响挑话题和写吐槽。\n\n## 1.7.10\n\n- **IT之家正文附带文章价值**：读取 IT之家文章正文时，同时从 `dyn.ithome.com/grade/{newsid}` 获取「文章价值：X 分（N 人打分）」并拼在正文开头；独立 3 秒超时，失败自动跳过，不拖慢正文读取。爱范儿没有该字段，不额外请求。\n\n## 1.7.9\n\n- **侧栏面板升级为可操作控制台**：显示运行状态、下一次主动发言时间与排队/开口/沉默/分享统计；展示各来源抓取状态、最近抓取时间与持久化的失败原因；保留最近 5 条分享及发出后 10 分钟内的接话结果；支持选择会话立即试跑、临时暂停 1 小时与恢复发言，并可在群内用 `/资讯暂停`、`/资讯继续` 操作。\n- **立即试跑防重复与超时处理**：试跑加 10 秒冷却防连点；面板试跑优先使用现有候选直接入队，候选池空时才限时刷新，避免抓取超过宿主 10 秒接口超时。\n- **面板样式调整**：适配深色主题下拉列表、左右卡片等高对齐与空状态垂直居中。\n\n## 1.7.8\n\n- **B站正文增加热评与弹幕去重**：弹幕先规范化并过滤短噪声/纯数字符号，再去重后取满 60 条；正文顺序调整为 简介 → 标签 → 热评节选 → 弹幕节选。\n- **热评节选**：带 Cookie 请求热评、最多 3 条、本地按赞数降序，正文只显示评论文本不显示赞数；独立 4 秒超时，失败自动跳过，不影响正文读取。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "frbkas.say-something",
+            "name": "麦叠没话找话",
+            "version": "1.7.11",
+            "description": "冷场救星：群里安静久了，它会自己逛 B站热门、B站全站榜（读视频简介、标签、热评和去重弹幕再随口吐槽安利），以及爱范儿、IT之家（24h日榜优先+过滤促销，读正文附带文章价值评分），没眼缘就继续潜水。免登录直达，勾上群就能跑；侧栏控制台可看来源状态、最近分享结果和试跑/暂停。",
+            "author": {
+              "name": "frbkas",
+              "url": "https://github.com/frbkas"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/frbkas/maimai-say-something",
+              "homepage": "https://github.com/frbkas/maimai-say-something",
+              "documentation": "https://github.com/frbkas/maimai-say-something#readme",
+              "issues": "https://github.com/frbkas/maimai-say-something/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "dependencies": [],
+            "llm_providers": [],
+            "capabilities": [
+              "chat.get_all_streams",
+              "message.get_by_time_in_chat",
+              "maisaka.proactive.trigger",
+              "send.text",
+              "send.custom"
+            ],
+            "plugin_type": "chat",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "newspaper"
+              }
+            },
+            "changelog": "CHANGELOG.md"
+          }
+        },
+        {
           "version": "1.7.7",
           "tag": "v1.7.7",
           "commit": "c15f23ef99ef424f3654d3c0610d32a3d3b5d82f",
