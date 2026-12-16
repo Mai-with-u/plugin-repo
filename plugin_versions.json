@@ -15094,6 +15094,62 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.7",
+          "tag": "v1.5.7",
+          "commit": "3581e7b40653261f99535b892defc526cb16c459",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-16T07:19:11Z",
+          "release_url": "https://github.com/Chi8wah/f1-info-plugin/releases/tag/v1.5.7",
+          "release_notes": "- F1 Meme 的媒体时间线 `/media` 重试耗尽后，会改用普通时间线 `/statuses` 继续采集，沿用原有图片过滤和去重规则。\n- WebUI 的采集上限改为按有图原帖计数，默认每个账号每轮最多采集 5 帖。每帖至少有一张新图成功入库才计数。达到上限时会继续处理当前帖的其余合格图片，仍受原有资源限制。\n- 旧配置若只有按图片计数的 `fetch_image_limit`，升级后使用默认的 5 帖，可在 WebUI 调整。\n\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chi8wah.f1-info-plugin",
+            "version": "1.5.7",
+            "name": "F1 资讯插件",
+            "description": "查询 F1 赛历、赛果和新闻，定时采集发送 F1 Meme，并向模型注入可编辑的车手群聊上下文。",
+            "author": {
+              "name": "chi8wah",
+              "url": "https://github.com/Chi8wah"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Chi8wah/f1-info-plugin",
+              "homepage": "https://github.com/Chi8wah/f1-info-plugin",
+              "documentation": "https://github.com/Chi8wah/f1-info-plugin/blob/main/README.md",
+              "issues": "https://github.com/Chi8wah/f1-info-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.12",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_stream_by_group_id",
+              "render.html2png",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "./poleposition.png"
+              }
+            }
+          }
+        },
+        {
           "version": "1.5.6",
           "tag": "v1.5.6",
           "commit": "8b633c4627f767d21993007fa64d9f38fd177bea",
