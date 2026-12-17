@@ -89357,6 +89357,88 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.nyscheduler",
+      "manifest_id": "local.nyscheduler",
+      "repositoryUrl": "https://github.com/CharQin/maibot_plugin_nyscheduler",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.3",
+          "tag": "v1.0.3",
+          "commit": "2e1310d0e10bafd033aa4f963978f5ca6e0c3d84",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-17T05:47:03Z",
+          "release_url": "https://github.com/CharQin/maibot_plugin_nyscheduler/releases/tag/v1.0.3",
+          "release_notes": "## 更新内容\r\n\r\n- 修复 `_is_admin()` 权限校验未核对平台的问题：纯账号管理员（如 `12345`）现在仅匹配 `qq` 平台，`平台:用户ID` 必须同时匹配平台与用户 ID，防止非 QQ 平台同 ID 普通用户越权执行管理命令。\r\n- 加强管理员配置项校验，拒绝空平台或空用户 ID 的无效前缀格式（如 `:12345`、`qq:`）。\r\n- 补充跨平台管理员权限隔离单元测试。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.nyscheduler",
+            "version": "1.0.3",
+            "name": "每日定时推送",
+            "description": "MaiBot 定时推送插件：每日 60 秒新闻、摸鱼日历、今日金价、AI 资讯与历史今日，支持群组定时推送、手动推送和聊天查询。",
+            "author": {
+              "name": "柠柚（原作） / CharQin（MaiBot 移植）",
+              "url": "https://github.com/CharQin"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "homepage": "https://github.com/CharQin/maibot_plugin_nyscheduler",
+              "repository": "https://github.com/CharQin/maibot_plugin_nyscheduler"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "pydantic",
+                "version_spec": ">=2.11.7,<3"
+              },
+              {
+                "type": "python_package",
+                "name": "tzdata",
+                "version_spec": ">=2024.1"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "chat.open_session",
+              "chat.get_stream_by_group_id",
+              "api.call"
+            ],
+            "plugin_type": "automation",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "newspaper"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
