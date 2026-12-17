@@ -89175,6 +89175,82 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.0.10",
+          "tag": "v1.0.10",
+          "commit": "1fbc9eba76c30df332a6cb278e8063dcba339afd",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-17T04:45:23Z",
+          "release_url": "https://github.com/CharQin/maibot_plugin_qzone/releases/tag/v1.0.10",
+          "release_notes": "## 麦麦QQ空间 v1.0.10\n\n### 新功能与优化\n- **分场景独立模型配置**：支持分别为「写说说（`ai.post_model`）」「评论说说（`ai.comment_model`）」「回复评论（`reply.reply_model`）」「看图评论（`ai.vision_model`）」独立指定宿主模型任务，未指定时自动回退至「默认 AI 模型（`ai.model`）」。\n- WebUI 中 5 个模型字段均自动渲染为宿主模型任务下拉框。\n- 49 项自动化单元测试与 Ruff 静态检查全部通过。\n\n### 安装包校验\n- `maibot_qzone.zip` SHA256: `86DAC657CCA289DA000B58CFB5C558A043BCE1134090E2F20284F03A34461634`\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.maibot-qzone",
+            "version": "1.0.10",
+            "name": "麦麦QQ空间",
+            "description": "MaiBot QQ 空间插件：查看好友动态、发送图文说说、点赞、AI 写帖与评论、管理员审核和可视化定时任务。",
+            "author": {
+              "name": "CharQin",
+              "url": "https://github.com/CharQin"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/CharQin/maibot_plugin_qzone",
+              "homepage": "https://github.com/CharQin/maibot_plugin_qzone"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "puzzle"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.14.3,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "pydantic",
+                "version_spec": ">=2.11.7,<3"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "send.text",
+              "send.image",
+              "message.get_by_id",
+              "message.get_recent",
+              "message.get_by_time_in_chat",
+              "llm.generate",
+              "llm.get_available_models",
+              "personality.get_current",
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.0.9",
           "tag": "v1.0.9",
           "commit": "d3918a5765350af7cb575fe9f79b149d7cb4440c",
