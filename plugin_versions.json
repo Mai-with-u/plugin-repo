@@ -89285,6 +89285,78 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "hongyue.zhu-react",
+      "manifest_id": "hongyue.zhu-react",
+      "repositoryUrl": "https://github.com/hongyue0721/tiezhu-plugin",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.3",
+          "tag": "v1.0.3",
+          "commit": "3649b023379cbaa279dca37a2b13b17c8f147146",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-17T07:09:03Z",
+          "release_url": "https://github.com/hongyue0721/tiezhu-plugin/releases/tag/v1.0.3",
+          "release_notes": "- 修复 message_lookup.py 在解析 CQ 码与 OneBot 消息段中的 @ 成员名及空 ID QQ 表情时漏加引号导致的 NameError / UnboundLocalError 隐患，并补充对应回归测试。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "hongyue.zhu-react",
+            "version": "1.0.3",
+            "name": "贴祝插件",
+            "description": "解码 QQ 群消息贴表情（如 12951 -> ㊗）并反查原消息摘要，在群聊恶搞与整活场景下高概率贴 ㊗、支持无指令自动跟祝，并提供 zhu_react 工具。",
+            "author": {
+              "name": "hongyue",
+              "url": "https://github.com/hongyue0721"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/hongyue0721/tiezhu-plugin",
+              "homepage": "https://github.com/hongyue0721/tiezhu-plugin",
+              "documentation": "https://github.com/hongyue0721/tiezhu-plugin/blob/main/README.md",
+              "issues": "https://github.com/hongyue0721/tiezhu-plugin/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.2.5",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.6.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "㊗",
+                "background": "#b93a32"
+              }
+            },
+            "capabilities": [
+              "api.call",
+              "message.get_recent",
+              "message.get_by_id",
+              "chat.get_stream_by_group_id",
+              "chat.open_session",
+              "maisaka.context.append",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
