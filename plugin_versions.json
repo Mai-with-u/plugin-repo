@@ -89555,6 +89555,61 @@
               "issues": "https://github.com/ShuangziG/maibot-lone-trail-theme/issues"
             }
           }
+        },
+        {
+          "version": "0.3.1",
+          "tag": "v0.3.1",
+          "commit": "39125a62cd54c8bc53dc2c0402613831c02f4ccd",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-16T05:28:35Z",
+          "release_url": "https://github.com/ShuangziG/maibot-lone-trail-theme/releases/tag/v0.3.1",
+          "release_notes": "> 字体修复：标题、品牌与子标题呈现 Futura 风格的几何无衬线，正文与控件呈现 Helvetica 风格，\n> 不再因为本机没装这两款商业字体而退回 Segoe UI 或 Arial。七个外观开关没有增删，取值全部不变。\n\n### 修复\n\n- 标题、品牌刊头、子标题与看板大数字改用内嵌的 **Jost Variable**（Futura 风格，开源）为主字体；\n  其余拉丁正文、表格和控件改用内嵌的 **TeX Gyre Heros**（Helvetica 风格，开源）为主字体。\n  中文字符继续由 Microsoft YaHei UI / Noto Sans SC 等系统 CJK 字体承接，代码保留原等宽字体栈。\n- 移除主题变量里以 Century Gothic、Segoe UI、Avenir、Avant Garde 为主的旧字体栈，\n  不再让正文首选与孤星排版无关的系统回退字体。\n- `build_preamble()` 现在生成六个 `@font-face`：Jost 正体与斜体（可变字重 100–900），\n  TeX Gyre Heros Regular / Bold / Italic / Bold Italic（400 / 700）。字体以 WOFF2 data URI\n  嵌入注入样式，注入到 dashboard 的 `dist/index.html` 后无需外链 CDN 或插件目录相对路径，离线可用。\n- `_font_face()` 对缺失的单个字体文件只跳过该字面，仍可回退到系统字体；`lt_stylegate` 原样保留\n  `@font-face`，不把它错误加前缀。\n\n### 字体资产与许可\n\n- 新增 `theme/fonts/`：六个 WOFF2 字面、`Jost-OFL-LICENSE.txt`、`GUST-FONT-LICENSE.txt` 与\n  `README.md`（来源、版本、转换方式、替代关系与 CJK 回退说明）。\n- **Jost**：Fontsource `@fontsource-variable/jost@5.3.1` 的拉丁子集正体与斜体，上游 v20，\n  Copyright 2020 The Jost Project Authors，SIL OFL 1.1，字形未修改。\n- **TeX Gyre Heros 2.609**：GUST e-foundry 官方 OTF 包，用 fontTools 仅无损转封为 WOFF2，\n  未改轮廓、未重命名字体内部名称，GUST Font License。随包附带两份许可原文。\n- 主题 README 更新标题层级说明，补充「字体」一节与字体排错 FAQ。主 MIT 许可覆盖主题代码，\n  字体依各自许可分发。\n\n### 验证\n\n| 检查项 | 结果 |\n|---|---|\n| 生成样式静态自检 | 六个 `@font-face` 全部存在，内嵌字节分别匹配六个源 WOFF2；字体变量与正文不再含旧回退家族 |\n| 无头 Edge 159 预览（真实宿主 CSS + 主题注入结果） | 六个字面全部 `loaded`；`CSS.getPlatformFontsForNode` 实测品牌刊头与看板大数字为 Jost-Bold，拉丁正文为 TeXGyreHeros-Regular；中文为 Microsoft YaHei UI；代码仍为 Cascadia Mono |\n| 生成与热重载 | 工作区生成的样式与运行实例注入的样式一致；实际运行实例重载后注入六个字面，排版目视正常 |\n| 发布元数据 | manifest 校验通过，`version` 与 `config_version` 均为 `0.3.1`；仓库不含用户 `config.toml` |\n\n### 兼容性\n\n- 插件版本从 `0.3.0` 升到 `0.3.1`，默认 `config_version` 同步为 `0.3.1`；\n  七个外观开关的名称、取值、默认值以及配置分组均未改变，原有 appearance 设置仍由同一配置模型解析。\n- 宿主兼容性要求与注入标签不变，仍为 `maibot-lone-trail-theme`；未改官方 Dashboard 构建资产。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-lone-trail-theme",
+            "name": "孤星主题",
+            "version": "0.3.1",
+            "description": "MaiBot Dashboard 的注入式 WebUI 主题，题材取自《明日方舟》四周年活动「孤星 / LONE TRAIL」。浅色是活动主页那套微微泛黄的聚酯白，深色是 S 关那套无尽黑夜里的极简白色符号；青黄红三色条贯穿版面，橙色只留给可操作与当前项。主区背后是顶上一道半调天幕与右缘一把高度计（6152 已知极限 / 6972 星荚，尺顶是孤星），侧栏底部是同一把高度计的仪表板。作为界面风格的一张卡片供用户选择：未选中时界面与官方完全一致，选中后生效；七个外观开关（accent/tone/stripe/crt/density/motion/dock）热更新即时生效。",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "declarative_basic"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "palette",
+                "background": "#0A0B0D"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-lone-trail-theme",
+              "homepage": "https://github.com/ShuangziG/maibot-lone-trail-theme",
+              "documentation": "https://github.com/ShuangziG/maibot-lone-trail-theme/blob/main/README.md",
+              "issues": "https://github.com/ShuangziG/maibot-lone-trail-theme/issues"
+            }
+          }
         }
       ],
       "ignored_tags": [],
