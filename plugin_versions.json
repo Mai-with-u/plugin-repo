@@ -89230,6 +89230,82 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.0.11",
+          "tag": "v1.0.11",
+          "commit": "f84712d84b1be7e0b682fcbbc0261b35e4a37940",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-17T16:10:36Z",
+          "release_url": "https://github.com/CharQin/maibot_plugin_qzone/releases/tag/v1.0.11",
+          "release_notes": "## 麦麦QQ空间 v1.0.11\n\n### 安全修复\n- **强制 HTTPS 传输登录凭据**：在 `QzoneHttpClient.request()` 入口新增 HTTPS URL 强校验，拒绝任何明文 HTTP 请求，彻底防止 `skey`、`p_skey` Cookie 与 `g_tk` 参数经明文传输。\n- **隔离点赞兼容字段与请求地址**：移除 `QzoneAPI.LIKE_BASE_URL` 明文 HTTP 常量，改为 `_build_like_key()` 仅构造点赞表单 `unikey`/`curkey` 兼容字段值；`QzoneAPI` 所有 `*_URL` 端点常量均为 `https://`，点赞请求固定走 HTTPS 的 `DOLIKE_URL`。\n- 新增单元测试覆盖上述 HTTPS 强校验与点赞请求行为，50 项单元测试与 Ruff 静态检查全部通过。\n\n### 安装包校验\n- `maibot_qzone.zip` SHA256: `67F97D463B68E719B8F5C2184E0C6C824261016120D87304BA5A64419A05F7FB`\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.maibot-qzone",
+            "version": "1.0.11",
+            "name": "麦麦QQ空间",
+            "description": "MaiBot QQ 空间插件：查看好友动态、发送图文说说、点赞、AI 写帖与评论、管理员审核和可视化定时任务。",
+            "author": {
+              "name": "CharQin",
+              "url": "https://github.com/CharQin"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/CharQin/maibot_plugin_qzone",
+              "homepage": "https://github.com/CharQin/maibot_plugin_qzone"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "puzzle"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.14.3,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "pydantic",
+                "version_spec": ">=2.11.7,<3"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "send.text",
+              "send.image",
+              "message.get_by_id",
+              "message.get_recent",
+              "message.get_by_time_in_chat",
+              "llm.generate",
+              "llm.get_available_models",
+              "personality.get_current",
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.0.10",
           "tag": "v1.0.10",
           "commit": "1fbc9eba76c30df332a6cb278e8063dcba339afd",
