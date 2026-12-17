@@ -88633,6 +88633,65 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.6.4",
+          "tag": "v0.6.4",
+          "commit": "82ee2d0af2343e949372b060216d76a4376bc42f",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-16T20:24:14Z",
+          "release_url": "https://github.com/binbin0239/maimai-notes/releases/tag/v0.6.4",
+          "release_notes": "0.6.4 —— 0.6.3 的补丁修复版。\n\n### 群白名单（修 0.6.3 审核问题）\n- manifest 声明 `chat.get_group_streams`\n- 查询失败（抛异常 / 返回 `success:false`）不再当私聊放行，改为 fail-closed：白名单非空时摘掉画图工具，`draw_svg` 返回「暂时确认不了…」不发送；失败不写缓存，恢复后自动正常\n- 启动时核对白名单：对不上活跃群聊的群号打 warning，并列出活跃群聊的群号+群名；空白名单不检查\n\n### 其它修复\n- 符号兜底字体：`✗ ✔ ☑ ▸` 等不再渲染成方框\n- 跨平台归档目录改用宿主数据目录；清理只删本插件命名的文件、同秒重名加序号\n- SVG 单引号/无引号尺寸生效、百分比不误判、没写尺寸给提示\n- 工具描述精简；配置示例与 README 对齐\n\n完整更新记录见仓库 `CHANGELOG.md`。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.binbin0239.maimai-notes",
+            "version": "0.6.4",
+            "name": "麦麦笔记",
+            "description": "让麦麦画说明性的矢量图（流程图、结构图、对比图、关系图、示意图），不画插画或写实配图。随插件自带中文字体，开箱可用；文档能力后续加入。",
+            "author": {
+              "name": "maimai-notes contributors",
+              "url": "https://github.com/binbin0239"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/binbin0239/maimai-notes"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "resvg-py",
+                "version_spec": ">=0.4.0"
+              }
+            ],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "📝"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "component.reload_plugin",
+              "chat.get_group_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.6.0",
           "tag": "v0.6.0",
           "commit": "bfa756ea5a2ae42e19acb9c3210c255184a3b8b7",
