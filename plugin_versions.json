@@ -9845,6 +9845,99 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.3.9",
+          "tag": "v2.3.9",
+          "commit": "7a566b6ee090c44faccc7ce691d23d7e5d24391d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-18T06:10:52Z",
+          "release_url": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/releases/tag/v2.3.9",
+          "release_notes": "# Features\n\n本次为问题修复版本。\n\n# Fixes\n\n- 修复聊天模型传入序列化的 JSON 参考选项时，插件在创建绘图任务前发生 `dictionary update sequence element` 异常的问题。文生图、图生图和风格绘图统一兼容字典、JSON 对象文本及空值，对无效输入返回明确的错误提示。[#22](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues/22)\n- 解析参考选项后继续检查自我参考、素材来源开关及模型图生图能力。通过十个绘图平台的模拟调用回归测试。\n- 手动兼容性检查默认只运行测试，定时检查通过后自动发布兼容补丁。\n\n**升级提示**　升级后重新加载插件。原有配置可继续使用。\n\n**运行要求**　MaiBot 1.3.19–1.4.99，插件 SDK 2.20.0–2.24.0，Python 3.12 或更高版本。\n\n**Full Changelog** [v2.3.8...v2.3.9](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/compare/v2.3.8...v2.3.9)\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maimai-drawpic-plugin",
+            "plugin_type": "creative",
+            "version": "2.3.9",
+            "name": "麦麦绘图",
+            "description": "让麦麦拥有绘图能力，提供LLM工具、命令调用、在线WebUI，支持多平台多实例、文生图与图生图、模型与风格管理、任务追踪及插件联动",
+            "author": {
+              "name": "清蒸云鸭",
+              "url": "https://github.com/WhiteCloudOL"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin",
+              "homepage": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin",
+              "documentation": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/blob/main/README.md",
+              "issues": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9.0"
+              },
+              {
+                "type": "python_package",
+                "name": "google-genai",
+                "version_spec": ">=1.58.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "llm.generate",
+              "llm.get_available_models",
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "chat.get_private_streams",
+              "chat.open_session",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "message.get_recent",
+              "message.get_by_id",
+              "webui.claim_upload",
+              "web.search",
+              "web.fetch"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP",
+                "ko-KR"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "database",
+                "background": "#eff6fe"
+              }
+            }
+          }
+        },
+        {
           "version": "2.3.8",
           "tag": "v2.3.8",
           "commit": "abf8a799caf0850b8be91d33e844fd4c0e3f9b1d",
