@@ -9845,6 +9845,99 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.3.10",
+          "tag": "v2.3.10",
+          "commit": "0203cadb597c5e883bfd9d0c7a6d9ebd882bf5e5",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-19T14:17:21Z",
+          "release_url": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/releases/tag/v2.3.10",
+          "release_notes": "# Features\n\n- 插件设置新增「提示词设置」。集中编辑新图、改图、预设绘图、查询预设、查询任务五个工具的行为说明，以及 Planner 绘图提醒、自我参考提醒、自我参考生图提示词。可指导自拍结合已知地点、活动、天气和场景预设进行创作。[#23](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues/23)\n- 提示词审核模板、生成图片审核模板统一迁入新分类，原位置提供跳转入口。支持单项恢复默认及按分类恢复默认。\n\n# Fixes\n\n- 工具参数协议、固定调用规则和审核输出格式由插件统一追加。用户可自定义审核标准，旧版内置格式段与编辑内容分离，保留已有自定义标准。\n- 自定义工具说明在 Planner 请求中生效，兼容 MaiBot 通过 tool_search 延迟加载绘图工具的场景，保留已缓存的历史及搜索结果。\n\n**升级提示**　升级后重新加载插件并刷新 WebUI。已有参考图库、审核配置和绘图预设可继续使用。\n\n**运行要求**　MaiBot 1.3.19–1.4.99，插件 SDK 2.20.0–2.24.0，Python 3.12 或更高版本。\n\n**Full Changelog** [v2.3.9...v2.3.10](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/compare/v2.3.9...v2.3.10)\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maimai-drawpic-plugin",
+            "plugin_type": "creative",
+            "version": "2.3.10",
+            "name": "麦麦绘图",
+            "description": "让麦麦拥有绘图能力，提供LLM工具、命令调用、在线WebUI，支持多平台多实例、文生图与图生图、模型与风格管理、任务追踪及插件联动",
+            "author": {
+              "name": "清蒸云鸭",
+              "url": "https://github.com/WhiteCloudOL"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin",
+              "homepage": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin",
+              "documentation": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/blob/main/README.md",
+              "issues": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9.0"
+              },
+              {
+                "type": "python_package",
+                "name": "google-genai",
+                "version_spec": ">=1.58.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "llm.generate",
+              "llm.get_available_models",
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "chat.get_private_streams",
+              "chat.open_session",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "message.get_recent",
+              "message.get_by_id",
+              "webui.claim_upload",
+              "web.search",
+              "web.fetch"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP",
+                "ko-KR"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "database",
+                "background": "#eff6fe"
+              }
+            }
+          }
+        },
+        {
           "version": "2.3.9",
           "tag": "v2.3.9",
           "commit": "7a566b6ee090c44faccc7ce691d23d7e5d24391d",
