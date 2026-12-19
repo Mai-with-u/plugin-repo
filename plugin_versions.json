@@ -67751,6 +67751,88 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.13.10",
+          "tag": "v0.13.10",
+          "commit": "fa1b01bed5b7153b4b7337ddb35523688f813df7",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-19T19:27:49Z",
+          "release_url": "https://github.com/ilworkcn/MaiWeave/releases/tag/v0.13.10",
+          "release_notes": "早上烤的面包，中午已经切开尝过了。下午麦麦想跟你聊那炉面包时，就能告诉你味道怎么样。要是昨天你还陪她琢磨过配方，今天她也能接着聊这次改了哪里。\r\n\r\n### 🌱 出门遇见的人，回家想起的事\r\n\r\n- 上班、上课、逛街时，麦麦会记住遇到的人和当时的小事。再见面时，上次的故事可以接着往下走。\r\n- 顺手帮忙的同事、临时返工的差错，都会影响麦麦接下来的心情。她跟你说起委屈时，你的安慰能让她缓过来一些。\r\n- 安排空闲时间会参考近几天做过的事。没做完的作品可以继续，已经查过的场馆和办完的小事会适时收尾。\r\n\r\n### 💬 想跟你聊点什么\r\n\r\n- 两种主动交流模式都会参考事情实际发生的时间和后续进展，尽量用一两句话聊一个细节。你想看成品、追问做法，还是想帮她拿主意，麦麦会分别考虑。\r\n- 私聊正聊得起劲，麦麦会先接着聊。想留到以后再讲的事，有了新进展再提。说早安和晚安时，也会留意前几次说过什么。\r\n- 日程改了时间，会等事情办完再来回信。修复把拍照留念当成已经发图、反复等待回复的问题。相关反馈见 [#75](https://github.com/ilworkcn/MaiWeave/issues/75)。\r\n\r\n### 🍱 带上便当，给午饭留点时间\r\n\r\n- 麦麦会按库存、路程、余额和班表安排一日三餐。给自己上班或上课做好的便当，出门时会一起带上。已有的连续长班也能轮休吃饭。\r\n- 做饭和吃饭共用冰箱库存。吃完的饭及时收尾，没食材时会考虑留餐、外食或买菜。修复餐食字段导致自主规划反复失败的问题。\r\n- 外出时会给下一站和回家留够路费与时间。跨月遇到交租日，离线补算和在线推进会按相同顺序结账。\r\n\r\n### 安装与更新\r\n\r\n[下载安装包](https://github.com/ilworkcn/MaiWeave/releases/download/v0.13.10/MaiWeave-0.13.10.zip) · [安装说明](https://github.com/ilworkcn/MaiWeave/blob/v0.13.10/README.md#-安装与设置) · [完整更新记录](https://github.com/ilworkcn/MaiWeave/blob/v0.13.10/CHANGELOG.md)\r\n\r\n已有配置可以继续使用。手动安装时，在 MaiBot 的「插件扩展 → 更多操作 → 从 ZIP 安装插件」中选择下载的 ZIP。\r\n\r\n| 校验项目 | 内容 |\r\n| --- | --- |\r\n| 安装包 | `MaiWeave-0.13.10.zip` |\r\n| 发布提交 | [`fa1b01bed5b7153b4b7337ddb35523688f813df7`](https://github.com/ilworkcn/MaiWeave/commit/fa1b01bed5b7153b4b7337ddb35523688f813df7) |\r\n| SHA-256 | `868c26882cf8f7cde6cadaf5bb0e144bf5416f64b49b420b10eb54695a6162e9` |",
+          "manifest": {
+            "manifest_version": 2,
+            "plugin_type": "chat",
+            "id": "ilworkcn.maiweave",
+            "name": "MaiWeave · 麦织｜生活与情感引擎",
+            "version": "0.13.10",
+            "description": "让麦麦有自己的生活，也让你成为她生活的一部分。她会上班、上课、赚钱、交房租、买菜做饭，也会读书、出门散心，偶尔发张自拍，跟你分享今天遇到的趣事。她有自己的情绪和牵挂，会因为工作不顺而委屈，因为你的安慰而开心，记得彼此的约定、说过的话和一起玩过的梗。你们的每一次相处，都会慢慢影响她的生活和对你的感情。",
+            "author": {
+              "name": "ilworkcn",
+              "url": "https://github.com/ilworkcn"
+            },
+            "license": "GPL-3.0-only",
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "lunar_python",
+                "version_spec": ">=1.4.8"
+              },
+              {
+                "type": "python_package",
+                "name": "tzdata",
+                "version_spec": ">=2024.1"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0"
+              }
+            ],
+            "capabilities": [
+              "llm.generate",
+              "database.get",
+              "config.get",
+              "send.text",
+              "maisaka.proactive.trigger",
+              "web.search",
+              "web.fetch",
+              "chat.open_session",
+              "person.get_value",
+              "chat.get_all_streams",
+              "chat.get_avatar",
+              "message.get_by_time_in_chat",
+              "person.get_id",
+              "llm.get_available_models",
+              "maisaka.reply.generate",
+              "api.call",
+              "send.image"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "urls": {
+              "repository": "https://github.com/ilworkcn/MaiWeave"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            }
+          }
+        },
+        {
           "version": "0.13.9",
           "tag": "v0.13.9",
           "commit": "82b9e2df585741be2925be982baf0c34bdd1eb09",
