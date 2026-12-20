@@ -86753,6 +86753,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.15",
+          "tag": "v2.6.15",
+          "commit": "3e835db003b496a21aad39fc19c5b11886b38efb",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-20T11:26:41Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.15",
+          "release_notes": "## v2.6.15 更新说明\n\n### 🎨 材料刷取卡与版本日历视觉重构\n- **材料刷取推荐卡升级（v2）**：`arkmaster/drop_render.py` 升级为罗德岛战术档案风 v2——深色顶栏新增稀有度微光底座与右侧「一图流等效估值」独立 KPI 玻璃卡；`#1` 最优推荐改为聚光灯卡片（区分「当期活动关 / 常驻关卡」与 4 格结构化指标）；候选关卡表新增分级排名徽章、行内 `活动` 暖橙角标、4× 抗锯齿平滑渐变效率条与「关卡综合」副进度条 / `副产物优` 徽章，同时加宽章节列避免长活动名过早截断。\n- **版本日历图重构与区块精简（v2.1）**：`arkmaster/calendar_render.py` 与 `arkmaster/service.py` 同步重构为同款视觉体系，按 `进行中活动 → 今日开放资源 → 当前卡池 → 即将开启 → 即将开启的卡池 → 常驻玩法更新（仅近期有更新时显示）` 排布，移除冗余的「近期结束」「活动内容更新」与未更新常驻项；活动与卡池均采用原生宽幅官方海报（聊天侧预取升级为 `480px` 并并发预热卡池海报），6★ UP 干员改为带圆形头像的完整名芯片并标注 `限定` / `进店` 角标，补充 `5★ UP`、商店兑换截止提醒（支持跨年修正）与「今日开放资源」横向速览条。\n\n### 🐛 掉率活动名与数据准确性修复\n- **修复活动名显示占位文案「新活动关卡」**：`arkmaster/drops.py` 新增企鹅物流 `/PenguinStats/api/v2/zones` 接口与单飞缓存，接入 `_prefetch_drop_sources()` 与 `sync()`；`ArkService._zone_map()` 改为以企鹅物流权威中文章节/活动名为主、一图流为补充，自动剔除「新活动关卡」等占位文案并统一全角点号 `・` → `·`（如 `UR-7` 准确显示 `未许之地·复刻`）。\n- **过滤历史过期限时掉落**：新增 `Penguin.matrix_row_active()` 统一过滤企鹅掉落矩阵中带过期 `end` 时间戳的历史限时掉落（如第十四章首发限时掉落的酮凝集组/全新装置与历届物资补给），恢复「酮凝集组」「全新装置」真实推荐关卡并消除单关综合效率虚高近 200% 的异常。\n- **修复 `build_rows()` 相对归一化顺序**：改为先截断至展示列表再计算 `stage_rel`，确保当前所列最高关卡的「关卡综合」准确为 100% 且「副产物优」判定正常生效。\n\n### 📝 文档、预览图与回归测试\n- **README 预览图与常见问题更新**：替换 `docs/preview/calendar.png` 与 `docs/preview/drop.png` 为最新实测渲染图（移除旧 `drop.jpg`），并在「常见问题」新增企鹅物流数据源更新延迟说明。\n- **离线回归测试**：`tests/test_plugin.py` 新增 `test_drop_zone_names_and_redesign` 与 `test_calendar_redesign_v2` 回归用例，覆盖活动名占位覆盖、过期矩阵条目过滤、展示集归一化、跨年商店截止判定、精简日历多网格容错与 480px 卡池海报预取（29/29 全部通过）。\n\n---\n\n### 📦 安装 / 更新说明\n- **插件市场（推荐）**：在 MaiBot 管理后台「插件市场」中找到 **憧憬成为明日方舟糕手** 点击更新即可。\n- **手动覆盖安装**：下载下方附件 `arkmaster_arknights_master.zip`，解压覆盖至 `<MaiBot>/plugins/` 目录后重启 MaiBot（保留现有 `config.toml` 即可）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.15",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒、活动期 B 站摆完挂机攻略监测（实验性），自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.6.14",
           "tag": "v2.6.14",
           "commit": "dc868a954fe3ca5433b691e55b1f2f6b91337d75",
