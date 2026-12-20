@@ -70727,6 +70727,65 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.1.4",
+          "tag": "v2.1.4",
+          "commit": "f6dcba8b2d307fa81a6f25eba9fac643358a1973",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-19T21:43:25Z",
+          "release_url": "https://github.com/NetaJuutilainen/maibot-maimai-feed-bot/releases/tag/v2.1.4",
+          "release_notes": "## 安全修复（v2.1.4）\n\n- **管理员权限边界与跨群隔离加固**（\\commands_admin.py\\）：\n  - 修复 \\/投喂管理 积分\\、\\/投喂管理 属性\\、\\/投喂管理 重置签到\\ 仅校验当前群管理员身份却允许通过 \\[群号]\\ 跨群修改/重置其他群数据的越权问题；群管理员现严格限定只能管理当前群，Bot 管理员保留跨群操作能力。\n  - 修复 \\/投喂管理 修改饱食度\\ 允许群管理员指定 \\全局\\ 作用域修改全局道具的越权问题；修改全局道具饱食度现严格要求 Bot 管理员权限。\n  - 收敛 \\/投喂管理 群列表\\ 可见范围：群管理员仅展示当前群的管理员列表，避免跨群泄露其他群号与管理员 QQ；Bot 管理员仍可查看全部已授权群。\n  - 统一规范化 \\user_id\\ / \\group_id\\ 输入，并对已移出白名单（停用）群的非 Bot 管理员指令实施静默拦截；同步对齐 \\/投喂管理 规则\\ 与 \\README.md\\。\n- **WebUI 管理页存储型 XSS 与 HTML 注入修复**（\\webui/mapping.html\\）：\n  - 升级 \\escHtml\\ / \\escAttr\\ 完整转义 \\&\\ \\<\\ \\>\\ \\\"\\ \\'\\ 五类字符，对表格行、作用域标签、分组标题、完整编辑浮层、选词面板、设置卡片及错误提示中的所有动态插值统一执行转义。\n  - 移除重复定义且未转义的 \\\fillDatalist\\ 副本；数值字段经 \\safeInt\\ / \\safeNum\\ 归一化，表格操作按钮改为 \\data-act\\ + \\data-id\\ 事件委托，消除内联 \\onclick\\ 动态插值。\n- **WebUI API 输入健壮性加固**（\\webui_api.py\\）：拒绝非有限浮点数（\\NaN\\/\\Inf\\）、布尔值伪装数字、非法 \\item_id\\ 与未知 \\scope\\。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot.maimai-feed-bot",
+            "version": "2.1.4",
+            "name": "麦麦要吃那个！",
+            "description": "签到积分+商店道具+投喂Bot+定时求投喂，支持群内商店、投喂后临时说话风格、按群白名单隔离（config 唯一白名单，未列入的群不启用）。",
+            "author": {
+              "name": "NetaJuutilainen",
+              "url": "https://github.com/NetaJuutilainen"
+            },
+            "license": "MIT",
+            "plugin_type": "game",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/NetaJuutilainen/maibot-maimai-feed-bot",
+              "homepage": "https://github.com/NetaJuutilainen/maibot-maimai-feed-bot",
+              "documentation": "https://github.com/NetaJuutilainen/maibot-maimai-feed-bot/blob/main/README.md",
+              "issues": "https://github.com/NetaJuutilainen/maibot-maimai-feed-bot/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "llm.generate",
+              "chat.get_group_streams",
+              "config.get",
+              "api.call",
+              "custom_pages"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.1.2",
           "tag": "v2.1.2",
           "commit": "2b8fb49b48fed5e8f95ed44d6e8a1b733dafe6a4",
