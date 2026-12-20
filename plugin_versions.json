@@ -76387,6 +76387,61 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.3.0",
+          "tag": "v0.3.0",
+          "commit": "faa2bfd3736723215ee4c1a92e09232d679e028c",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-20T07:38:35Z",
+          "release_url": "https://github.com/Littlesleepy/maizhishi-theme/releases/tag/v0.3.0",
+          "release_notes": "适用版本为 MaiBot 1.4.11、Plugin SDK 2.24.0 和 Dashboard 1.10.11。本版沿用宿主的「麦麦观察」布局。\n\n- 保留三种内置风格，在设置的外观页选择「麦之诗」。支持浅色与深色切换。\n- 迁移到新的 Python 环境前，请在旧环境禁用插件，确认原版已还原。新版会拒绝接管未完成的安装记录。\n- 插件会校验、备份并修改 Dashboard 静态文件。卸载前先禁用并确认还原。多个 Bot 共享一套 WebUI 时只启用一份。\n- 市场同步期间可下载附件 `maizhishi-theme-0.3.0.zip`，通过插件扩展的「从 ZIP 安装插件」安装。版本不匹配时请勿强行覆盖。\n\n**安装提示** 只安装与当前宿主版本相符的包。Windows 下若覆盖安装返回 500，请刷新插件列表并核对当前版本和启用状态，保留备份，优先使用市场安装。\n\nSHA-256 · `3cb446b9031a27dc8408111fe24efc67b8301091afa763450ada519d9df8d988`",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.littlesleepy.maizhishi-theme",
+            "version": "0.3.0",
+            "name": "麦之诗(界面风格)",
+            "description": "以《影之诗：超凡世界》的美术风格装点界面，淡金边框搭配青白与夜蓝两套配色。",
+            "author": {
+              "name": "littlesleepy",
+              "url": "https://github.com/Littlesleepy"
+            },
+            "license": "AGPL-3.0-only",
+            "urls": {
+              "repository": "https://github.com/Littlesleepy/maizhishi-theme"
+            },
+            "host_application": {
+              "min_version": "1.4.11",
+              "max_version": "1.4.11"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "maibot-dashboard",
+                "version_spec": "==1.10.11"
+              }
+            ],
+            "plugin_type": "other",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "palette"
+              }
+            },
+            "capabilities": [],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.2.4",
           "tag": "v0.2.4",
           "commit": "f7d7eb70f5e584299f8ff1829a52b596449540ae",
