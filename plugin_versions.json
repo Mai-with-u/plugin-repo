@@ -89721,6 +89721,61 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.4.1",
+          "tag": "v0.4.1",
+          "commit": "557a1e3c92632d4ea857001d02672d73ea618a2d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-20T13:16:57Z",
+          "release_url": "https://github.com/Garrion233/maibot-topic-silence-guard/releases/tag/v0.4.1",
+          "release_notes": "# 更新日志\n\n## 0.4.1 — 2026-12-20\n\n### 兼容性\n\n- 支持 MaiBot 1.5.0：主程序支持上限从 1.4.99 提高到 1.5.99，不再以兼容模式加载并提示\n\n## 0.4.0 — 2026-12-20\n\n### 新增功能\n\n- 插件配置页新增「静默名单」折叠区：显示打开或刷新页面时的当前静默名单、范围、来源规则和剩余时长\n- WebUI 新增「静默名单」与解除操作：用卡片、表格和弹窗查看当前静默，选中一行即可解除\n- 新增「触发审计」：显示最近 50 条触发和解除记录；触发记录含来源规则、范围和固定回复是否发送成功，解除记录显示解除方式\n\n## 0.3.0 — 2026-12-17\n\n### 优化\n\n- 在支持字段说明的 WebUI 中，规则字段的说明已移到字段旁的「ⓘ」里；点开「固定回复图片文件」的 ⓘ，点一下 media 路径即可复制当前实例的 media 路径。\n- 新建规则会预填一份示例模板：自动编号的规则 ID、示例关键词、固定回复文本和示例图片 `不太喵.jpg`\n\n## 0.2.1 — 2026-12-17\n\n### 修复\n\n- 0.2.0 中，关键词命中后话题触发规则不生效。现在已修复，命中后会正常发出固定回复并静默触发者。\n- 「触发概率」和「静默时长」在网页界面里只能用滑块调节，没法精确输入。现在可以直接输入数字；静默时长范围 1 秒–30 天，例如 600 = 10 分钟。\n- 「单次发送超时」原默认值 2 秒偏短，实际已经发出的回复也可能被记成发送失败。现在默认改为 5 秒。\n\n### 升级须知\n\n- 0.2.0 用户请更新到 0.2.1，旧配置不需要重写，更新后重启即可。\n- 如果你在 0.2.0 已经保存过「单次发送超时」，它可能还是 2 秒，建议在行为设置里改成 5 秒。\n\n## 0.2.0 — 2026-12-16\n\n### 新增功能\n\n- 每条规则可单独设置「生效会话类型」（群聊 / 私聊）：只在所选的会话类型里参与匹配，不选则群聊、私聊都匹配\n\n### 优化\n\n- 「固定回复图片文件」字段标签直接显示当前实例的 `media` 目录绝对路径\n- 恢复规则字段的说明性标签，兼容官方 dashboard\n- 补充「生效会话类型」与「静默范围」的区别，以及选择框搜索的说明\n- README 文案精简\n\n### 兼容性\n\n- 旧配置不填 `scope_chat_types` 时，行为不变\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.garrion233.topic-silence-guard",
+            "version": "0.4.1",
+            "name": "话题触发静默 | Topic Silence Guard",
+            "description": "聊到指定话题时，让麦麦回一句，并暂时不理触发者。",
+            "author": {
+              "name": "Garrion233",
+              "url": "https://github.com/Garrion233"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Garrion233/maibot-topic-silence-guard",
+              "homepage": "https://github.com/Garrion233/maibot-topic-silence-guard",
+              "documentation": "https://github.com/Garrion233/maibot-topic-silence-guard/blob/main/README.md",
+              "issues": "https://github.com/Garrion233/maibot-topic-silence-guard/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.11",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "config.get",
+              "send.hybrid"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "automation",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png"
+              }
+            }
+          }
+        },
+        {
           "version": "0.3.0",
           "tag": "v0.3.0",
           "commit": "7bc94c038fffadb087a1d69231de23aab92b7bb0",
