@@ -76791,6 +76791,86 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.6.1",
+          "tag": "v1.6.1",
+          "commit": "479530ecdbfc681dbd4e9f7c98d994c95f9d3cc2",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-20T00:27:21Z",
+          "release_url": "https://github.com/Gulzar2000/maibot-fgo-assistant/releases/tag/v1.6.1",
+          "release_notes": "## 主要功能\n- 将 `/fgo help` 自动撤回配置从布尔开关改为 `[help].auto_recall_seconds`（默认 `10` 秒，配置版本升至 `1.0.9`）：`0` 表示不撤回，`1-120` 表示对应秒数后通过 NapCat 自动撤回，超过 120 秒由配置校验直接拒绝。\n\n## 细节与文档\n- WebUI 配置项标题更新为「帮助自动撤回时间（秒）（0为不撤回）」。\n- 移除清单、README、第三方声明、市场文案及插件注释中过时的 `kcn3388` 原作归属说明。\n- 补充自定义撤回秒数与范围校验（`0`、`1`、`45`、`120` 及越界值 `-1`、`121`）单元测试。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-community.fgogacha",
+            "plugin_type": "game",
+            "version": "1.6.1",
+            "name": "FGO小助手",
+            "description": "面向 FGO 国服的 QQ 助手，支持模拟抽卡、卡池与活动查询、素材来源、真实出率统计、羁绊挖矿计算及青铜果实兑换。",
+            "author": {
+              "name": "Gulzar2000",
+              "url": "https://github.com/Gulzar2000"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Gulzar2000/maibot-fgo-assistant",
+              "homepage": "https://github.com/Gulzar2000/maibot-fgo-assistant",
+              "documentation": "https://github.com/Gulzar2000/maibot-fgo-assistant/blob/main/README.md",
+              "issues": "https://github.com/Gulzar2000/maibot-fgo-assistant/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.5"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.23.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "beautifulsoup4",
+                "version_spec": ">=4.9.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=9.5.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.8.0"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=8.2,<9"
+              },
+              {
+                "type": "python_package",
+                "name": "cryptography",
+                "version_spec": ">=46"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "send.hybrid",
+              "config.get",
+              "api.call",
+              "chat.get_stream_by_user_id",
+              "chat.get_stream_by_group_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.5.0",
           "tag": "v1.5.0",
           "commit": "43d1e311902273dee0eb410e1359d3017296b720",
