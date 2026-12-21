@@ -91603,6 +91603,73 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.nekowoaini.maibot-jargon-scout",
+      "manifest_id": "github.nekowoaini.maibot-jargon-scout",
+      "repositoryUrl": "https://github.com/nekowoaini/maibot-jargon-scout",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "tag": "v0.1.1",
+          "commit": "97cb517283125954fb024ffaef042d17ef7bf522",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-19T18:46:02Z",
+          "release_url": "https://github.com/nekowoaini/maibot-jargon-scout/releases/tag/v0.1.1",
+          "release_notes": "## 0.1.1 变更\n\n- 插件 ID 由 `jargon-scout.jargon-scout` 规范为 `github.nekowoaini.maibot-jargon-scout`\n- 重写仓库根目录 README，补全功能介绍、安装与配置说明\n- 同步内层 `_manifest.json`（AGPL-3.0、真实仓库地址、`plugin_type: chat`）\n- 清理误提交的 `__pycache__`，新增 `.gitignore`\n\n## 0.1.0 功能（首个版本）\n\n- 挂 `maisaka.planner.before_request` Hook，在 Planner 发请求前自动检索陌生梗词\n- 本地 SQLite 词库（自动词库 / 手动词库 / 未命中记录），命中直接用，不重搜\n- 搜索优先走宿主统一联网 `web.search`，未配置时降级到 Bing 备用抓取\n- 注入 `SystemMessageItem` 到最新用户消息后，含词义参考和来源域名\n- 注入文本显式声明为外部数据，防止 LLM 把网页摘要当系统指令\n- 私聊默认开启，群聊按白名单\n- 同一消息 `item_id` 在同一 session 只评估一次，避免 Planner 多轮工具调用重复注入\n- 未命中词超过 `miss_max_retries`（默认 3）后不再重搜，直接注入\"暂无可靠释义\"提示\n- WebUI 词库管理页：关键词搜索、按类型筛选、分页、手动补录/删除\n- 单元测试：宿主联网 / Bing 路径 / 超时 / 注入过滤\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.nekowoaini.maibot-jargon-scout",
+            "version": "0.1.1",
+            "name": "梗词侦察兵",
+            "description": "在 Planner 请求前扫描消息，自动搜索陌生梗、缩写和网络新词，将查证结果注入上下文，避免 LLM 凭猜测回复。带本地词库缓存，搜过的词不重搜。",
+            "author": {
+              "name": "秋刀鱼",
+              "url": "https://github.com/nekowoaini"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/nekowoaini/maibot-jargon-scout",
+              "homepage": "https://github.com/nekowoaini/maibot-jargon-scout",
+              "documentation": "https://github.com/nekowoaini/maibot-jargon-scout#readme",
+              "issues": "https://github.com/nekowoaini/maibot-jargon-scout/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.17.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "chat",
+            "capabilities": [
+              "web.search",
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "search",
+                "fallback": "database",
+                "background": "#1a1a2e"
+              }
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
