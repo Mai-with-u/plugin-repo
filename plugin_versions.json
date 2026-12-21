@@ -90998,6 +90998,74 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "sumesnow.qwen-voice",
+      "manifest_id": "sumesnow.qwen-voice",
+      "repositoryUrl": "https://github.com/w2791199727-maker/maibot-qwen-voice",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.2.1",
+          "tag": "v1.2.1",
+          "commit": "f1f54f71e48d44cf8cd484fe1730bf941a09c811",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-17T14:22:11Z",
+          "release_url": "https://github.com/w2791199727-maker/maibot-qwen-voice/releases/tag/v1.2.1",
+          "release_notes": "插件 ID 现为 `sumesnow.qwen-voice`，作者显示为 SumeSnow。语音合成、语气控制和 `tts` 提供商保持原有行为。\n\n**从 v1.2.0 升级**：先停止对应 Bot，备份插件和数据。将当前实例 `data/plugins/local.qwen-audio-tts/` 改名为 `data/plugins/sumesnow.qwen-voice/`，保留原 `config.toml`。如果目标已存在，请先核对两份设置。请只加载一个版本。\n\n新安装无需迁移。详见[安装与升级说明](https://github.com/w2791199727-maker/maibot-qwen-voice/blob/v1.2.1/README.md)。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "sumesnow.qwen-voice",
+            "name": "千问语音 · 百炼 TTS",
+            "version": "1.2.1",
+            "description": "在 MaiBot 原生回复中使用百炼云端语音，可选择已有音色、调整语音回复时机，并让聊天模型为朗读稿逐句选择语气。",
+            "author": {
+              "name": "SumeSnow",
+              "url": "https://github.com/w2791199727-maker"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/w2791199727-maker/maibot-qwen-voice",
+              "documentation": "https://github.com/w2791199727-maker/maibot-qwen-voice/blob/main/README.md",
+              "issues": "https://github.com/w2791199727-maker/maibot-qwen-voice/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "capabilities": [
+              "llm.generate"
+            ],
+            "dependencies": [],
+            "llm_providers": [
+              {
+                "client_type": "dashscope_qwen_tts",
+                "name": "阿里云百炼语音合成"
+              }
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "provider"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": [
+        {
+          "tag": "v1.2.0",
+          "version": "1.2.0",
+          "error": "发布版本改变了插件 ID"
+        }
+      ]
     }
   ]
 }
