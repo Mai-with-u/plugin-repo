@@ -73585,6 +73585,67 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.1.6",
+          "tag": "1.1.6",
+          "commit": "984d1035e009ce4270b8662ad5ec2ba5c28bcc16",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T13:58:10Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_overstats/releases/tag/1.1.6",
+          "release_notes": "## 更新内容（1.1.6）\n\n- 适配官方最新正式版 **MaiBot 1.5.0** 与 **maibot-plugin-sdk 2.24.0**，将清单 host_application 兼容范围扩展至 **1.3.16～1.5.99**（覆盖 1.5.x）。\n- 保留原插件标识 local.overstats、配置版本 1.0.0、全简体中文配置界面与既有数据目录，覆盖升级即可保留原有绑定、白名单、冷却与聊天设置。\n- 核对 MaiBot \u000b1.4.11 / \u000b1.5.0 的 send.text / send.image 能力契约、插件启用状态解析（is_plugin_config_enabled）、单次清单发现、组件注册流程及 \u0007iohttp>=3.14.3 兼容性。\n- 扩展真实 Host 兼容测试覆盖 1.3.16 / 1.4.7 / 1.4.10 / 1.5.0 / 1.5.1 清单校验；在 MaiBot 1.5.0 + SDK 2.24.0（63 项通过）、MaiBot 1.4.10 + SDK 2.24.0（63 项通过）与旧版 SDK 2.16.0（54 项通过 / 9 项 Host 检查跳过）完成本地回归验证。\n\n### 附件校验\n- 安装包：maibot_plugin_overstats-1.1.6.zip（SHA-256：dcefdace2e9a0bd6f85c5debc7272198c58d7bec9db51e47d37a5c1d500f4503）",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.overstats",
+            "name": "Overstats 守望先锋查询",
+            "version": "1.1.6",
+            "description": "守望先锋战绩查询：支持账号绑定、战绩总结、单局详情、英雄数据、排行榜和 AI 趣味分析。",
+            "author": {
+              "name": "sora-maru; original by Zzzzzzouhang",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "AGPL-3.0-only",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_overstats",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_overstats/blob/main/README.md",
+              "issues": "https://github.com/sora-maru/maibot_plugin_overstats/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9,<4"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "gamepad-2",
+                "background": "#20242C"
+              }
+            },
+            "plugin_type": "game"
+          }
+        },
+        {
           "version": "1.1.5",
           "tag": "1.1.5",
           "commit": "025fd36da703523d9b64ad7a2deb485f492b70d6",
