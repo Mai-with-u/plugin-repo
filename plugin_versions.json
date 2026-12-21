@@ -88498,6 +88498,65 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.2.7",
+          "tag": "0.2.7",
+          "commit": "27261d8db2c8c3cae80eec711205bcad8b707e12",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T13:59:46Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_battlenet/releases/tag/0.2.7",
+          "release_notes": "## 更新内容\n\n- **适配 MaiBot v1.5.0 与 SDK v2.24.0**：将插件兼容声明扩展至 **MaiBot 1.4.8–1.5.0**、**插件 SDK 2.23.0–2.24.0**（向下兼容 1.4.8–1.4.11 / 2.23.0）。\n- **验证 `v1.5.0` 核心能力与配置契约**：核查并兼容 `send.text` 新增的 `post_delivery_errors` 详细回执字段、`chat.open_session` 会话接口以及 `v1.5.0` WebUI 插件配置提示浮层与全中文配置 Schema。\n- **同步前端文案与文档**：更新 `webui/index.html`、`README.md`、`VALIDATION.md` 与 `tools/check_compat.py` 至 `0.2.7` / `MaiBot 1.5.0`，宿主一键下载补丁 `tools/host-webui-downloads.patch` 已同步通过 Host `1.5.0` 与 `1.4.10` `git apply --check`。\n\n## 验证摘要\n\n- Host `1.5.0` / `1.4.10` / `1.4.8` × SDK `2.24.0` / `2.23.0` 契约检查、61 项单元测试、16 个组件注册、26 种命令分发、中文配置 Schema 与 10 组 `ManifestValidator` 版本矩阵校验全部通过。\n- Host `1.5.0` & `1.4.8` 隔离加载器测试（`check_host_loader.py`）与 Host `1.5.0` WebUI 双沙箱（30 次串行 bridge 调用，含桌面/移动端截图复核）全部通过。\n- `ruff check --select F`、`python -m compileall`、`git diff --check` 与 ZIP 逐文件字节/CRC 校验通过。\n\n> 说明：本版本为实验版，真实国服战网账号登录/票据寿命、真实 QQ 适配器消息送达、`FRIENDS 7` 真实隐私权限以及完整 MaiBot `v1.5.0` / Linux Docker 真机端到端联调仍待实机验证。\n\n## 安装包校验\n\n- 文件：`maibot_battlenet-0.2.7.zip`\n- SHA-256：`d7806df1a6b51e17084d165d0bb236caa8b14d733fd7a894cda7ae9e591fe3f4`\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.battlenet",
+            "version": "0.2.7",
+            "name": "国服战网（实验版）",
+            "description": "国服战网好友查询、战网及游戏上下线通知、登录凭证备份与失效提醒。需要电脑辅助完成官方网页登录；协议兼容性待真实账号验证。",
+            "author": {
+              "name": "本地项目维护者",
+              "url": "http://localhost/local.battlenet"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_battlenet"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.0"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "cryptography",
+                "version_spec": ">=50.0.0,<51"
+              }
+            ],
+            "plugin_type": "game",
+            "capabilities": [
+              "send.text",
+              "chat.open_session"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon/battlenet.svg",
+                "fallback": "gamepad-2",
+                "background": "#148EFF"
+              }
+            }
+          }
+        },
+        {
           "version": "0.2.6",
           "tag": "0.2.6",
           "commit": "7b934a87064f69b071862898e335a4a9bbe1f4bc",
