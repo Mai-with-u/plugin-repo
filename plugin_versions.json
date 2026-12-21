@@ -91345,6 +91345,69 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.ab2836304651.implicit_layer",
+      "manifest_id": "github.ab2836304651.implicit_layer",
+      "repositoryUrl": "https://github.com/ab2836304651/implicit-layer",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "tag": "v0.1.0",
+          "commit": "23c33e5dde0c69ed03f96c1e917cfc27c6e62d34",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-08T19:01:14Z",
+          "release_url": "https://github.com/ab2836304651/implicit-layer/releases/tag/v0.1.0",
+          "release_notes": "首个可安装版本。\n\n- 自包含：插件自己采集最小体验流，不依赖 qqq.self\n- 本地提案链：不装 qqq.laputa 也能生成 / 批准 / 关闭提案\n- 可选复用 qqq.laputa 的提案链（data.laputa_dir）\n- EC v0.1：habit / emotional_conditioning 两类模式，人工确认闸门\n- 发言者核验：事件带 speaker_id / speaker_is_owner；未核实按非主人，不默认主人\n- awaken 消息源：插件本地消息索引，逐字核验主人原话；核不上拒绝推进\n- 提案路径：awaken / approve / integrate 统一使用同一存储根\n- 核心自检 60/60；离线 demo 全链路通过；插件级 awaken→approve→integrate 闭环通过\n- 边界：内隐原文永不注入 prompt；不提供读取通道；不自动批准\n\n安装：复制 config.example.toml 为 config.toml，填 owner_user_id 与 [llm]，重启麦麦后发送 /implicit status。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.ab2836304651.implicit_layer",
+            "plugin_type": "data",
+            "version": "0.1.0",
+            "name": "内隐旁路（Implicit Layer）",
+            "description": "把角色反复出现、尚未被说破的行为模式存进模型读不到的旁路档案；只把剥掉原因的行为倾向写进经验库。被主人当面指出后，生成一句承认并走人工批准的叙事提案。自包含：不依赖其他插件也能采集体验流与批准提案；内隐原文永不注入提示词。",
+            "author": {
+              "name": "ab2836304651",
+              "url": "https://github.com/ab2836304651"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/ab2836304651/implicit-layer",
+              "homepage": "https://github.com/ab2836304651/implicit-layer",
+              "documentation": "https://github.com/ab2836304651/implicit-layer/blob/main/README.md",
+              "issues": "https://github.com/ab2836304651/implicit-layer/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "notebook-tabs"
+              }
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
