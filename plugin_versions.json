@@ -92723,6 +92723,63 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.2",
+          "tag": "v0.1.2",
+          "commit": "83bfb2bd5e803ea5807037c40fdef54021a41772",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-19T20:28:52Z",
+          "release_url": "https://github.com/nekowoaini/maibot-jargon-scout/releases/tag/v0.1.2",
+          "release_notes": "## 新增\n\n- **词库分类细分来源**：自动词条按来源拆为\"自动·搜索\"（联网查证得来）与\"自动·同步\"（外部词库同步得来），表格分类列直接标注；词库分类筛选和顶部统计卡同步拆分（搜索收录 / 同步词库）\n- **入库前二次校验（可配置，`[review]` 节，默认关）**：搜索释义入库前让宿主 LLM 判断摘要是否真的在解释该词；判定\"存疑\"的词条照常落库但不注入回复，等人工处理；校验超时按未校验入库，不打断主流程\n- **校验状态可视化与人工改判**：WebUI 词库页表格新增\"校验\"列（通过/存疑待审/未校验），词条详情弹窗展示校验说明，并提供\"人工确认通过\"/\"人工判为存疑\"按钮，人工改判优先于机器判定；存疑词条不注入，确认通过后恢复正常使用\n- **低置信不入库**：搜索返回的释义过短（默认少于 20 字，`search.min_meaning_length` 可配）时视为低置信结果，不入库，避免标题党/垃圾摘要污染词库\n- **删除即拉黑**：在 WebUI 删除\"自动\"词条时自动写入拉黑名单，之后联网搜索与外部词库同步都不会再自动录入该词，堵住\"删了又被搜回来\"的循环；词库页新增\"拉黑\"分类，删除拉黑词条即解除拉黑\n- **外部词库自动同步**：默认词源 [chinese-meme-dict](https://github.com/re-skylar/chinese-meme-dict)（1 万+ 中文梗词条目，含释义，CC BY 4.0），jsDelivr 主源 + GitHub raw 备源，默认每 24 小时同步一次，失败自动退避重试\n- **同步词条 + 释义直接进本地自动词库**，并作为候选词抽取的扩充种子，纯中文新梗（不在内置词表、无引号）也能识别；命中不联网搜索\n- 新增 `[sync]` 配置节：`enabled` / `interval_hours` / `max_terms` / `sources`\n- **LLM 兜底抽词（可配置）**：规则引擎没抽出候选词时，调用一次宿主 LLM 挑出可疑梗词再走正常查证流程；同一消息只尝试一次、同一会话带冷却间隔、超时可配，搜到即进自动词库实现\"新梗只花一次 LLM 开销\"。新增 `[llm_extract]` 配置节：`enabled` / `max_terms` / `timeout_seconds` / `cooldown_seconds` / `model`\n\n## 变更\n\n- 注入提示新增约束：回答时不提及来源域名，不透露词义参考信息的存在，避免麦麦把内部参考格式复述到回复里\n- README 重新组织为分主题结构，配置表按功能分组，更易读\n\n**完整更新说明见 [CHANGELOG](./jargon_scout/CHANGELOG.md)**\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.nekowoaini.maibot-jargon-scout",
+            "version": "0.1.2",
+            "name": "梗词侦察兵",
+            "description": "在 Planner 请求前扫描消息，自动搜索陌生梗、缩写和网络新词，将查证结果注入上下文，避免 LLM 凭猜测回复。带本地词库缓存，搜过的词不重搜。",
+            "author": {
+              "name": "秋刀鱼",
+              "url": "https://github.com/nekowoaini"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/nekowoaini/maibot-jargon-scout",
+              "homepage": "https://github.com/nekowoaini/maibot-jargon-scout",
+              "documentation": "https://github.com/nekowoaini/maibot-jargon-scout#readme",
+              "issues": "https://github.com/nekowoaini/maibot-jargon-scout/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.17.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "chat",
+            "capabilities": [
+              "web.search",
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "search",
+                "fallback": "database",
+                "background": "#1a1a2e"
+              }
+            }
+          }
+        },
+        {
           "version": "0.1.1",
           "tag": "v0.1.1",
           "commit": "97cb517283125954fb024ffaef042d17ef7bf522",
