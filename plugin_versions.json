@@ -91129,6 +91129,87 @@
         "v1.0,1"
       ],
       "rejected_releases": []
+    },
+    {
+      "id": "com.neal240.fflogs",
+      "manifest_id": "com.neal240.fflogs",
+      "repositoryUrl": "https://github.com/neal240/chacha-fflogs",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.2.2",
+          "tag": "v0.2.2",
+          "commit": "26755c5c76ea1976bf81bb18c876436ef5bb034c",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-14T09:37:53Z",
+          "release_url": "https://github.com/neal240/chacha-fflogs/releases/tag/v0.2.2",
+          "release_notes": "新增猫耳麦麦与粉色 99 分战绩牌图标，已写入插件清单并随安装包分发。更新后可在麦麦插件管理页查看。\n\n本次仅更新展示、打包和测试，查分、角色绑定和锐评逻辑保持不变，无需修改配置。\n\n请备份配置和绑定，下载下方 **chacha-fflogs-0.2.2.zip**。详见 [使用说明](https://github.com/neal240/chacha-fflogs#让麦麦锐评战绩)。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "com.neal240.fflogs",
+            "version": "0.2.2",
+            "name": "插插你的罗格斯",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "ChartColumn"
+              }
+            },
+            "description": "在 QQ 群或私聊查询 FF14 国服零式与历代绝本的 FF Logs 最高分，支持角色绑定、战绩卡和麦麦锐评。",
+            "author": {
+              "name": "Neal240",
+              "url": "https://github.com/neal240"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/neal240/chacha-fflogs",
+              "documentation": "https://github.com/neal240/chacha-fflogs/blob/main/README.md",
+              "issues": "https://github.com/neal240/chacha-fflogs/issues"
+            },
+            "plugin_type": "tool",
+            "host_application": {
+              "min_version": "1.4.11",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "plugin",
+                "id": "maibot-team.snowluma-adapter",
+                "version_spec": ">=1.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.14.3"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "chat.open_session",
+              "maisaka.context.append",
+              "maisaka.reply.generate",
+              "send.hybrid",
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
