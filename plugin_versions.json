@@ -68351,6 +68351,88 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.13.11",
+          "tag": "v0.13.11",
+          "commit": "11cab2a740e3706077b8709207e4c8158fc9349a",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T16:25:10Z",
+          "release_url": "https://github.com/ilworkcn/MaiWeave/releases/tag/v0.13.11",
+          "release_notes": "### 💬 接着上回的话聊\n\n- 麦麦刚说看了部电影，你问“看的什么电影”，她会先找这次分享说的是哪一部。书名和专辑名也会随经历记下来。\n- 亲近的私聊里，早安和问近况可以接着你最近说过的事聊。你还在讲自己的事，她会先听你说。上回的玩笑没接上，下次就收一收。\n- 两种主动交流模式都会参考你们一起做过的事。麦麦有时会来听听你的意见，等事情有了结果，她能分清你当时的建议和她最后的选择。你给过的建议只在原来的私聊里提起。\n- 修复同一句回应反复登记的问题。先发表情包再追问，即使表情包识别得晚，后面的文字也能保留下来。\n\n### 🕰️ 上班和上课\n\n- 连续六小时以上的固定班次里，麦麦做完手头的事后还可能有新进展。在「此刻生活」点开班次，就能看到已经发生的「班中后续」。暂停工作时进度顺延，工资仍按原班次结算一次。\n- 上班或上课时，麦麦也可能再遇到近七天在同一地点打过交道的人，接着上次的事往下聊。\n\n### 🗺️ 出行和用餐\n\n- 只想走回家，到家就算走完了。要去公园散步，路上和游园各算一段。改道后说明和用时也会更新。感谢 [#77](https://github.com/ilworkcn/MaiWeave/issues/77) 的反馈。\n- 到店吃饭时，模型偶尔会把菜名填进用餐类型。已经写明餐费且没买食材时，麦麦会按钱包里的用餐规则继续安排。\n\n### 安装与更新\n\n[下载 MaiWeave-0.13.11.zip](https://github.com/ilworkcn/MaiWeave/releases/download/v0.13.11/MaiWeave-0.13.11.zip) · [安装说明](https://github.com/ilworkcn/MaiWeave/blob/v0.13.11/README.md#-安装与设置) · [完整更新记录](https://github.com/ilworkcn/MaiWeave/blob/v0.13.11/CHANGELOG.md)\n\n在 MaiBot 的「插件扩展 → 更多操作 → 从 ZIP 安装插件」中选择安装包。升级沿用原有配置。\n\n| 校验项目 | 内容 |\n| --- | --- |\n| 安装包 | `MaiWeave-0.13.11.zip` |\n| 发布提交 | [`11cab2a740e3706077b8709207e4c8158fc9349a`](https://github.com/ilworkcn/MaiWeave/commit/11cab2a740e3706077b8709207e4c8158fc9349a) |\n| SHA-256 | `ca5121e1c05c1296e11cb68b8bf393494e3bccd3187f642e7c82bd4784fe0296` |",
+          "manifest": {
+            "manifest_version": 2,
+            "plugin_type": "chat",
+            "id": "ilworkcn.maiweave",
+            "name": "MaiWeave · 麦织｜生活与情感引擎",
+            "version": "0.13.11",
+            "description": "让麦麦有自己的生活，也让你成为她生活的一部分。她会上班、上课、赚钱、交房租、买菜做饭，也会读书、出门散心，偶尔发张自拍，跟你分享今天遇到的趣事。她有自己的情绪和牵挂，会因为工作不顺而委屈，因为你的安慰而开心，记得彼此的约定、说过的话和一起玩过的梗。你们的每一次相处，都会慢慢影响她的生活和对你的感情。",
+            "author": {
+              "name": "ilworkcn",
+              "url": "https://github.com/ilworkcn"
+            },
+            "license": "GPL-3.0-only",
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "lunar_python",
+                "version_spec": ">=1.4.8"
+              },
+              {
+                "type": "python_package",
+                "name": "tzdata",
+                "version_spec": ">=2024.1"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0"
+              }
+            ],
+            "capabilities": [
+              "llm.generate",
+              "database.get",
+              "config.get",
+              "send.text",
+              "maisaka.proactive.trigger",
+              "web.search",
+              "web.fetch",
+              "chat.open_session",
+              "person.get_value",
+              "chat.get_all_streams",
+              "chat.get_avatar",
+              "message.get_by_time_in_chat",
+              "person.get_id",
+              "llm.get_available_models",
+              "maisaka.reply.generate",
+              "api.call",
+              "send.image"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "urls": {
+              "repository": "https://github.com/ilworkcn/MaiWeave"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            }
+          }
+        },
+        {
           "version": "0.13.10",
           "tag": "v0.13.10",
           "commit": "fa1b01bed5b7153b4b7337ddb35523688f813df7",
