@@ -91210,6 +91210,73 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.fucarlosm.private-deep-engrave",
+      "manifest_id": "github.fucarlosm.private-deep-engrave",
+      "repositoryUrl": "https://github.com/Fucarlosm/private-deep-engrave",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.6",
+          "tag": "v0.1.6",
+          "commit": "9666bc2e6268ee690881d745b71e9edaaf65940b",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-10T18:37:32Z",
+          "release_url": "https://github.com/Fucarlosm/private-deep-engrave/releases/tag/v0.1.6",
+          "release_notes": "### 安全修复\n\n- **0.x 兼容模式下的跨用户记忆访问**：`legacy_shim.py` 的三个工具\n  （`lookup` / `pin` / `forget`）统一通过 `_any_recaller()` 取「首个白名单作用域」，\n  且未使用宿主注入的 `chat_stream` 校验调用者。当 `scope.allow_users` 配置多个\n  私聊时，任何会话都能读取、修改或删除其他私聊的记忆。\n\n  修复方式：\n  - 新增 `_resolve_stream_scope(chat_stream)`，从 0.x `ChatStream` 的\n    `platform` / `user_info.user_id` / `group_info` 取得可信身份，命中白名单私聊才放行；\n  - 群聊、非白名单、缺字段、`chat_stream` 为 None 一律拒绝并返回明确原因；\n  - **彻底移除** `_any_recaller()` 与所有 `next(iter(self._stores.values()))`\n    回退逻辑，删除操作只作用于当前会话自己的库；\n  - `engrave_forget` 同步增加永久记忆保护，与 1.x 行为一致。\n\n### 验证\n\n- 0.x 隔离用例 18 项全过：身份解析（白名单 A/B、非白名单、群聊、None）、\n  查询隔离（A 只见 A、B 只见 B）、pin/forget 隔离（互不影响、拒绝越权）、\n  回退逻辑已移除。",
+          "manifest": {
+            "manifest_version": 2,
+            "version": "0.1.6",
+            "name": "私聊深度刻印",
+            "description": "只对白名单私聊生效：从 MaiBot 既有摘要中提炼可陈述事实，刻印为不随衰减丢失的精确记忆，并以独立向量模型加速召回。不学习任何人设与说话方式。",
+            "author": {
+              "name": "Fucarlosm",
+              "url": "https://github.com/Fucarlosm"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/Fucarlosm/private-deep-engrave",
+              "homepage": "https://github.com/Fucarlosm/private-deep-engrave",
+              "documentation": "https://github.com/Fucarlosm/private-deep-engrave/blob/main/README.md",
+              "issues": "https://github.com/Fucarlosm/private-deep-engrave/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "bookmark",
+                "background": "#1C272C"
+              }
+            },
+            "capabilities": [
+              "chat.get_private_streams",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "locales_path": "_locales",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "id": "github.fucarlosm.private-deep-engrave",
+            "plugin_type": "data"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
