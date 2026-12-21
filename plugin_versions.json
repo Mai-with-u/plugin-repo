@@ -90914,6 +90914,90 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "com.turtlesoup.reaction",
+      "manifest_id": "com.turtlesoup.reaction",
+      "repositoryUrl": "https://github.com/Cplay00/Maibot-TurtleSoup-Reaction",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "tag": "v0.1.0",
+          "commit": "a35a010882871ec25292c431d2aa4225c0746e17",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-17T22:08:25Z",
+          "release_url": "https://github.com/Cplay00/Maibot-TurtleSoup-Reaction/releases/tag/v0.1.0",
+          "release_notes": "海龟汤 Reaction 首次公开发布，适用于 MaiBot 1.4.x 和支持群消息表情回应的 QQ 适配器。\n\n- 群友 @ 机器人提问，机器人在原消息贴表情作答，发现新线索时叠加 ⭐。\n- 支持分群进度、剧情题和选择题、提示与指引，管理员可选开启现场出题和验题。\n- 在 WebUI 管理题库、主持文案、判定服务和对局日志。默认使用 MaiBot 模型，可另选 Jev。\n- 默认关闭玩家消息原文采集。近期问答只保留在内存，判定会把提问和题目信息发送给所选模型服务。\n\n下载下方 Source code，解压到插件目录下的 `com_turtlesoup_reaction/`。首次加载由宿主生成配置。题库初始为空，可按 [快速上手](https://github.com/Cplay00/Maibot-TurtleSoup-Reaction/blob/v0.1.0/README.md) 导入示例题册，再到群内发送 `%开汤 1-1`。\n\n插件 ID 为 `com.turtlesoup.reaction`，采用 GPL-3.0-or-later 许可。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "com.turtlesoup.reaction",
+            "version": "0.1.0",
+            "name": "海龟汤 Reaction",
+            "description": "在 QQ 群主持海龟汤。玩家 @ 机器人提问，机器人在原消息贴表情作答并记录线索。支持分群进度、题库和主持文案管理，可用 MaiBot 模型或 Jev 判定。",
+            "author": {
+              "name": "Cplay00",
+              "url": "https://github.com/Cplay00"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/Cplay00/Maibot-TurtleSoup-Reaction",
+              "issues": "https://github.com/Cplay00/Maibot-TurtleSoup-Reaction/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.98.99"
+            },
+            "plugin_type": "game",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "llm.generate",
+              "chat.get_stream_by_group_id",
+              "api.call",
+              "api.list",
+              "personality.list",
+              "personality.get_current"
+            ],
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27"
+              },
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3"
+              },
+              {
+                "type": "python_package",
+                "name": "pydantic",
+                "version_spec": ">=2.0,<3"
+              }
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
