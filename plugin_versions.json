@@ -92254,6 +92254,70 @@
               "default_locale": "zh-CN"
             }
           }
+        },
+        {
+          "version": "0.2.1",
+          "tag": "v0.2.1",
+          "commit": "e92a1001997d572da6985c12e899bc68fa28b8da",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-14T09:23:31Z",
+          "release_url": "https://github.com/neal240/chacha-fflogs/releases/tag/v0.2.1",
+          "release_notes": "修复锐评只发战绩卡，以及规划器漏传参数时无法确认请求的问题。\n\n- 使用 `/logs 锐评一下 角色名 服务器` 时，麦麦生成评价后将文字与战绩卡合并发送。关闭发图后只发文字。\n- 生成中保存字数和提示词不会再中断锐评。撤销该会话权限后会停止发送。\n- 直接说「锐评一下 角色名 服务器」时，如果规划器漏传消息编号，插件只在当前会话有唯一明确请求时补全。\n- 普通查分和绑定仍与麦麦上下文隔离。\n\n请备份配置和绑定，下载下方 **chacha-fflogs-0.2.1.zip**。详见 [使用说明](https://github.com/neal240/chacha-fflogs#让麦麦锐评战绩)。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "com.neal240.fflogs",
+            "version": "0.2.1",
+            "name": "插插你的罗格斯",
+            "description": "在 QQ 群或私聊查询 FF14 国服零式与历代绝本的 FF Logs 最高分，支持角色绑定、战绩卡和麦麦锐评。",
+            "author": {
+              "name": "Neal240",
+              "url": "https://github.com/neal240"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/neal240/chacha-fflogs",
+              "documentation": "https://github.com/neal240/chacha-fflogs/blob/main/README.md",
+              "issues": "https://github.com/neal240/chacha-fflogs/issues"
+            },
+            "plugin_type": "tool",
+            "host_application": {
+              "min_version": "1.4.11",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "plugin",
+                "id": "maibot-team.snowluma-adapter",
+                "version_spec": ">=1.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.14.3"
+              }
+            ],
+            "capabilities": [
+              "api.call",
+              "chat.open_session",
+              "maisaka.context.append",
+              "maisaka.reply.generate",
+              "send.hybrid",
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
         }
       ],
       "ignored_tags": [],
