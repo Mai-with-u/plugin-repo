@@ -91066,6 +91066,69 @@
           "error": "发布版本改变了插件 ID"
         }
       ]
+    },
+    {
+      "id": "maibot-deepseek-tts",
+      "manifest_id": "maibot-deepseek-tts",
+      "repositoryUrl": "https://github.com/ShuangziG/maibot-deepseek-tts",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "2f85c1ab7e024c81174336b861478bca7a05da11",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-17T11:55:40Z",
+          "release_url": "https://github.com/ShuangziG/maibot-deepseek-tts/releases/tag/v1.0.0",
+          "release_notes": "# DeepSeek TTS v1.0.0\r\n\r\n> 把想说的话，变成一条真正发到聊天里的语音。\r\n\r\n这是 **DeepSeek TTS** 的第一个正式版本：基于 DeepSeek 官方 API 的 MaiBot 语音合成插件，支持男女两种音色，按提交字符计费。\r\n\r\n## 这一版有什么\r\n\r\n- **女声 `stella` / 男声 `tide`**：在配置里选择默认音色，响应经插件封装为 WAV 后以 MaiBot 语音消息发送。\r\n- **两种触发方式**：模型按对话需要调用 `deepseek_tts_speak` 工具；也可以用 `/dtts 要朗读的文字` 手动点播，语音回到发起请求的会话。\r\n- **输入 API Key 即接入**：直接请求 DeepSeek 官方 `POST /v1/tools/tts`，无需 DSH 登录、额外 TTS 服务或第三方 Python 运行时依赖。\r\n- **明确的计费边界**：每次提交最多 5000 字符；请求不自动重试、不跟随重定向，不通过静默重发制造额外账单。\r\n- **密钥留在本机**：`config.toml` 与缓存已加入 `.gitignore`；工具结果、日志和错误信息经过脱敏，错误仅返回简短中文提示。\r\n- **自带图标与完整说明**：蓝鲸叠加斜置麦克风，透明背景 SVG；README 包含安装、配置、协议、错误处理及验证范围。\r\n\r\n## 安装与启用\r\n\r\n1. 下载本页附件 `maibot-deepseek-tts-v1.0.0.zip`，解压到 MaiBot 实际运行实例的 `plugins` 目录，得到 `plugins/maibot-deepseek-tts/`。\r\n2. 在插件目录将 `config.toml.example` 复制为 `config.toml`，填入可调用该语音端点的 DeepSeek API Key。\r\n\r\n3. 让宿主加载插件，然后在聊天里试试 `/dtts 你好，很高兴认识你。`，或直接请麦麦用语音回复。\r\n\r\n完整介绍、费用说明和常见错误见仓库 [README](https://github.com/ShuangziG/maibot-deepseek-tts/blob/v1.0.0/README.md)。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-deepseek-tts",
+            "name": "DeepSeek TTS",
+            "version": "1.0.0",
+            "description": "基于DeepSeek官方API的TTS插件，支持男女两种音色，按字符计费。",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.7.1",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.custom",
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-deepseek-tts"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.svg",
+                "fallback": "mic"
+              }
+            }
+          }
+        }
+      ],
+      "ignored_tags": [
+        "v1.0,1"
+      ],
+      "rejected_releases": []
     }
   ]
 }
