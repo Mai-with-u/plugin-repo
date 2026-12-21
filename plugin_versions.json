@@ -16854,6 +16854,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.2.2",
+          "tag": "v1.2.2",
+          "commit": "5a379af1ed4cc15f8ebc4a1508cdd0fcb269ac4a",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T03:09:06Z",
+          "release_url": "https://github.com/pan-ice/plugins-uumessage/releases/tag/v1.2.2",
+          "release_notes": "**兼容范围**　MaiBot 1.4.9–1.5.99，插件 SDK 2.20.0–2.99.99。SDK 还需满足所用 MaiBot 主程序的要求。使用 MaiBot 1.4.0–1.4.8 的用户请先升级主程序或继续使用群友语录 1.2.1。\n\n### WebUI 语录库\n\n- 新增投稿人筛选。输入昵称关键词或完整 QQ 号，也可直接点击列表中的投稿人。可与群聊和语录编号组合筛选。\n- 编号默认从小到大排列，可切换为从大到小。修复多位数编号按文本排序导致的跨页错序。\n\n### 投稿与配置\n\n- `/投稿` 通过 MaiBot 1.4.9 引入的 `image.get_by_hash` 读取原图，核对 SHA-256 后保存。移除从被回复消息直接读取内嵌图片的旧逻辑。\n- 每群语录数量上限 `max_quotes_per_group` 至少为 1，默认仍为 500，避免将容量设为 0 后清空语录。\n\n### 安装与升级\n\n首次安装请将附件 `group-quotes-v1.2.2.zip` 解压到 MaiBot 的 `plugins` 目录。升级时将包内 `group-quotes` 文件夹的内容覆盖到原插件目录，保留本地配置和数据。重载插件或重启 MaiBot 后刷新 WebUI，已有语录和编号保持不变。\n\n[查看完整变更](https://github.com/pan-ice/plugins-uumessage/compare/v1.2.1...v1.2.2)",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.pan-ice.plugins-uumessage",
+            "version": "1.2.2",
+            "name": "群友语录",
+            "description": "群聊图片语录，支持固定编号、随机查看和按编号删除，以及在 MaiBot WebUI 中跨群查阅和管理。",
+            "author": {
+              "name": "pan-ice",
+              "url": "https://github.com/pan-ice"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/pan-ice/plugins-uumessage",
+              "homepage": "https://github.com/pan-ice/plugins-uumessage",
+              "documentation": "https://github.com/pan-ice/plugins-uumessage/blob/main/README.md",
+              "issues": "https://github.com/pan-ice/plugins-uumessage/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_group_streams",
+              "message.get_by_id",
+              "image.get_by_hash",
+              "config.get",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.2.1",
           "tag": "v1.2.1",
           "commit": "b2b768ae7aa18ab0bf73b598e68b1c918d18ea2e",
