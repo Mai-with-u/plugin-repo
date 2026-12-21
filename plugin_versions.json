@@ -29691,6 +29691,50 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.24.5",
+          "tag": "v2.24.5",
+          "commit": "e1319cd7d2339b73063573b955cd5eeaf1b1549c",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T13:17:29Z",
+          "release_url": "https://github.com/orge-8/cv_lyric_context/releases/tag/v2.24.5",
+          "release_notes": "## cv_lyric_context v2.24.5\n\n本轮主要变更（2.24.0 → 2.24.5，完整记录见仓库 CHANGELOG.md）：\n\n- **2.24.0** 抓取链路重建：批量探测（50 首/批）+ revid 增量 + 上游退化保护 + 负缓存 + 可选后台自动探测。\n- **2.24.1** 被拦到人机验证页（418/567）时切回自报身份 UA；修正误导文案。\n- **2.24.2** WebUI 页面触发同步也跑自动标注；看板「待标注」改为真实 COUNT（不再被 200 截断）。\n- **2.24.3** 后台自动探测入库后也重建识别词库并自动标注。\n- **2.24.4** 默认更保守：`probe_interval_hours` 默认 24→72；`anubis_mode` 默认 auto→passive（并修 passive 首请求误解题）。\n- **2.24.5** `probe_interval_hours` 默认 72→168（7 天，字段上限 168 不变）；`host_application.max_version` 放宽到 `1.5.99`。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "org.mai-mai.cv-lyric-context",
+            "version": "2.24.5",
+            "name": "中V歌词识别 · 歌曲库",
+            "description": "入站消息命中中文 VOCALOID 歌词时，向规划器与回复器两条 LLM 链路注入歌曲名/歌手/P主，让 bot 接住歌词话题。内置 3412 首中V词库，可投喂 .txt/.lrc 扩充或从 VCPedia 同步 4000+ 首；「/歌词」命令或聊天直接查询，LLM 可按对话氛围推荐歌曲。可选点歌联动：提示规划器调用 music-request 把识别出的歌发到当前会话。同步/补歌词等重任务默认关闭，需先配 crawler.sync_admin_ids。",
+            "author": {
+              "name": "orge-8",
+              "url": "https://github.com/orge-8"
+            },
+            "urls": {
+              "repository": "https://github.com/orge-8/cv_lyric_context",
+              "homepage": "https://github.com/orge-8/cv_lyric_context",
+              "issues": "https://github.com/orge-8/cv_lyric_context/issues"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.1.0",
+              "max_version": "2.23.99"
+            },
+            "capabilities": [
+              "send.text",
+              "llm.generate",
+              "custom_pages",
+              "api.list"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        },
+        {
           "version": "2.23.1",
           "tag": "v2.23.1",
           "commit": "b1e4d520d150cd8508f262040f3d8cae74d96b95",
