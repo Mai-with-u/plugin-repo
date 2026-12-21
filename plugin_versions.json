@@ -67959,6 +67959,54 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.4.0",
+          "tag": "v1.4.0",
+          "commit": "6df02e61af1300d8c503263a6060e54474efd715",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T15:39:32Z",
+          "release_url": "https://github.com/Zerlight/maibot-reply-integrity/releases/tag/v1.4.0",
+          "release_notes": "## Reply Integrity 1.4.0\n\n等待回执和工具目录不再占用回复器的事实窗口。比如一次网页搜索之后又执行了多次等待，回复器仍能拿到搜索结果和原始链接，前提是它们还在 Planner 当前可见的上下文中。\n\n- 先跳过 `reply`、`wait` 和 `tool_search`，再应用 `max_results`。保留 `web_search`、`query_memory` 和 `read_tool_result` 等实际结果及其状态。无需更改 Planner 的工具历史。\n- 支持 MaiBot 1.4.4 引入的 `chat_anlyze` 和 1.5.0 的 `reply_intent`，保留旧版 `reply_reference`。已有开关与结果上限保持不变。\n- 支持 MaiBot 1.2.0–1.5.0、SDK 2.7.1–2.24.0。仍需遵守宿主自身的 SDK 依赖。没有新增权限或模型调用。\n\n验证覆盖 MaiBot 1.5.0 / SDK 2.24.0 的宿主提示词构建、16 个旧 SDK 版本的单元测试及 26 个旧版宿主的常规文本提示词构建函数。未逐一验证所有宿主与 SDK 组合。\n\n## English\n\nWait receipts and tool catalogs no longer displace search results from the Replier's limited context window. The plugin can retain only results still visible to the Planner.\n\n- Skip `reply`, `wait`, and `tool_search` before applying `max_results`. Keep actual results and their status, including web searches, memory queries, and retrieved source text. The Planner's history stays intact.\n- Support `chat_anlyze` introduced in MaiBot 1.4.4 and `reply_intent` in 1.5.0, alongside the earlier `reply_reference`. Existing switches and limits are preserved.\n- Supports MaiBot 1.2.0–1.5.0 and SDK 2.7.1–2.24.0, subject to the host's own SDK requirements. No additional permissions or model calls.\n\nChecks covered prompt construction on MaiBot 1.5.0 with SDK 2.24.0, unit tests across 16 earlier SDK versions, and text prompt builders from 26 earlier host releases. Individual host and SDK combinations may vary.\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.zerlight.reply-integrity",
+            "version": "1.4.0",
+            "name": "Reply Integrity",
+            "description": "保留 Planner 事实、隔离草稿文风，让回复器按聊天语气表达。",
+            "author": {
+              "name": "Zerlight",
+              "url": "https://github.com/Zerlight"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Zerlight/maibot-reply-integrity"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.5.0"
+            },
+            "sdk": {
+              "min_version": "2.7.1",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [],
+            "capabilities": [],
+            "plugin_type": "chat",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/logo.svg"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.3.2",
           "tag": "v1.3.2",
           "commit": "dcc2f8aed5726cbdd989a743bba544c0845505e7",
