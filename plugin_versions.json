@@ -21542,6 +21542,62 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.2.1",
+          "tag": "v2.2.1",
+          "commit": "915f614676de7ccd4cea80962c3e732fc2704a6c",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T03:16:59Z",
+          "release_url": "https://github.com/octmicy/vw50_sponsor/releases/tag/v2.2.1",
+          "release_notes": "## v2.2.1 — 适配 MaiBot 1.5.0 / SDK 2.24.0\n\n### 适配\n\n- **`host_application.max_version`：`1.3.99` → `1.5.99`**\n  - 原声明在 MaiBot 1.5.0 下会被 `ManifestValidator` 判定为 `Host 版本不兼容`（次版本高出 2 档，超出 1 档兼容窗口）并**阻止插件加载**。\n  - 已在 MaiBot 1.5.0 上完成验证，按官方要求把上限写成实测次版本的 `.99`。\n- **`sdk.max_version`：`2.99.99` → `2.24.99`**\n  - 按官方文档「写成实际测试过的版本号 + `.99`」收敛，不再声明无实际版本对应的 `2.99.99`。\n  - `sdk.min_version` 保持 `2.5.0` 不变。\n\n### 兼容性核对结论\n\n在 MaiBot **1.5.0** + Plugin SDK **2.24.0** 上逐项核对，业务代码**无需改动**：\n\n- `maisaka.planner.before_request`：仍提供 `items` / `item_schema_version` / `session_id` 等 7 项，与 1.2.0+ 的 Item-first 契约一致\n- `maisaka.replyer.before_request`：仍提供 `extra_prompt`，赞助感谢注入路径不变\n- `send_service.after_send`：仍提供 `message` / `sent` 等，文案检测与感谢清理逻辑不变\n- Context Item 快照协议仍为 `CONTEXT_ITEM_SCHEMA_VERSION = 1`，插件构造的 SystemMessageItem 可通过主程序真实 `deserialize_context_item_snapshot` + `validate_context_items`\n- 工具上下文仍带 `user_id`（`query_sponsor_amount` 的「仅本人可查」依赖此项）\n- 命令上下文仍带 `matched_groups` / `stream_id` / `group_id` / `user_id`\n- `ctx.send.text/image/hybrid`、`ctx.maisaka.proactive.trigger`、`ctx.chat.get_stream_by_group_id`、`ctx.paths.data_dir` 签名未变\n\n### 验证\n\n- 自测脚本 `vw50_sponsor_v210_probe.py` 在 MaiBot 1.5.0 运行环境（SDK 2.24.0）下全部通过，0 失败\n- 真实主程序 Contract 校验（Hook 返回值 + Context Item 反序列化/校验）全部通过\n- `ManifestValidator`：Host 1.5.0 / SDK 2.24.0 → 通过，无 error / warning；Host 1.3.8、1.4.5 亦通过\n\n### 升级提示\n\n直接更新插件并重载即可。若你使用的是 1.5.0，**必须先更新到本版本**，否则旧 manifest 会导致插件无法加载。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "com.octmicy.vw50",
+            "name": "麦麦vw50",
+            "version": "2.2.1",
+            "description": "肯德基疯狂星期四「V我50」梗：每周四 11:00 后自动让麦麦生成 V我50 文案并附上收款码；未发送则每 30 分钟提醒一次直至发送；提供 send_payment_code 工具供群友主动索要收款码；支持管理员用 /vw50 金额 @成员 录入赞助并让麦麦公开感谢。目标群只需填 QQ 群号。",
+            "author": {
+              "name": "octmicy",
+              "url": "https://github.com/octmicy/vw50_sponsor"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/octmicy/vw50_sponsor"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.5.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "vw50.png",
+                "fallback": "package"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.hybrid",
+              "maisaka.proactive.trigger",
+              "chat.get_stream_by_group_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.2.0",
           "tag": "v2.2.0",
           "commit": "aa325c98931da1557edb370be4e0d148c68e4144",
