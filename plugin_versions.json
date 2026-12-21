@@ -91498,6 +91498,111 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "lily.parser",
+      "manifest_id": "lily.parser",
+      "repositoryUrl": "https://github.com/xiaoxi2760/maibot-lily-parser",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.4.2",
+          "tag": "v1.4.2",
+          "commit": "bd412b663506234bcbe55a4adb9765b3b4d2b590",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-09T17:53:04Z",
+          "release_url": "https://github.com/xiaoxi2760/maibot-lily-parser/releases/tag/v1.4.2",
+          "release_notes": "# 希望解析器（Lily Parser）v1.4.2\n\n一个 MaiBot 链接分享自动解析插件（`lily.parser`）。在群聊或私聊里发送分享链接、口令、QQ JSON 卡片或小程序卡片，机器人会生成内容卡片并按需发送其中的视频、图集或音频。\n\n## 主要功能\n\n- **16 平台自动解析**：支持 B站、抖音、快手、微博、小红书、X（Twitter）、YouTube、NGA、AcFun、GitHub、Pixiv、Steam、小黑盒、酷安、网易云音乐、QQ音乐，以及自定义解析脚本扩展。\n- **卡片与富媒体输出**：支持精简文本、高清渲染卡片（4 种布局与深浅配色）与原始媒体独立开关；OneBot 下支持多图合并转发，支持超出 12 MB RPC 上限后经 NapCat / LLBot 直传大文件。\n- **搜歌与点歌**：发送 `点歌 <歌名>` 生成带专辑封面的选歌卡，回复 `听1` 听歌；支持开启 AI 搜歌工具 `@Tool(\"search_music\")`。\n- **交互与分群控制**：支持引用消息回复 `解析` / `原图` / `链接`、先确认再下载、同群去重、`/lily_group` 分群独立覆写、群内仅 `@` 触发、NapCat 表情状态回应与上下文摘要注入。\n- **自带网页后台**：支持在线调参、扫码/Cookie 登录、缓存下载、解析诊断与外观预览，另可在「配置 → 自设 WebUI」按需安装外部主题包。\n\n## 安装要求\n\n- MaiBot `1.4.4 ~ 1.4.99`（`maibot-plugin-sdk >= 2.23.0`）\n- 可通过 MaiBot 插件市场安装，或下载下方 `lily.parser-v1.4.2.zip` 解压至 `plugins/lily.parser/`（完整使用说明见 [README](https://github.com/xiaoxi2760/maibot-lily-parser#readme)）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "lily.parser",
+            "version": "1.4.2",
+            "name": "希望解析器",
+            "description": "链接分享自动解析（Lily Parser）：支持 B站/抖音/快手/微博/小红书/X/YouTube/NGA/AcFun/GitHub/Pixiv/Steam/小黑盒/酷安/网易云/QQ音乐 16 平台，卡片渲染 + 富媒体发送 + 确认下载 + 点歌 + 分群配置与聊天交互",
+            "author": {
+              "name": "xiaoxi2760",
+              "url": "https://github.com/xiaoxi2760"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/xiaoxi2760/maibot-lily-parser",
+              "homepage": "https://github.com/xiaoxi2760/maibot-lily-parser#readme",
+              "documentation": "https://github.com/xiaoxi2760/maibot-lily-parser/blob/main/README.md",
+              "issues": "https://github.com/xiaoxi2760/maibot-lily-parser/issues"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "link"
+              }
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "msgspec",
+                "version_spec": ">=0.18"
+              },
+              {
+                "type": "python_package",
+                "name": "aiofiles",
+                "version_spec": ">=24.1"
+              },
+              {
+                "type": "python_package",
+                "name": "beautifulsoup4",
+                "version_spec": ">=4.12"
+              },
+              {
+                "type": "python_package",
+                "name": "pycryptodome",
+                "version_spec": ">=3.20"
+              },
+              {
+                "type": "python_package",
+                "name": "curl-cffi",
+                "version_spec": ">=0.7"
+              },
+              {
+                "type": "python_package",
+                "name": "yt-dlp",
+                "version_spec": ">=2025.11.12"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.hybrid",
+              "send.custom",
+              "send.forward",
+              "api.call",
+              "message.get_by_id",
+              "maisaka.context.append",
+              "custom_pages"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
