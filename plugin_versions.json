@@ -92933,6 +92933,86 @@
               ]
             }
           }
+        },
+        {
+          "version": "1.3.3",
+          "tag": "v1.3.3",
+          "commit": "92c7bbd445b60fca87945b64629aa9f8aaa5b29d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-07T16:07:17Z",
+          "release_url": "https://github.com/CharQin/maibot_plugin_proactive_chat/releases/tag/v1.3.3",
+          "release_notes": "## 主动消息 MaiBot 移植版 1.3.3\n\n- 全部配置项改为中文键名，取消字段备注，补齐上下文、调度、免打扰和语音合成说明。\n- 私聊与群聊支持“全选聊天”，新发现的聊天流会自动纳入。\n- 私聊主动消息提示词使用更大的多行编辑框。\n- 自动触发等待时间放宽至 14 天，已配置 600 分钟不会再触发校验错误。\n- 私聊和群聊随机主动消息间隔最长支持 30 天，可用 1440～2880 分钟表示约 1～2 天一次。\n- 启动后自动重扫聊天流，解决 MaiBot 适配器晚注册时没有调度任务的问题。\n- 保留私聊、群聊、自动触发、上下文、人格模板、免打扰、未回复上限、分段发送、TTS、通知中心、匿名遥测和中文管理端。\n\n**Full Changelog**: https://github.com/CharQin/maibot_plugin_proactive_chat/commits/v1.3.3",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.maibot-proactive-chat",
+            "version": "1.3.3",
+            "name": "主动消息",
+            "description": "把 AstrBot 主动消息插件移植到 MaiBot：支持私聊随机主动消息、群聊沉默破冰、自动触发、人格与模板、上下文、免打扰、未回复上限、分段发送、外部 TTS、通知中心、匿名遥测和独立中文管理端。",
+            "author": {
+              "name": "CharQin",
+              "url": "https://github.com/CharQin"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/CharQin/maibot_plugin_proactive_chat",
+              "homepage": "https://github.com/CharQin/maibot_plugin_proactive_chat",
+              "documentation": "https://github.com/CharQin/maibot_plugin_proactive_chat/blob/main/README.md",
+              "issues": "https://github.com/CharQin/maibot_plugin_proactive_chat/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "puzzle"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.14.3,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "pydantic",
+                "version_spec": ">=2.11.7,<3"
+              },
+              {
+                "type": "python_package",
+                "name": "tzdata",
+                "version_spec": ">=2024.1"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.custom",
+              "message.get_recent",
+              "llm.generate",
+              "personality.get_current",
+              "personality.list",
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "chat.get_private_streams",
+              "chat.open_session",
+              "component.reload_plugin"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
         }
       ],
       "ignored_tags": [],
