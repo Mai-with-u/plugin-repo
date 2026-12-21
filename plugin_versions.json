@@ -52001,6 +52001,89 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.9.3",
+          "tag": "v0.9.3",
+          "commit": "cf33dc14660f114ca45de52549e420ef08bcddb9",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-20T09:38:07Z",
+          "release_url": "https://github.com/namchengwuqiu/bilibili_autopilot/releases/tag/v0.9.3",
+          "release_notes": "- **保护满 6 小时后可试发一条**　如果旧评论仍未通过展示复查，插件会在活动时段内选一条符合条件的新评论试发。试发计入每日额度，仍须满足发送间隔、去重和正文审核要求。没有合适内容时会继续等待。\n- **按新评论的展示结果恢复**　试发后停止复查旧评论。约 10 分钟和 40 分钟后各核对一次，两次都通过才恢复自动发布。任一次异常或无法判断，都会从第二次核对起再等 6 小时。访客在最新评论首页可见，或评论已超出首页时间范围且访客能按编号查到，均算通过。\n- **管理页与重启恢复**　管理页显示「待试发一条」「试发待核对」和下次核对时间。插件重启后保留试发记录与核对进度，发送结果未知时仍需手动核对。\n\n**升级提醒**　配置格式仍为 `0.3.0`，请保留配置、登录凭据和状态库。已开启自动发布与展示跟踪的账号沿用原保护时间。升级时若已满 6 小时，下次符合条件时可能直接发布真实评论，并按现有设置触发群分享。希望暂缓发布时，请在升级前手动暂停插件。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.bilibili-autopilot",
+            "name": "B站自主浏览与评论",
+            "version": "0.9.3",
+            "description": "自主决定何时浏览 B 站和发表评论，检查别人对麦麦评论的回复并决定是否接话，支持预览、管理页、限额和持久化去重。",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/bilibili_autopilot",
+              "homepage": "https://github.com/namchengwuqiu/bilibili_autopilot",
+              "documentation": "https://github.com/namchengwuqiu/bilibili_autopilot#readme",
+              "issues": "https://github.com/namchengwuqiu/bilibili_autopilot/issues"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.10",
+              "max_version": "1.4.11"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": "==17.4.2"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=8,<9"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10"
+              }
+            ],
+            "capabilities": [
+              "llm.generate",
+              "config.get",
+              "send.text",
+              "send.image",
+              "send.custom",
+              "maisaka.context.append",
+              "api.call",
+              "chat.get_group_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "integration",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "play",
+                "background": "#E7F9FF"
+              }
+            }
+          }
+        },
+        {
           "version": "0.9.2",
           "tag": "v0.9.2",
           "commit": "40d2b45d68ac47b20e1ffd7d522ae4c470d18f2d",
