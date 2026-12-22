@@ -92292,6 +92292,84 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.2.1",
+          "tag": "v0.2.1",
+          "commit": "7d61662e1dbd2f298bdec5f03068b02a59eb8969",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-22T17:15:42Z",
+          "release_url": "https://github.com/Cplay00/Maibot-TurtleSoup-Reaction/releases/tag/v0.2.1",
+          "release_notes": "**升级提示**　使用 MaiBot 宿主模型的用户无需调整设置。Jev 现在默认直连。如果之前依赖 `HTTPS_PROXY` 或 `ALL_PROXY`，请在「海龟汤管理 → API 设置 → 出站代理」填写完整代理地址。输入 `direct` 可清除已保存的代理，留空会保留原设置。\n\n### 修复\n\n- Jev 通过 HTTPX 的 `AsyncHTTPTransport` 选择直连或显式代理，避免无效的系统代理导致客户端初始化失败。保留 TLS 证书校验及环境 CA 设置。\n- 保存 Jev 设置时检查缺失的代理主机名、主机名空格及越界端口。无效输入不会覆盖原配置。继续兼容认证信息中含空格的 HTTP 和 SOCKS5 代理。\n\n### 兼容与安装\n\n- 适用 MaiBot `1.5.0–1.5.99`、Plugin SDK `2.24.0–2.98.99`。配置版本沿用 `0.2.0`，无需迁移题库或对局数据。\n- 在 HTTPX `0.27.0`、`0.27.1`、`0.27.2`、`0.28.0`、`0.28.1` 下验证了客户端和代理配置。SOCKS5 需要 `httpx[socks]`。\n- 手动安装可将 `TurtleSoup-Reaction-v0.2.1.zip` 解压到 MaiBot 插件目录。已有安装请先备份配置和运行数据。\n\n[查看 v0.2.0 至 v0.2.1 的完整变更](https://github.com/Cplay00/Maibot-TurtleSoup-Reaction/compare/v0.2.0...v0.2.1)\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "com.turtlesoup.reaction",
+            "version": "0.2.1",
+            "name": "海龟汤 Reaction",
+            "description": "在 QQ 群主持海龟汤：群友 @ 机器人提问，机器人在原消息上贴表情答复，并自动追踪线索和通关进度，不刷屏也不剧透。自带 WebUI 后台，支持多群独立对局、题库与主持人设管理、AI 辅助制题及真随机现场出题；开箱可用 MaiBot 宿主模型，也可接入系统一决策模型（Jev）来加快判定响应、减少误判。",
+            "author": {
+              "name": "Cplay00",
+              "url": "https://github.com/Cplay00"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/Cplay00/Maibot-TurtleSoup-Reaction",
+              "issues": "https://github.com/Cplay00/Maibot-TurtleSoup-Reaction/issues"
+            },
+            "host_application": {
+              "min_version": "1.5.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.98.99"
+            },
+            "plugin_type": "game",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "llm.generate",
+              "llm.get_available_models",
+              "config.get",
+              "chat.open_session",
+              "maisaka.proactive.trigger",
+              "chat.get_stream_by_group_id",
+              "api.call",
+              "api.list",
+              "personality.list",
+              "personality.get_current"
+            ],
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27"
+              },
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3"
+              },
+              {
+                "type": "python_package",
+                "name": "pydantic",
+                "version_spec": ">=2.0,<3"
+              }
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.1.0",
           "tag": "v0.1.0",
           "commit": "a35a010882871ec25292c431d2aa4225c0746e17",
