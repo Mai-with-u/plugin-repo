@@ -15373,6 +15373,62 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.8",
+          "tag": "v1.5.8",
+          "commit": "892d3cbcab6c9732fba3979f956d4ad59d4979a9",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-22T06:51:48Z",
+          "release_url": "https://github.com/Chi8wah/f1-info-plugin/releases/tag/v1.5.8",
+          "release_notes": "- F1 Meme 将采集时间 A 作为每轮截止时间，提前 120、90、60、30 分钟尝试，按相邻时点间隔裁剪。各账号成功即停，重启后保留进度和已用帖子额度。\n- 时间线临时故障时改查普通时间线，取消同一时间线的连续请求。图片下载仍保留原有重试。\n- `/f1 meme 状态` 显示待发帖数、各账号的尝试进度、最近成功时间和下次尝试时间。\n- 将 MaiBot 兼容上限提高至 `1.5.99`，并验证 MaiBot `1.5.0` 搭配插件 SDK `2.24.0`。\n- 项目作者拥有版权的内容改用 MIT + NO CLAUDE（`MITNC-1.0`）。随附字体适用各自的 SIL Open Font License。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chi8wah.f1-info-plugin",
+            "version": "1.5.8",
+            "name": "F1 资讯插件",
+            "description": "查询 F1 赛历、赛果和新闻，定时采集发送 F1 Meme，并向模型注入可编辑的车手群聊上下文。",
+            "author": {
+              "name": "chi8wah",
+              "url": "https://github.com/Chi8wah"
+            },
+            "license": "LicenseRef-MITNC-1.0",
+            "urls": {
+              "repository": "https://github.com/Chi8wah/f1-info-plugin",
+              "homepage": "https://github.com/Chi8wah/f1-info-plugin",
+              "documentation": "https://github.com/Chi8wah/f1-info-plugin/blob/main/README.md",
+              "issues": "https://github.com/Chi8wah/f1-info-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.12",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "chat.get_stream_by_group_id",
+              "render.html2png",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "./poleposition.png"
+              }
+            }
+          }
+        },
+        {
           "version": "1.5.7",
           "tag": "v1.5.7",
           "commit": "3581e7b40653261f99535b892defc526cb16c459",
