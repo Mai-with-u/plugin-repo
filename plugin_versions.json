@@ -28934,6 +28934,65 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.6.2",
+          "tag": "v1.6.2",
+          "commit": "1a63e836367b82ad3da96922a5c3ee89376731b6",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T10:48:40Z",
+          "release_url": "https://github.com/ggsfly/stellasora-plugin/releases/tag/v1.6.2",
+          "release_notes": "## 主要更新\n\n- **攻略源探查（GameKee）**：队伍码支持 104 位新格式并与 36 位格式并存，修复风属性页整批解析失败导致 `/st_update` 报“队伍码格式异常”的问题。\n- **资料查询（WHAT）**：编成码识别与清洗规则同步覆盖 36 位与 104 位两种格式；`[what] reply_mode` 默认改为 `planner`，旧配置的 `both` 升级时自动改为 `planner`，仍可手动选择 `both` 或 `direct`。\n- **别名映射**：内置猫猫球译名迁入 `[overrides.aliases]` 默认配置，新增 `圣夜小禾 → 小禾(圣夜)`；查询、后台增量收录与维护脚本共用配置映射。\n- **兼容性**：适配 MaiBot Host `1.5.0` / Plugin SDK `2.24.0`，声明兼容上限提升至 Host `1.5.99`、SDK `2.24.99`。\n\n## 升级提示\n\n- 兼容 MaiBot `1.4.4–1.5.99`、Plugin SDK `2.23.0–2.24.99`。WHAT 默认关闭；首次启用后请由操作员运行 `/st_update` 建库。\n- 配置版本 `1.6.4`：旧配置升级时会自动补齐内置别名，旧 `replyer` 继续迁移为 `both`。\n- 完整变更见 [更新日志](https://github.com/ggsfly/stellasora-plugin/blob/v1.6.2/CHANGELOG.md#162---2026-12-22)。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "version": "1.6.2",
+            "name": "星塔旅人攻略查询",
+            "description": "星塔旅人（Stella Sora）攻略与排行榜插件（QQ 群/私聊）：how 返回一图流攻略原图（GameKee wiki / B站猫猫球，可切换或双源同查，GameKee 附队伍码）；WHAT 资料查询默认关闭，启用后由操作员 /st_update 独立建库，按问题返回带出处的客观文字证据（资料源为 GameKee + xtlrwiki，双源按事实来源标注出处）；当期排行榜覆盖全部服务器（国服/日服/国际服/韩服/台服/全球总榜），提供 /st_bb・/st_fe 命令（可加区服参数）与自然语言工具 stellasora_leaderboard 两个入口，可发图或纯文字；操作员 /st_update 更新数据、/st_status 查看状态。数据源：GameKee + xtlrwiki + B站@铃儿的猫猫球 + ssleaderboard。",
+            "author": {
+              "name": "ggsfly",
+              "url": "https://github.com/ggsfly"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/ggsfly/stellasora-plugin",
+              "documentation": "https://github.com/ggsfly/stellasora-plugin#readme",
+              "issues": "https://github.com/ggsfly/stellasora-plugin/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.webp"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "send.forward",
+              "render.html2png",
+              "chat.get_all_streams",
+              "component.enable",
+              "component.disable",
+              "llm.embed"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "id": "ggsfly.stellasora-plugin"
+          }
+        },
+        {
           "version": "1.6.1",
           "tag": "v1.6.1",
           "commit": "08c67303cab7d338f337ac7c0d5342426c033d1e",
