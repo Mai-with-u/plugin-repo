@@ -38566,6 +38566,68 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.4.3",
+          "tag": "v0.4.3",
+          "commit": "9a40a1521c2d26669ee06c71b138e05edb340c91",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T11:19:31Z",
+          "release_url": "https://github.com/TouristH/Helldivers2DemocracyChooses/releases/tag/v0.4.3",
+          "release_notes": "## 十二月战备更新\n\n配装池从 221 项扩至 **231 项**。新增装备已纳入普通随机配装、离线图卡和实验配装知识库，Excel 与 CSV 标签表同步更新。\n\n- **绝地司机**加入 LAS-22 切变、BE-3 蜂巢和三项快速侦察载具支援。炮手型、炽灼型、补给型均在强化资源槽抽取。\n- **沙漠军团士兵**加入 CE-96 激光枪、CQC-63 晶刃匕、DI-2 破盾器和 BOM-30 石焚器。\n- 补入 **2026 自由日**奖励 AR-23L “解放者”传承。\n\n升级可继续使用现有 `config.toml`。MaiBot 1.4 的旧版默认装备文件会在首次读取时更新。自行维护过实例装备文件的用户，可以按 [README 的升级说明](https://github.com/TouristH/Helldivers2DemocracyChooses/blob/v0.4.3/README.md) 合并十条新记录。升级后用 `/hd status` 查看当前装备数及标签表状态。\n\nSDK 2.7.1、2.21.0、2.22.1 各通过 220 项测试。已用 v0.4.2 的实例数据验证默认副本升级与自定义 CSV 保留。\n\n## 安装包 SHA-256\n\n`9f06fc20ad6d72b5877c8f81091ecc0b715addd3ca7d9e9b931d7804315fd402`\n\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.touristh.helldivers2-democracy-chooses",
+            "version": "0.4.3",
+            "name": "绝地潜兵 2：民主帮你选择",
+            "description": "HELLDIVERS 2（绝地潜兵2）配装插件，支持随机配装、按群启用的实验配装、八格离线图卡、单格重抽、Excel/CSV 配备标签知识库与渲染诊断；兼容 MaiBot 1.4 多实例与命令权限。",
+            "author": {
+              "name": "TouristH",
+              "url": "https://github.com/TouristH"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/TouristH/Helldivers2DemocracyChooses",
+              "homepage": "https://github.com/TouristH/Helldivers2DemocracyChooses",
+              "documentation": "https://github.com/TouristH/Helldivers2DemocracyChooses/blob/main/README.md",
+              "issues": "https://github.com/TouristH/Helldivers2DemocracyChooses/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.7.1",
+              "max_version": "2.22.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "playwright",
+                "version_spec": ">=1.54.0"
+              }
+            ],
+            "plugin_type": "game",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "render.html2png"
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.webp",
+                "fallback": "gamepad-2"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.4.2",
           "tag": "v0.4.2",
           "commit": "3cae72d17eb49c994ce2d6cb64cc34ded81f353f",
