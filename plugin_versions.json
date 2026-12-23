@@ -42807,6 +42807,80 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.8.4",
+          "tag": "v1.8.4",
+          "commit": "49cd10c8aa4c5df3f9b43b9be37b506f6c490444",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T18:14:09Z",
+          "release_url": "https://github.com/NetaJuutilainen/Maibot_plugin_qq_group_daily_analysis/releases/tag/v1.8.4",
+          "release_notes": "- **修复自然语言查报告工具跨群越权隐私风险**：收紧 `group_daily_report_lookup` 权限边界——普通群成员（以及「命令管理员」留空默认状态下的所有用户）仅允许在群聊中查询当前所在群的报告，不再检索其他群聊列表，且私聊查询一律拒绝；仅当显式配置了「命令管理员」名单且调用者命中时，才允许跨群或在私聊中查询白名单内其他群的报告。\n- **补齐白名单校验与宿主上下文兼容**：`group_daily_report_lookup` 查询本群时同样校验群白名单；两项对话工具统一兼容宿主顶层传入 `group_id` / `user_id` 上下文，`group_daily_analysis_trigger` 同步拒绝私聊无群号调用。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-plugin-qq-group-daily-analysis",
+            "version": "1.8.4",
+            "changelog": "CHANGELOG.md",
+            "name": "群聊每日分析",
+            "description": "每天自动生成群聊日报，并支持多天汇总与定时周报：高光话题、神人称号、金句宝藏瓶、聊天质量锐评，13 套主题可选，支持上传 QQ 群相册；还能把单日或多天最热话题画成漫画（需麦麦绘图插件）。",
+            "author": {
+              "name": "NetaJuutilainen",
+              "url": "https://github.com/NetaJuutilainen"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/NetaJuutilainen/Maibot_plugin_qq_group_daily_analysis",
+              "issues": "https://github.com/NetaJuutilainen/Maibot_plugin_qq_group_daily_analysis/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.19",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.23.99"
+            },
+            "plugin_type": "data",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "jinja2",
+                "version_spec": ">=3.1"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              }
+            ],
+            "capabilities": [
+              "send.image",
+              "send.text",
+              "llm.generate",
+              "llm.get_available_models",
+              "database.query",
+              "render.html2png",
+              "message.get_by_time_in_chat",
+              "chat.get_avatar",
+              "webui.claim_upload",
+              "api.call",
+              "api.get",
+              "personality.get_current",
+              "component.enable",
+              "component.disable"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "./assets/icon.svg",
+                "fallback": "newspaper"
+              }
+            }
+          }
+        },
+        {
           "version": "1.8.2",
           "tag": "v1.8.2",
           "commit": "80bfb0c97ef69a60117cc9ec36fe77d7ffe97ceb",
