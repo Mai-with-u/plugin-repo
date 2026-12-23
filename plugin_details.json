@@ -3517,9 +3517,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "davidblackcn.maibot-api-balance-plugin",
-      "version": "1.2.0",
+      "version": "2.0.0",
       "name": "API 余额查询",
-      "description": "一键查询众多API平台账号余额",
+      "description": "管理员私聊查询余额、站点配额与套餐余量。",
       "author": {
         "name": "DavidBlackCN",
         "url": "https://github.com/DavidBlackCN"
@@ -3532,41 +3532,34 @@
         "issues": "https://github.com/DavidBlackCN/maibot-api-balance-plugin/issues"
       },
       "host_application": {
-        "min_version": "1.0.0",
-        "max_version": "2.99.99"
+        "min_version": "1.4.11",
+        "max_version": "1.5.0"
       },
       "sdk": {
-        "min_version": "2.0.0",
-        "max_version": "2.99.99"
+        "min_version": "2.24.0",
+        "max_version": "2.24.0"
       },
       "capabilities": [
         "send.text",
         "send.image",
-        "send.forward",
-        "chat",
-        "chat.get_stream_by_group_id",
-        "render.html2png",
-        "component.reload_plugin"
+        "chat.get_all_streams",
+        "api.call",
+        "render.html2png"
       ],
       "dependencies": [
         {
           "type": "python_package",
-          "name": "tomli",
-          "version_spec": ">=2.0.0"
-        },
-        {
-          "type": "python_package",
-          "name": "tomli_w",
-          "version_spec": ">=1.0.0"
+          "name": "httpx",
+          "version_spec": ">=0.27.0"
         }
       ],
       "i18n": {
         "default_locale": "zh-CN",
-        "locales_path": "_locales",
         "supported_locales": [
           "zh-CN"
         ]
-      }
+      },
+      "plugin_type": "extension"
     }
   },
   {
@@ -11091,7 +11084,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "omsociety.schedule-assistant",
-      "version": "2.4.0",
+      "version": "2.4.1",
       "name": "日程提醒助手",
       "description": "贴心日程管家：早安播报、习惯提醒、日程管理与提醒、Notion 数据库读写，推送交给 Maisaka 主动发起",
       "author": {
@@ -11106,12 +11099,12 @@
         "issues": "https://github.com/OMSociety/maibot_plugin_schedule_assistant/issues"
       },
       "host_application": {
-        "min_version": "1.4.9",
-        "max_version": "1.4.99"
+        "min_version": "1.5.0",
+        "max_version": "1.5.99"
       },
       "sdk": {
-        "min_version": "2.23.0",
-        "max_version": "2.23.99"
+        "min_version": "2.24.0",
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -11573,7 +11566,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.cateye.custom-filter",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "name": "麦麦不要再看那个了！",
       "description": "精准过滤指定群/用户的消息（仅黑名单）：支持每日时间段 + 每周星期的时间窗口，并可按消息类型（戳一戳/表情包/合并转发/图片/文字）分别开关是否拦截，另支持按关键词屏蔽纯文本消息（带总开关，可配置多个关键词），命中规则的消息不入库、不入站。支持把当前过滤配置归档为 JSON（可命名或时间戳兜底），配置可多版定制。",
       "author": {
@@ -11595,7 +11588,13 @@
         "min_version": "2.8.0",
         "max_version": "2.99.99"
       },
-      "dependencies": [],
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "regex",
+          "version_spec": ">=2023.12.25"
+        }
+      ],
       "plugin_type": "extension",
       "display": {
         "icon": {
@@ -12002,7 +12001,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "omsociety.minecraft-adapter",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "name": "Minecraft 聊天适配器",
       "description": "连接 Minecraft 服务器与 MaiBot，实现游戏内 AI 聊天、跨平台消息互通、服务器远程管理（状态查询/玩家列表/远程指令）与群友绑定白名单",
       "author": {
@@ -12014,12 +12013,12 @@
         "repository": "https://github.com/OMSociety/maibot_plugin_minecraft_adapter"
       },
       "host_application": {
-        "min_version": "1.0.0",
-        "max_version": "1.3.99"
+        "min_version": "1.5.0",
+        "max_version": "1.5.99"
       },
       "sdk": {
-        "min_version": "1.0.0",
-        "max_version": "2.99.99"
+        "min_version": "2.24.0",
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -12543,7 +12542,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.cateye.mai.set_avatar",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "麦麦要换头像",
       "description": "让 bot 每天定时从头像库随机抽取一张更换 QQ 头像：支持触发时间随机漂移与跳过概率；首次运行自动捕获 bot 当前头像入库；/msa bot 捕获当前头像、/msa list [组号] 合并转发按序号浏览（单张压缩至 500KB 内，每组 20 张，增删后序号紧凑重排）、/msa remove 序号 移除、/msa add 收集头像；管理员 = 宿主操作员 ∪ 插件配置（自动去重）；更换头像后可向 planner / replyer 注入带时间戳的提醒（保留时长可配置）；LLM 工具换头像（每日上限 + 冷却，不可用时自动隐藏工具）。需要安装 SnowLuma 或 NapCat 适配器之一（无硬性插件依赖）。",
       "author": {
@@ -14183,7 +14182,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "maibot-plugin-qq-group-daily-analysis",
-      "version": "1.8.3",
+      "version": "1.8.4",
       "changelog": "CHANGELOG.md",
       "name": "群聊每日分析",
       "description": "每天自动生成群聊日报，并支持多天汇总与定时周报：高光话题、神人称号、金句宝藏瓶、聊天质量锐评，13 套主题可选，支持上传 QQ 群相册；还能把单日或多天最热话题画成漫画（需麦麦绘图插件）。",
@@ -14546,9 +14545,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.sodacodesave.birthday-plugin",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "name": "生日快乐，麦麦",
-      "description": "在配置的生日当天向回复提示词注入「今天是你的生日」提醒",
+      "description": "让麦麦在生日、节日与纪念日自然感知当天的特殊日子",
       "author": {
         "name": "Soda",
         "url": "https://github.com/SodaCodeSave"
@@ -17834,7 +17833,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "NetaJuutilainen.mai-mouth-filter",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "name": "麦麦不要说辣个啦",
       "description": "麦麦不要说辣个啦——Neuro-sama 式嘴替打码：麦麦回复发出之前检查正文，命中的脏话/过分词句替换为随机占位符（*已过滤* / *Filtered*，每个消音位独立随机），并有一定概率触发「整句吞噬」——整条回复直接换成一个单独的占位符，模拟整句消音。词表驱动、零 token 成本；精确词（不分英文大小写）+ 上下文豁免词（白名单）+ 正则三类规则全部在 WebUI 单一配置可见可改，热重载即时生效；正文被全部过滤时改发兜底替代语；命中记录进日志（不落原文），便于回看误杀。",
       "author": {
@@ -17854,7 +17853,9 @@
         "max_version": "2.23.99"
       },
       "dependencies": [],
-      "capabilities": [],
+      "capabilities": [
+        "chat.get_all_streams"
+      ],
       "display": {
         "icon": {
           "type": "local",
@@ -23114,7 +23115,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.fsqhn.image-searcher",
-      "version": "0.9.25",
+      "version": "0.9.26",
       "name": "麦麦寻人",
       "description": "把群里的图片反查原始出处与社交账号：Google Lens / Yandex / 百度 / SauceNAO 多引擎搜索，用图片指纹验证是否同一张图；指纹全灭时并行走视觉复核与 Grok 核对候选。也可以叫「麦麦找鸡」——本质一样，都是搜图，都是按图找出处、找人。输出平台、匹配方式、名字与账号，并附 AI 生成概率参考。",
       "author": {
