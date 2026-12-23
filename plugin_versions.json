@@ -74157,6 +74157,68 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.2.0",
+          "tag": "1.2.0",
+          "commit": "30e2d56bf8e31db774a06f643c72d289cef79436",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T04:54:51Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_overstats/releases/tag/1.2.0",
+          "release_notes": "## 更新内容（1.2.0）\n\n- **免斜杠严格匹配保护**：保留全部指令与别称免斜杠触发；无空格粘连（如 `今日总结123`）绝不触发；裸免斜杠且参数语法不合法的群聊消息（如 `今日 吃什么`）静默放行、不拦截后续聊天；带 `/` 或 `@机器人` 显式调用仍正常返回用法提示。\n- **多节点连接测试与 404 路由提示**：管理员指令 `ow连接测试` 一次性探测所有已配置后端节点（主地址、第二/第三地址、管理员/白名单地址）并展示「是区吗」与特权分流命中节点；HTTP `404` 报错附带脱敏请求路径并在日志记录命中节点，方便定位分流与后端版本问题。\n- **MaiBot 原生声明式 WebUI 管理页**：新增 `webui.json`（协议 v2 声明式组件，旧版 MaiBot 1.3.16 自动忽略不影响加载）与配套 `@API`，支持查看运行概览、一键探测全部后端节点、更新/关闭维护公告、关键字搜索绑定玩家以及重置单人 AI 冷却和今日锐评次数。\n- **健壮性与可选多图合并转发**：`ow百科` 及全部别称支持英文撇号与自由文本；`state.json` 加载与写入时自动清理过期冷却和历史周期锐评记录；新增默认关闭的中文配置「多图使用合并转发」（`chat.forward_multi_image`，失败自动回退逐张发送，清单补充 `send.forward` 能力）。\n- **GitHub Actions CI 与自动发版**：新增 `.github/workflows/ci.yml` 与 `release.yml`，自动运行测试、Ruff、清单校验及 Tag 自动打包发布。\n- **兼容性与本地验证**：继续支持 MaiBot `1.3.16～1.5.99` 与 SDK `2.16.0～2.99.99`，保留原配置版本 `1.0.0` 与 `local.overstats` 数据目录。本地在 MaiBot 1.5.0 + SDK 2.24.0（68 项通过）、MaiBot 1.4.10 + SDK 2.24.0（68 项通过）及旧版 SDK 2.16.0（59 项通过 / 9 项跳过）全量通过。\n\n### 附件校验\n- 安装包：`maibot_plugin_overstats-1.2.0.zip`（SHA-256：`244b3c5edee67445b2649ad155420700dc754c748069f5e0743dde9e5669f2e1`）",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.overstats",
+            "name": "Overstats 守望先锋查询",
+            "version": "1.2.0",
+            "description": "守望先锋战绩查询：支持账号绑定、战绩总结、单局详情、英雄数据、排行榜和 AI 趣味分析。",
+            "author": {
+              "name": "sora-maru; original by Zzzzzzouhang",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "AGPL-3.0-only",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_overstats",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_overstats/blob/main/README.md",
+              "issues": "https://github.com/sora-maru/maibot_plugin_overstats/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9,<4"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "gamepad-2",
+                "background": "#20242C"
+              }
+            },
+            "plugin_type": "game"
+          }
+        },
+        {
           "version": "1.1.6",
           "tag": "1.1.6",
           "commit": "984d1035e009ce4270b8662ad5ec2ba5c28bcc16",
