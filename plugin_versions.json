@@ -41055,6 +41055,74 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.11.3",
+          "tag": "1.11.3",
+          "commit": "5916a4b58a9b38936cfd084e2182ba6c36cdefe3",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T05:18:30Z",
+          "release_url": "https://github.com/CSSQY/token_usage_report/releases/tag/1.11.3",
+          "release_notes": "## [1.11.3]\r\n\r\n### 细节\r\n\r\n- 适配 MaiBot 1.5 系列宿主：`_manifest.json` 的 `host_application.max_version` 由 `1.4.99` 提升到 `1.5.99`，避免在 1.5.x 上以「兼容模式」加载并提示版本不兼容；宿主最低版本仍为 `1.3.0`，SDK 范围不变。\r\n- 已核对 1.5.0 仍注册本插件声明的全部能力（`send.text` / `send.image`、`chat.*`、`config.get`、`llm.generate`、`render.html2png`、`statistics.local.*`、`database.get` / `database.count`），`statistics.*` 的入参与 `series` / `models` / `distribution` 返回结构、Command / Tool 回调参数与 `send.*` 布尔返回值均与插件用法一致，无需代码改动。\r\n- 无配置变更：`config_version` 保持 `1.11.0`，旧配置可直接继续使用。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "cssqy.token-usage-report",
+            "version": "1.11.3",
+            "name": "Token 用量统计与播报",
+            "description": "统计 Bot 的 Token 消耗，支持会话维度筛选、图片报告、每日定时播报与 LLM 风格化转述",
+            "author": {
+              "name": "CSSQY",
+              "url": "https://github.com/CSSQY"
+            },
+            "license": "GPL-v3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/CSSQY/token_usage_report",
+              "homepage": "https://github.com/CSSQY/token_usage_report",
+              "documentation": "https://github.com/CSSQY/token_usage_report/blob/main/README.md",
+              "issues": "https://github.com/CSSQY/token_usage_report/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.9.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "chat.get_stream_by_group_id",
+              "chat.get_stream_by_user_id",
+              "chat.get_all_streams",
+              "chat.open_session",
+              "config.get",
+              "llm.generate",
+              "render.html2png",
+              "statistics.local.token_trend",
+              "statistics.local.model_trend",
+              "statistics.local.models",
+              "statistics.local.token_distribution",
+              "statistics.local.message_trend",
+              "statistics.local.tool_trend",
+              "database.get",
+              "database.count"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.11.2",
           "tag": "1.11.2",
           "commit": "b30a21e8d14abad032b085474d5b931aa399189b",
