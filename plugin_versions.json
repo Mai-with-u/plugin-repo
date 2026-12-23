@@ -6424,6 +6424,72 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.3.5",
+          "tag": "v1.3.5",
+          "commit": "5771ef1a0351288e8e3155bb1e4790a5e6261e42",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T08:05:27Z",
+          "release_url": "https://github.com/Mai-with-u/MaiBot-SnowLuma-Adapter/releases/tag/v1.3.5",
+          "release_notes": "### 主要功能\n\n- OneBot 自动模式登录后通过 `get_supported_actions` 获取客户端公布的动作，注册为 `adapter.onebot.raw.<动作名>`，断线时下线，重连后重新发现并注册。\n- 插件 API 的 `action.call` 和 `call_data` 支持调用客户端公布的扩展动作。客户端不支持动作发现时，沿用原有调用规则。\n\n### 修复\n\n- SnowLuma 群消息发送返回 `result=241` 时，最多用 12 秒核对群历史和消息回执。仅在能唯一确认送达时报告成功，重复发送、匹配不唯一或核验失败时保留错误，不自动重发。",
+          "manifest": {
+            "manifest_version": 2,
+            "version": "1.3.5",
+            "name": "OneBot 适配器",
+            "description": "QQ OneBot v11 适配器，支持通用标准模式和特殊适配",
+            "author": {
+              "name": "MaiBot Team",
+              "url": "https://github.com/Mai-with-u/MaiBot-SnowLuma-Adapter"
+            },
+            "license": "GPL-v3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/Mai-with-u/MaiBot-SnowLuma-Adapter",
+              "homepage": "https://github.com/Mai-with-u/MaiBot-SnowLuma-Adapter",
+              "documentation": "https://github.com/Mai-with-u/MaiBot-SnowLuma-Adapter",
+              "issues": "https://github.com/Mai-with-u/MaiBot-SnowLuma-Adapter/issues"
+            },
+            "plugin_type": "adapter",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon-v2.png"
+              }
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.98.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "silk-python",
+                "version_spec": ">=0.2.8"
+              }
+            ],
+            "capabilities": [
+              "runtime.set_status_badges",
+              "chat.get_all_streams",
+              "chat.open_session",
+              "component.disable",
+              "component.enable",
+              "message.get_by_id",
+              "send.forward"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US"
+              ]
+            },
+            "id": "maibot-team.snowluma-adapter"
+          }
+        },
+        {
           "version": "1.3.3",
           "tag": "v1.3.3",
           "commit": "bc3e98d1bae330d8e6ef633ad4bf14b3d727b883",
