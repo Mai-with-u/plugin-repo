@@ -27707,6 +27707,79 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.4.1",
+          "tag": "v2.4.1",
+          "commit": "6d5f060110a86d0d3065c6df7c5c347e9941c57f",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T18:38:47Z",
+          "release_url": "https://github.com/OMSociety/maibot_plugin_schedule_assistant/releases/tag/v2.4.1",
+          "release_notes": "### 变更\n\n- 支持范围调整为 MaiBot 1.5.0–1.5.99 和插件 SDK 2.24.0–2.24.99。\n\n### 修复\n\n- 日程工具按调用者的平台和用户 ID 读写本地日程，不再误用提醒名单中第一位用户的日程。已有数据不迁移。\n- Notion 工具按实际调用者核对 `basic.user_ids`。无法确认身份时，日程和 Notion 工具均拒绝操作。\n\n### Changed\n\n- Updated the supported versions to MaiBot 1.5.0–1.5.99 and plugin SDK 2.24.0–2.24.99.\n\n### Fixed\n\n- Schedule tools now read and write local schedules using the caller’s platform and user ID instead of falling back to the first reminder recipient. Existing data is not migrated.\n- Notion tools now check the caller against `basic.user_ids`. Both schedule and Notion tools reject requests when the caller cannot be identified.",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "omsociety.schedule-assistant",
+            "version": "2.4.1",
+            "name": "日程提醒助手",
+            "description": "贴心日程管家：早安播报、习惯提醒、日程管理与提醒、Notion 数据库读写，推送交给 Maisaka 主动发起",
+            "author": {
+              "name": "OMSociety",
+              "url": "https://github.com/OMSociety"
+            },
+            "license": "MIT-NA",
+            "urls": {
+              "repository": "https://github.com/OMSociety/maibot_plugin_schedule_assistant",
+              "homepage": "https://github.com/OMSociety/maibot_plugin_schedule_assistant",
+              "documentation": "https://github.com/OMSociety/maibot_plugin_schedule_assistant#readme",
+              "issues": "https://github.com/OMSociety/maibot_plugin_schedule_assistant/issues"
+            },
+            "host_application": {
+              "min_version": "1.5.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "apscheduler",
+                "version_spec": ">=3.10.0,<4.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.8.0"
+              },
+              {
+                "type": "python_package",
+                "name": "python-dateutil",
+                "version_spec": ">=2.8.0"
+              }
+            ],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "package"
+              }
+            },
+            "capabilities": [
+              "chat.get_stream_by_user_id",
+              "maisaka.proactive.trigger"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.4.0",
           "tag": "v2.4.0",
           "commit": "0729c246a570d966741a30f9ff8c1744b7923942",
