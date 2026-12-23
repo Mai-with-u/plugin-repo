@@ -21059,7 +21059,77 @@
       "manifest_id": "github.pan-ice.music",
       "repositoryUrl": "https://github.com/pan-ice/maibot-music",
       "mode": "releases",
-      "versions": [],
+      "versions": [
+        {
+          "version": "1.9.2",
+          "tag": "v1.9.2",
+          "commit": "e122eda0abd31e403876fd7b6799bc5784bce698",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T02:51:27Z",
+          "release_url": "https://github.com/pan-ice/maibot-music/releases/tag/v1.9.2",
+          "release_notes": "## 主要功能\n\n- 支持网易云音乐、QQ 音乐、酷狗音乐和 B 站点歌，可指定平台，也可按自定义顺序搜索和换源。\n- 支持歌手偏好、原唱优先和已购专辑优先等排序方式。多首候选可手动选歌，或交给模型选择。\n- B 站可单独选择语音或视频发送，支持指定分 P 和备用音源。充电专属投稿需要账号具备观看权限。\n\n## 修复与调整\n\n- 音乐卡片改由适配器负责签名、Ark 封装和发送，完善网易云和 QQ 音乐的卡片取源。\n- 修复酷狗音乐卡片在移动端的跳转问题。\n- 加强 B 站音视频下载完整性校验。旧缓存会按原策略自动清理，无需手动删除。\n\n## 安装与升级\n\n- 支持 MaiBot **1.0.9–1.4.99**，插件 SDK **2.6.0–2.23.99**。本版未声明支持 MaiBot 1.5.0。\n- 下载附件 `maibot-music-v1.9.2.zip`，通过 MaiBot 的 ZIP 安装功能导入，或解压到 `plugins/` 目录。手动升级前请备份已有配置。\n- 升级后请核对「点歌平台优先级」。列表默认为空，旧默认平台不会自动加入。也可直接指定平台，例如 `/点歌 QQ 晴天`。\n\n[查看配置和使用说明](https://github.com/pan-ice/maibot-music/blob/v1.9.2/README.md)",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.pan-ice.music",
+            "version": "1.9.2",
+            "plugin_type": "media",
+            "name": "音乐插件",
+            "description": "搜索点歌、解析音乐链接，支持网易云、QQ音乐、B站和酷狗",
+            "author": {
+              "name": "磐冰",
+              "url": "https://github.com/pan-ice"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/pan-ice/maibot-music",
+              "issues": "https://github.com/pan-ice/maibot-music/issues"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon-square.png"
+              }
+            },
+            "host_application": {
+              "min_version": "1.0.9",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.6.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              },
+              {
+                "type": "python_package",
+                "name": "cryptography",
+                "version_spec": ">=42.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "opencc",
+                "version_spec": ">=1.1.9,<2"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.custom",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
       "ignored_tags": [],
       "rejected_releases": []
     },
