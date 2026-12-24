@@ -60451,6 +60451,54 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.2.0",
+          "tag": "v1.2.0",
+          "commit": "b5fc8ff3323ed7d223fae56ea762d217a79d0dec",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T18:10:11Z",
+          "release_url": "https://github.com/NetaJuutilainen/maibot-plugin-mouth-filter/releases/tag/v1.2.0",
+          "release_notes": "- **分群白名单 / 黑名单与私聊过滤开关**（PR #1，感谢 @lierkiller）：\n  - WebUI `[filter]` 新增 `whitelist_groups`（启用群白名单，留空对所有群生效）、`blacklist_groups`（排除群黑名单，优先级高于白名单）与 `enable_private`（私聊启用过滤，默认开启且与群白名单相互独立）；\n  - 手动编辑 `config.toml` 时兼容整数与字符串群号并自动去空白；默认配置完全向后兼容，直接走快路径、不触发额外查流；\n  - 按需调用 `ctx.chat.get_all_streams(platform=\"all_platforms\")` 解析并缓存全平台会话归属，并发回复共享单次查流结果，未知/异常会话按会话冷却 30 秒，无入站消息额外开销；\n  - `_manifest.json` 补充声明 `\"chat.get_all_streams\"` 能力，`config_version` 升至 `1.2.0`（老版本升级时自动在 `config.toml` 补齐新字段）；\n  - 新增 `tests/test_scope.py`（7 组作用域与并发单测）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "NetaJuutilainen.mai-mouth-filter",
+            "version": "1.2.0",
+            "name": "麦麦不要说辣个啦",
+            "description": "麦麦不要说辣个啦——Neuro-sama 式嘴替打码：麦麦回复发出之前检查正文，命中的脏话/过分词句替换为随机占位符（*已过滤* / *Filtered*，每个消音位独立随机），并有一定概率触发「整句吞噬」——整条回复直接换成一个单独的占位符，模拟整句消音。词表驱动、零 token 成本；精确词（不分英文大小写）+ 上下文豁免词（白名单）+ 正则三类规则全部在 WebUI 单一配置可见可改，热重载即时生效；正文被全部过滤时改发兜底替代语；命中记录进日志（不落原文），便于回看误杀。",
+            "author": {
+              "name": "NetaJuutilainen",
+              "url": "https://github.com/NetaJuutilainen"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/NetaJuutilainen/maibot-plugin-mouth-filter"
+            },
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.5.0",
+              "max_version": "2.23.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "chat.get_all_streams"
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "extension",
+            "changelog": "CHANGELOG.md"
+          }
+        },
+        {
           "version": "1.1.1",
           "tag": "v1.1.1",
           "commit": "8136b1d99c76515e5571fa3c085d07dd66e83d8e",
