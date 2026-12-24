@@ -94759,6 +94759,79 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.jev-attention",
+      "manifest_id": "local.jev-attention",
+      "repositoryUrl": "https://github.com/HexatomicRing/maibot-jev-attention",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.2.0",
+          "tag": "v1.2.0",
+          "commit": "9acdc4e5cc862e8cfce2c7d93b4839e67773ad07",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T03:43:00Z",
+          "release_url": "https://github.com/HexatomicRing/maibot-jev-attention/releases/tag/v1.2.0",
+          "release_notes": "适用于 Windows 桌面。麦麦发言、被提及或收到引用后，Jev 判断后续群消息是否与它相关。用户配置密钥后，插件会把近期群聊文本和临时代号交给所选的 OpenRouter 或 TypeSafe 服务。支持群白名单和仅观察模式。\n\n[安装与配置](https://github.com/HexatomicRing/maibot-jev-attention/blob/v1.2.0/README.md)",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.jev-attention",
+            "name": "用Jev决定是否继续对话",
+            "version": "1.2.0",
+            "plugin_type": "chat",
+            "description": "群聊接话。Jev 判断群友是在追问麦麦，还是在彼此聊天。相关消息交给 Planner 决定是否回复，支持仅观察模式。仅限 Windows 桌面。",
+            "author": {
+              "name": "HexatomicRing",
+              "url": "https://github.com/HexatomicRing"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/HexatomicRing/maibot-jev-attention",
+              "homepage": "https://github.com/HexatomicRing/maibot-jev-attention",
+              "documentation": "https://github.com/HexatomicRing/maibot-jev-attention/blob/main/README.md",
+              "issues": "https://github.com/HexatomicRing/maibot-jev-attention/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.11",
+              "max_version": "1.5.0"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.99.99"
+            },
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "messages-square",
+                "fallback": "message-circle"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "pywin32",
+                "version_spec": ">=306"
+              }
+            ],
+            "capabilities": [],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
