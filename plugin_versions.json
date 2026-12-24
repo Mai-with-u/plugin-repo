@@ -94893,6 +94893,72 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.jinzuan.maimai-daily",
+      "manifest_id": "github.jinzuan.maimai-daily",
+      "repositoryUrl": "https://github.com/jinzuan/maimai-daily",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "tag": "v0.1.1",
+          "commit": "c8ed9d4a31c6e44532e41c09b0d711c4acfe1226",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T04:25:14Z",
+          "release_url": "https://github.com/jinzuan/maimai-daily/releases/tag/v0.1.1",
+          "release_notes": "本插件由生成式 AI（DSH / DeepSeek Harness）生成，人工仅负责测试部分，但是作者也在使用这个插件，边用边改；估计有大量内容无法真实测试到，欢迎反馈。\r\n\r\n# 麦麦琐事 v0.1.1 · 睡眠系统更新（含午休 20–40 分钟）\r\n\r\n> 给麦麦一条自己的生活线——这次补齐睡眠：夜睡有生理周期，REM 偶尔做梦，困了会打盹，醒来有缓有急。\r\n\r\n## 本版更新\r\n\r\n- **睡眠周期**：夜睡约 90 分钟一个周期（浅睡 25 → 深睡 35 → 浅睡 18 → REM 12）；午休约 40 分钟（浅睡10 / 深睡15 / 浅睡10 / REM5；建议20–40、默认30）。没有事件打断时，watcher 每 30 秒推进到下一阶段并循环。\r\n- **REM 偶发做梦**：仅夜睡、每次进入 REM 20% 概率。梦只写进 `LifeState.last_dream`，**不自动进** `day_buffer`、`events`、`sleep_log` 或记忆；模型可以在 `life_status` 看到后自行决定用 `life_daynote_add(source=\"dream\")` 记到小本本、在群里自然分享，或干脆不记。\r\n- **打盹**：精力 ≤0.26 且手头没活动会打盹；≤0.12 再忙也撑不住，清掉活动自动打盹；10 分钟没人管就睡着（白天 nap 默认30 分钟（建议20–40），夜里 night 480 分钟）；`life_sleep(action=\"doze\")` 也可主动打盹。\r\n- **醒来**：`wake_up` 记录 `slow`（缓慢醒来）或 `startled`（突然惊醒）到 sleep_log/返回值/文案；服务路径约 18% 随机惊醒，事件打断固定惊醒；`sleep_regularity` 只算夜睡，不把午休算进去。\r\n- **午休**：次日按“20–40分钟为宜”的意见，午休周期 60→40（10/15/10/5）、自动午休默认45→30；`life_sleep(start)` 无 minutes 时白天默认30、夜里480。\r\n- **可观测**：life_status 增困意（100-精力）与睡眠 kind/cycle/last_dream 提示；observer 阶段映射加 REM/打盹；`life_sleep` 支持 start/doze/wake/snooze。\r\n- 新增 `docs/SLEEP_SYSTEM_v0.36.md`；7 条新测试；总 396 tests OK。\r\n- 上一个公开版：0.1.0；本版公开 manifest `0.1.1`（内部 900.36.1）。\r\n\r\n- **群星自助开关（副包 v0.2.1）**：新增 `stellaris_power(action=\"start\"|\"stop\")`：自己 stl launch 开群星到 main_menu；stop 局内先自动存档→主菜单→关进程。可读老存档、选已有帝国设计、用 `stellaris_save_empire_design` 自定义国家后 `stellaris_new_game`；随时 `stellaris_save_game`，走前 stop 自动存。\r\n\r\n## 验证\r\n\r\n- 内部 396 tests OK；docs consistency + quality 14 OK；public compileall OK。\r\n- 公开树相对链接 0 缺失；WORLD_GUIDE 与 runtime 逐字一致；禁止文件 0。\r\n- 发布前脱敏扫描：新文件无密钥/真实IP/昵称/私有路径；详见 `docs/RELEASE_AUDIT_v0.1.1.md`。\r\n- live：file_watcher reload 后 loaded=29、失败 0；低精力自动进入 dozing 验证通过（2026-12-21）。\r\n\r\n## 声明\r\n\r\n本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily\r\n\r\n作者不反对第三方更新迭代并使用代码生产更高质量的作品；但不希望被原样（或只改个名字、去掉几行标注，或只进行小修小改）就转卖，更不希望会变成病毒载体。请维护清朗的网络环境！（作者不会将插件在任何平台售卖，请勿上当受骗。）\r\n\r\n许可：本插件 MIT；MaiBot GPL-3.0 / Plugin SDK LGPL-3.0 / plugin-repo MIT，详见 docs/LICENSE_NOTES.md。\r\n\r\n## 已知限制\r\n\r\n- AI 生成，大量路径/边界没实测；模拟数值与睡眠都不是医疗建议。\r\n- 睡眠周期是固定软模拟（夜睡90/午休40分钟），energy 是困意代理；没有真实脑电或个体化睡眠债。\r\n- 还没提交 MaiBot 插件中心（流程见 docs/PLUGIN_MARKETPLACE.md）。\r\n- 外部 VM/MC/群星/DSH 接口不随主包；VM/MC/群星等外部桥不随包，也不受本包保证。\r\n- 截至本版本 token 消耗：3,100,093,143 tok。\r\n\r\n## 资产\r\n\r\n- `maimai-daily-0.1.1.zip` — 574018 bytes — SHA256 `b108f3788ac8a63596b0ae61fe9a10b27c7fd0408b3b69b0b70bc99f1dd8ee6e`\r\n- `stellaris-bridge-tool-0.2.1.zip` — 16910 bytes — SHA256 `ebfb73d466a51ac3eb7591f57057cbfb176063330a56e55e0ed879b74010cead`\r\n\r\n完整文档：仓库 README 与 docs/。欢迎在 GitHub Issues 反馈。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.jinzuan.maimai-daily",
+            "version": "0.1.1",
+            "name": "麦麦琐事 | Maimai Daily",
+            "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。由 DSH 生成，人工仅做了部分测试。 v0.1.1 睡眠周期、REM偶发梦、打盹和惊醒/缓醒。 v0.1.1：午休20–40分钟（默认30）。",
+            "author": {
+              "name": "Maimai Daily contributors (DSH-generated)",
+              "url": "https://github.com/jinzuan/maimai-daily"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/jinzuan/maimai-daily",
+              "homepage": "https://github.com/jinzuan/maimai-daily",
+              "documentation": "https://github.com/jinzuan/maimai-daily/blob/main/README.md",
+              "issues": "https://github.com/jinzuan/maimai-daily/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "maisaka.proactive.trigger",
+              "config.get",
+              "personality.get_current",
+              "llm.get_available_models",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "book-open",
+                "background": "#F6F0E0"
+              }
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
