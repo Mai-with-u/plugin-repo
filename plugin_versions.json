@@ -95335,6 +95335,63 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.3",
+          "tag": "v0.1.3",
+          "commit": "e019cc35da19aea33f87d47c2a61295cf1e6ce03",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-24T17:52:30Z",
+          "release_url": "https://github.com/jinzuan/maimai-daily/releases/tag/v0.1.3",
+          "release_notes": "﻿本插件由生成式 AI（DSH / DeepSeek Harness）生成，人工仅负责测试部分，但是作者也在使用这个插件，边用边改；估计有大量内容无法真实测试到，欢迎反馈。\n\n# 麦麦琐事 v0.1.3 补丁\n\nv0.1.2 的补丁（2026-12-25），来源内部 900.84.6 的脱敏快照；v0.1.2 tag/release 保留不改。\n\n## 修了什么\n\n- **外卖待取可见**：life_food list 现在带 pending_purchase（待取/在途、剩余分钟、claim_payload）与内容提示；到点用同 def_id/qty/via 的 action=buy 领取。\n- **到点提醒不再被安静时段吞**：food_purchase/cook/improvise/order 等世界到点事件、约定 follow-up 在 quiet 时段仍会送达（睡着仍不叫）；社交/分享/idle 的静音不变。\n- **观测站运行状态**：snapshot.runtime + observer 顶部状态条：QQ/NapCat 心跳 online/good/age（超时/离线）、近30分钟余额/402 报错、warning/error 计数。\n- 起因：12-24 23:06 外卖鸡蛋到点被 quiet 拦、list 看不到待取，01:19 satiety 0.008。上线后 01:50 她收到提醒，list 显示待取鸡蛋并领取2份，satiety 回到 0.2。\n\n## 验证\n\n- **556 tests OK**；新增 runtime_health / takeout 回归，更新 quiet 断言。\n- 900.84.6 live 01:49:20 loaded27；01:49:50 补发提醒；01:50:07 list 显示待取；01:50:16 领取成功。\n- runtime_health 实测 QQ online（心跳9.7s）、warnings10、errors0、近30min余额错误0。\n- 公开树 compileall/链接/脱敏扫描通过；无 tests/私人生活费/内部地址。\n\n## 已知限制\n\n- 运行状态依赖 logs/app_*.jsonl（可用 MAIBOT_LOG_DIR 覆盖）；路径不符时显示 unknown。\n- 其它已知限制同 v0.1.2（AI 生成、软模拟、生熟仅提示等）。\n\n## 资产\n\n- maimai-daily-0.1.3.zip — 685437 bytes — SHA256 $zsha\n- stellaris-bridge-tool-0.2.1.zip — 16910 bytes — SHA256 $bsha\n\n许可：本插件 MIT；MaiBot GPL-3.0 / Plugin SDK LGPL-3.0（未随包）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.jinzuan.maimai-daily",
+            "version": "0.1.3",
+            "name": "麦麦琐事 | Maimai Daily",
+            "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。由 DSH 生成，人工仅做了部分测试。 v0.1.2：睡眠与环境、有限食物库存、卫生与厨房门禁、QQ空间说说/配图、热平衡与风场、PersonaProfile/Provider 扩展、可靠性修复。 v0.1.3：外卖待取进列表、到点提醒不被安静时段吞、观测站运行状态(QQ心跳/余额402)。 分享提醒自适应/生蛋味觉/食物错误hint。 21–23点睡眠窗/褪黑素提前。",
+            "author": {
+              "name": "Maimai Daily contributors (DSH-generated)",
+              "url": "https://github.com/jinzuan/maimai-daily"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/jinzuan/maimai-daily",
+              "homepage": "https://github.com/jinzuan/maimai-daily",
+              "documentation": "https://github.com/jinzuan/maimai-daily/blob/main/README.md",
+              "issues": "https://github.com/jinzuan/maimai-daily/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "maisaka.proactive.trigger",
+              "config.get",
+              "personality.get_current",
+              "llm.get_available_models",
+              "llm.generate",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "book-open",
+                "background": "#F6F0E0"
+              }
+            }
+          }
+        },
+        {
           "version": "0.1.2",
           "tag": "v0.1.2",
           "commit": "da8b6fa7ee212e5a12aa70a1b6f206b22337bd24",
