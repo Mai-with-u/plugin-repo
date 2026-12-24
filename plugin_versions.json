@@ -94820,6 +94820,70 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.2.0",
+          "tag": "v1.2.0",
+          "commit": "a89482737dd9433f8d26f8e7351d813fffdad754",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-24T11:07:19Z",
+          "release_url": "https://github.com/ShuangziG/maibot-mai-student/releases/tag/v1.2.0",
+          "release_notes": "# 麦麦生活-可能是学生 v1.2.0\r\n\r\n> 这个版本把「寒暑假」过成了有形状的日子，并把**生活随拍**联动收口补全了。\r\n\r\n## 这个版本有什么\r\n\r\n### 寒暑假不再只是「天天周末」\r\n\r\n- **假期三阶段**：普通假期 → 春节段（除夕到初五，仅寒假）→ 收心段（初六到开学；暑假取最后 10 天）。普通周末和小长假不受打扰。\r\n- **春节事件链**：年前大扫除、办年货、贴春联，除夕年夜饭与晚上守岁，初一拜年收压岁钱，初二陪爸妈/走亲戚，初三亲戚串门（高中档），初五后收心。每个节点当天只发生一次，文案和金额不被模型随机改写；大学自动换成返乡/在家过年的平和版本，不安排亲戚盘问成绩。\r\n- **压岁钱真进钱包**：拜年红包 **200–600 元、50 元一档**（随种子固定），直接加进零花钱余额。\r\n- **年夜饭和身体吃到同一桌**：除夕晚餐有 3 套固定菜单，家里买单不扣零花钱；事件记录和身体插件读到的晚餐摘要写的是同一桌具体菜名，身体照常按晚餐结算。\r\n- **作息先睡债、再收心**：假期开头欠的睡眠债会让她多睡一会儿「睡到自然醒」，中段入睡慢慢往后漂；进入收心段后逐日往上学曲线拉，开学前最后一晚回到约 **06:50** 起床，不再开学当天硬切。大学 23:30 断电上限照常。\r\n\r\n### 假期社交和短句更有生活气\r\n\r\n- 假期在家妈妈戏份更多，班长也能加入假期社交池，同学以低频微信为主、不再整天往家里跑；顺手修好了大学朋辈假期在家聊天却冒出食堂/宿舍段子的错位。\r\n- 新增 11 组居家假期短句（烤火看剧、逛年货市场、约同学逛街吃糖葫芦、跟表弟抢排骨、翻年货糖果等；贴春联句只在腊月最后两天到初一出现），高中出门池补了逛街/约同学句。\r\n\r\n### 生活随拍（联动「麦麦绘图」，默认关）\r\n\r\n- 自由时间想记录眼前时，通过 **`maimai-drawpic-plugin`** 把场景画出来，由绘图插件直接发到你们的私聊。\r\n- 新增 **春节随拍画面池**（春联福字、年夜饭清蒸鱼饺子、窗外飘雪红灯笼、砂糖橘年货袋、果盘春晚、压岁红包），年夜饭这类明确场景不用挤在自由时段也能拍。\r\n- **回执丢了绝不重画**：提交遇到超时等回执不确定情况，只按**原 `request_id`** 向绘图插件查回结果（最多 5 次、45 分钟窗口、每次间隔 150 秒），不会重新生成第二张扣你的钱；找回成功的图也只记一次当天张数，隔夜未确认的单子跨天继续查。\r\n- 配置项 `[photo]`：`enabled` 默认 `false`，`daily_limit` 默认每天 2 张（0–6），两张间隔默认 90 分钟，自拍占比默认 30%。**前提**：绘图插件里已经添加绘图平台（配好模型和密钥）并打开它的联动 API 开关；不满足时会安静跳过，不影响她的生活。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-mai-student",
+            "name": "麦麦生活-可能是学生",
+            "version": "1.2.0",
+            "description": "麦麦的学生日常：初中、高中、大学三种学段，读取 MaiBot 当前人设来定开局、兴趣、口吻与大学专业。课表、放学、自由活动、食堂与校外吃饭、宿舍琐事及可选的宿主联网资料各有真实层次。低压档轻松混日子，也有损友、吐槽和活人感。极低的Token开销，满血版需要和麦麦身体插件联动",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "llm.generate",
+              "api.call",
+              "api.list",
+              "component.list_loaded_plugins",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_private_streams",
+              "maisaka.proactive.trigger",
+              "personality.get_current",
+              "web.search"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "school",
+                "background": "#E8DCC8"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-mai-student",
+              "homepage": "https://github.com/ShuangziG/maibot-mai-student",
+              "documentation": "https://github.com/ShuangziG/maibot-mai-student/blob/main/README.md"
+            }
+          }
+        },
+        {
           "version": "1.1.1",
           "tag": "v1.1.1",
           "commit": "a742f8ae975683ca326479424b66a104df809ddd",
