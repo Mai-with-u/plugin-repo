@@ -94959,6 +94959,86 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "com.wocao0.zlibrary-assistant",
+      "manifest_id": "com.wocao0.zlibrary-assistant",
+      "repositoryUrl": "https://github.com/WOcao0/maibot_zlibrary_assistant",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "commit": "afd7110d6750ed4c4a889499b799be2961660d53",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T06:54:04Z",
+          "release_url": "https://github.com/WOcao0/maibot_zlibrary_assistant/releases/tag/v1.0.1",
+          "release_notes": "**Full Changelog**: https://github.com/WOcao0/maibot_zlibrary_assistant/compare/v1.0.0...v1.0.1",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "com.wocao0.zlibrary-assistant",
+            "version": "1.0.1",
+            "name": "Zlibrary 助手",
+            "description": "为 MaiBot（麦麦）提供 Z-Library 图书搜索与下载能力：账号池轮换、HTML 封面卡片、下载额度管控与 SSRF 防护。移植自 AstrBot 插件 astrbot_plugin_zlibrary_assistant（OMSociety，MIT）。LLM 可自动调用 zlib_search_books / zlib_download_book / zlib_get_status 三个工具，也支持 /搜书、/额度 命令。",
+            "author": {
+              "name": "WOcao0",
+              "url": "https://github.com/WOcao0"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/WOcao0/maibot_zlibrary_assistant",
+              "homepage": "https://github.com/WOcao0/maibot_zlibrary_assistant",
+              "documentation": "https://github.com/WOcao0/maibot_zlibrary_assistant/blob/main/README.md",
+              "issues": "https://github.com/WOcao0/maibot_zlibrary_assistant/issues"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.8.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp-socks",
+                "version_spec": ">=0.9.0,<1.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=9.0.0"
+              }
+            ],
+            "plugin_type": "integration",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "render.html2png",
+              "files.upload",
+              "files.send"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": [
+        {
+          "tag": "v1.0.0",
+          "version": "1.0.0",
+          "error": "发布版本改变了插件 ID"
+        }
+      ]
     }
   ]
 }
