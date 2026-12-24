@@ -94703,6 +94703,62 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.planner-retry",
+      "manifest_id": "local.planner-retry",
+      "repositoryUrl": "https://github.com/HexatomicRing/maibot-planner-retry",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "commit": "8d251bea938de1bcc1d54dea038cc2455156b604",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T03:43:01Z",
+          "release_url": "https://github.com/HexatomicRing/maibot-planner-retry/releases/tag/v1.1.0",
+          "release_notes": "在原会话重新唤醒 Planner 判断是否回复。通过只读 SQLite 连接检查宿主的 Maisaka 监控事件与末条消息标记，在插件数据目录记录去重状态。支持退避重试、模型配置更新后提前检查和手动补试。\n\n[安装与配置](https://github.com/HexatomicRing/maibot-planner-retry/blob/v1.1.0/README.md)",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.planner-retry",
+            "version": "1.1.0",
+            "name": "Planner 断线自动重试",
+            "plugin_type": "chat",
+            "description": "麦麦断线续聊。Planner 连接失败后自动重试，切换模型后提前检查漏答。支持手动补试，原会话已有新消息或回复时跳过。",
+            "author": {
+              "name": "HexatomicRing",
+              "url": "https://github.com/HexatomicRing"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/HexatomicRing/maibot-planner-retry",
+              "homepage": "https://github.com/HexatomicRing/maibot-planner-retry",
+              "documentation": "https://github.com/HexatomicRing/maibot-planner-retry/blob/main/README.md",
+              "issues": "https://github.com/HexatomicRing/maibot-planner-retry/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.11",
+              "max_version": "1.5.0"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.99.99"
+            },
+            "capabilities": [
+              "maisaka.proactive.trigger"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
