@@ -3517,9 +3517,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "davidblackcn.maibot-api-balance-plugin",
-      "version": "2.0.0",
+      "version": "2.3.0",
       "name": "API 余额查询",
-      "description": "管理员私聊查询余额、站点配额与套餐余量。",
+      "description": "按私聊和群聊名单查询余额、站点配额与套餐余量。",
       "author": {
         "name": "DavidBlackCN",
         "url": "https://github.com/DavidBlackCN"
@@ -6070,10 +6070,10 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.pan-ice.music",
-      "version": "1.9.2",
+      "version": "1.11.0",
       "plugin_type": "media",
       "name": "音乐插件",
-      "description": "搜索点歌、解析音乐链接，支持网易云、QQ音乐、B站和酷狗",
+      "description": "支持网易云、QQ 音乐、B 站和酷狗的点歌、歌单与在线试听，可发送音乐卡片、语音和音频文件。",
       "author": {
         "name": "磐冰",
         "url": "https://github.com/pan-ice"
@@ -6090,12 +6090,12 @@
         }
       },
       "host_application": {
-        "min_version": "1.0.9",
-        "max_version": "1.4.99"
+        "min_version": "1.3.6",
+        "max_version": "1.5.99"
       },
       "sdk": {
-        "min_version": "2.6.0",
-        "max_version": "2.23.99"
+        "min_version": "2.12.0",
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -6112,12 +6112,24 @@
           "type": "python_package",
           "name": "opencc",
           "version_spec": ">=1.1.9,<2"
+        },
+        {
+          "type": "python_package",
+          "name": "packaging",
+          "version_spec": ">=24"
+        },
+        {
+          "type": "python_package",
+          "name": "tomlkit",
+          "version_spec": ">=0.13.3"
         }
       ],
       "capabilities": [
         "send.text",
         "send.custom",
-        "llm.generate"
+        "llm.generate",
+        "api.call",
+        "chat.get_all_streams"
       ],
       "i18n": {
         "default_locale": "zh-CN",
@@ -22665,7 +22677,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.sora-maru.apis",
-      "version": "1.0.9",
+      "version": "1.1.0",
       "name": "API 聚合",
       "plugin_type": "extension",
       "description": "关键词调用各类实用与娱乐 API，支持文字、图片、视频和语音，提供接口管理、批量测试与本地缓存。",
@@ -22959,7 +22971,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.sora-maru.bilibili",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "name": "Bilibili 动态与直播订阅",
       "description": "移植自 Soulter 的 AstrBot Bilibili 插件，适配 MaiBot 与 SnowLuma",
       "author": {
@@ -23062,7 +23074,7 @@
       "manifest_version": 2,
       "id": "maibot-body-emulator",
       "name": "麦麦身体",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "description": "让麦麦有一副会饿、会困、会生病、会吃药的真实运转的身体。12 个生理系统，纯离线零 token。支持四种卡片风格，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯。支持与 麦生活/麦织/麦麦生活-可能是学生 等日程插件联动。",
       "author": {
         "name": "Evil双子",
@@ -23362,7 +23374,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.sora-maru.personal-assistant-webui",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "name": "个人备忘助手 WebUI",
       "description": "创建可持久化的定时备忘提醒，到期由麦麦自然地通知你；通过 WebUI 管理单次、每日、工作日和每周任务，支持暂停恢复、批量清理与图片文件附件。",
       "author": {
@@ -28004,6 +28016,404 @@
     },
     "assets": {
       "icon_64": "icons/local.maibot-proactive-chat.webp"
+    }
+  },
+  {
+    "id": "maibot-mai-student",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "maibot-mai-student",
+      "name": "麦麦生活-可能是学生",
+      "version": "1.2.0",
+      "description": "麦麦的学生日常：初中、高中、大学三种学段，读取 MaiBot 当前人设来定开局、兴趣、口吻与大学专业。课表、放学、自由活动、食堂与校外吃饭、宿舍琐事及可选的宿主联网资料各有真实层次。低压档轻松混日子，也有损友、吐槽和活人感。极低的Token开销，满血版需要和麦麦身体插件联动",
+      "author": {
+        "name": "Evil双子",
+        "url": "https://github.com/ShuangziG"
+      },
+      "license": "MIT",
+      "host_application": {
+        "min_version": "1.3.16",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.7.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "plugin_type": "extension",
+      "capabilities": [
+        "send.text",
+        "llm.generate",
+        "api.call",
+        "api.list",
+        "component.list_loaded_plugins",
+        "chat.get_all_streams",
+        "chat.get_stream_by_user_id",
+        "chat.get_private_streams",
+        "maisaka.proactive.trigger",
+        "personality.get_current",
+        "web.search"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "icon.png",
+          "fallback": "school",
+          "background": "#E8DCC8"
+        }
+      },
+      "urls": {
+        "repository": "https://github.com/ShuangziG/maibot-mai-student",
+        "homepage": "https://github.com/ShuangziG/maibot-mai-student",
+        "documentation": "https://github.com/ShuangziG/maibot-mai-student/blob/main/README.md"
+      }
+    },
+    "assets": {
+      "icon_64": "icons/maibot-mai-student.webp"
+    }
+  },
+  {
+    "id": "lastkylin.weather-forecast",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "lastkylin.weather-forecast",
+      "version": "0.1.0",
+      "name": "天气预报（中国天气网）",
+      "description": "把 weather_forecast 工具做成插件：默认地点用中国天气网（实况/7天/8-15天/生活指数/AQI），其他城市回退 Open-Meteo。",
+      "author": {
+        "name": "LastKylin",
+        "url": "https://github.com/LastKylin"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/LastKylin/maibot-weather-plugin",
+        "homepage": "https://github.com/LastKylin/maibot-weather-plugin",
+        "documentation": "https://github.com/LastKylin/maibot-weather-plugin/blob/main/README.md",
+        "issues": "https://github.com/LastKylin/maibot-weather-plugin/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.24.0",
+        "max_version": "2.24.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "tool.manage_builtin_blocks"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "plugin_type": "tool"
+    }
+  },
+  {
+    "id": "github.YangZhaomomo.long-screenshot-reader",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.YangZhaomomo.long-screenshot-reader",
+      "version": "0.1.0",
+      "name": "长截图转写",
+      "description": "把聊天记录长截屏按原分辨率切段，用能看图的模型逐段转写成文字（分左右说话人），插到图片后面，让规划器、回复器和聊天总结都能读到。",
+      "author": {
+        "name": "喜多砂糖",
+        "url": "https://github.com/YangZhaomomo/maibot-long-screenshot-reader"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/YangZhaomomo/maibot-long-screenshot-reader"
+      },
+      "host_application": {
+        "min_version": "1.5.0",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.21.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "pillow",
+          "version_spec": ">=10.0"
+        },
+        {
+          "type": "python_package",
+          "name": "numpy",
+          "version_spec": ">=1.26"
+        }
+      ],
+      "capabilities": [
+        "llm.generate"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "plugin_type": "media",
+      "changelog": "CHANGELOG.md"
+    }
+  },
+  {
+    "id": "local.planner-retry",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "local.planner-retry",
+      "version": "1.1.0",
+      "name": "Planner 断线自动重试",
+      "plugin_type": "chat",
+      "description": "麦麦断线续聊。Planner 连接失败后自动重试，切换模型后提前检查漏答。支持手动补试，原会话已有新消息或回复时跳过。",
+      "author": {
+        "name": "HexatomicRing",
+        "url": "https://github.com/HexatomicRing"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/HexatomicRing/maibot-planner-retry",
+        "homepage": "https://github.com/HexatomicRing/maibot-planner-retry",
+        "documentation": "https://github.com/HexatomicRing/maibot-planner-retry/blob/main/README.md",
+        "issues": "https://github.com/HexatomicRing/maibot-planner-retry/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.11",
+        "max_version": "1.5.0"
+      },
+      "sdk": {
+        "min_version": "2.24.0",
+        "max_version": "2.99.99"
+      },
+      "capabilities": [
+        "maisaka.proactive.trigger"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "local.jev-attention",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "local.jev-attention",
+      "name": "用Jev决定是否继续对话",
+      "version": "1.2.0",
+      "plugin_type": "chat",
+      "description": "群聊接话。Jev 判断群友是在追问麦麦，还是在彼此聊天。相关消息交给 Planner 决定是否回复，支持仅观察模式。仅限 Windows 桌面。",
+      "author": {
+        "name": "HexatomicRing",
+        "url": "https://github.com/HexatomicRing"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/HexatomicRing/maibot-jev-attention",
+        "homepage": "https://github.com/HexatomicRing/maibot-jev-attention",
+        "documentation": "https://github.com/HexatomicRing/maibot-jev-attention/blob/main/README.md",
+        "issues": "https://github.com/HexatomicRing/maibot-jev-attention/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.11",
+        "max_version": "1.5.0"
+      },
+      "sdk": {
+        "min_version": "2.24.0",
+        "max_version": "2.99.99"
+      },
+      "display": {
+        "icon": {
+          "type": "lucide",
+          "value": "messages-square",
+          "fallback": "message-circle"
+        }
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "httpx",
+          "version_spec": ">=0.27,<1"
+        },
+        {
+          "type": "python_package",
+          "name": "pywin32",
+          "version_spec": ">=306"
+        }
+      ],
+      "capabilities": [],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.garrion233.image-provenance",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.garrion233.image-provenance",
+      "version": "0.1.1",
+      "name": "图片来源凭证 | Image Provenance",
+      "description": "检查图片中的 OpenAI 来源信号（C2PA 内容凭证、SynthID 水印）；可选 Sightengine 补充评分。",
+      "author": {
+        "name": "Garrion233",
+        "url": "https://github.com/Garrion233"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/Garrion233/maibot-image-provenance",
+        "homepage": "https://github.com/Garrion233/maibot-image-provenance",
+        "documentation": "https://github.com/Garrion233/maibot-image-provenance/blob/main/README.md",
+        "issues": "https://github.com/Garrion233/maibot-image-provenance/issues"
+      },
+      "host_application": {
+        "min_version": "1.5.0",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.24.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "send.text",
+        "message.get_by_id",
+        "maisaka.context.resolve_image",
+        "image.get_by_hash"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "plugin_type": "automation",
+      "changelog": "CHANGELOG.md"
+    }
+  },
+  {
+    "id": "github.jinzuan.maimai-daily",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.jinzuan.maimai-daily",
+      "version": "0.1.2",
+      "name": "麦麦琐事 | Maimai Daily",
+      "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。由 DSH 生成，人工仅做了部分测试。 v0.1.2：睡眠与环境、有限食物库存、卫生与厨房门禁、QQ空间说说/配图、热平衡与风场、PersonaProfile/Provider 扩展、可靠性修复。",
+      "author": {
+        "name": "Maimai Daily contributors (DSH-generated)",
+        "url": "https://github.com/jinzuan/maimai-daily"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/jinzuan/maimai-daily",
+        "homepage": "https://github.com/jinzuan/maimai-daily",
+        "documentation": "https://github.com/jinzuan/maimai-daily/blob/main/README.md",
+        "issues": "https://github.com/jinzuan/maimai-daily/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.0.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [
+        "maisaka.proactive.trigger",
+        "config.get",
+        "personality.get_current",
+        "llm.get_available_models",
+        "llm.generate",
+        "api.call"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN"
+      },
+      "plugin_type": "tool",
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "assets/icon.svg",
+          "fallback": "book-open",
+          "background": "#F6F0E0"
+        }
+      }
+    },
+    "assets": {
+      "icon_64": "icons/github.jinzuan.maimai-daily.webp"
+    }
+  },
+  {
+    "id": "com.wocao0.zlibrary-assistant",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "com.wocao0.zlibrary-assistant",
+      "version": "1.0.1",
+      "name": "Zlibrary 助手",
+      "description": "为 MaiBot（麦麦）提供 Z-Library 图书搜索与下载能力：账号池轮换、HTML 封面卡片、下载额度管控与 SSRF 防护。移植自 AstrBot 插件 astrbot_plugin_zlibrary_assistant（OMSociety，MIT）。LLM 可自动调用 zlib_search_books / zlib_download_book / zlib_get_status 三个工具，也支持 /搜书、/额度 命令。",
+      "author": {
+        "name": "WOcao0",
+        "url": "https://github.com/WOcao0"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/WOcao0/maibot_zlibrary_assistant",
+        "homepage": "https://github.com/WOcao0/maibot_zlibrary_assistant",
+        "documentation": "https://github.com/WOcao0/maibot_zlibrary_assistant/blob/main/README.md",
+        "issues": "https://github.com/WOcao0/maibot_zlibrary_assistant/issues"
+      },
+      "host_application": {
+        "min_version": "1.2.0",
+        "max_version": "1.9.99"
+      },
+      "sdk": {
+        "min_version": "2.8.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "aiohttp",
+          "version_spec": ">=3.9.0"
+        },
+        {
+          "type": "python_package",
+          "name": "aiohttp-socks",
+          "version_spec": ">=0.9.0,<1.0"
+        },
+        {
+          "type": "python_package",
+          "name": "Pillow",
+          "version_spec": ">=9.0.0"
+        }
+      ],
+      "plugin_type": "integration",
+      "capabilities": [
+        "send.text",
+        "send.image",
+        "render.html2png",
+        "files.upload",
+        "files.send"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN"
+      }
     }
   }
 ]
