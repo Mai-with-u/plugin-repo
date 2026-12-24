@@ -95277,6 +95277,63 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.2",
+          "tag": "v0.1.2",
+          "commit": "da8b6fa7ee212e5a12aa70a1b6f206b22337bd24",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T12:46:47Z",
+          "release_url": "https://github.com/jinzuan/maimai-daily/releases/tag/v0.1.2",
+          "release_notes": "本插件由生成式 AI（DSH / DeepSeek Harness）生成，人工仅负责测试部分，但是作者也在使用这个插件，边用边改；估计有大量内容无法真实测试到，欢迎反馈。\n\n# 麦麦琐事 v0.1.2\n\nv0.1.2 是 v0.1.1（2026-12-21）之后的公开更新，来自内部 900.84.5 的脱敏快照。v0.1.1 的 tag/release 不改写。\n\n## 本版亮点\n\n- **QQ 空间社交**：内置发说说，可读自己的说说/好友新动态/评论点赞；可点赞、评论、回复；可选 life_phone 菜单。按自己的意愿，不自动刷。\n- **睡眠与环境**：困意/睡眠债/褪黑素；打盹兜底、睡过头不适；睡时消息遮罩与醒后未读抽样/粗览/按序号挑读；尿意/寒冷/连续@可叫醒；22–24点催睡、CO₂ 发闷提示、环境长期适应与个体敏感。\n- **食物与卫生**：20+ 种食品有限库存；食堂/商店/外卖有路程与等待；厕纸/抽纸/洗手液/洗面奶消耗；洗手、擦嘴、洗脸；生熟风险提示。\n- **厨房门禁**：缺厨具会指路；即兴做菜没写步骤也默认需要 prep+stove；洗碗要回厨房，bathroom 不能开火/洗碗。\n- **人体冷热与风场**、**VM 创作工作台 0.7**（外部软件自备）、**PersonaProfile / Provider 扩展与 hook 接缝**、数据护栏与轮转备份、记忆检索评测基线等。\n- **更多**：收支来源/分类/电费开关、分享/约定/主动分享、活动中途逐步结算、观察层补全、若干审计修复。\n\n完整清单见仓库 CHANGELOG.md 与 docs/RELEASE_AUDIT_v0.1.2.md。\n\n## 验证\n\n- 内部全量：**552 tests OK**；质量门/文档一致性 OK。\n- 公开树 compileall OK；相对链接0缺失；无测试夹具/私钥/私人生活费逻辑。\n- 内部 live 900.84.5 已加载27；同日 bathroom 厨房漏洞已修，并用她的 world_state 副本离线模拟：bathroom → missing_tools / need_kitchen；回 home → 葱花炒蛋 started（11分钟）、wash 成功。\n\n## 已知限制\n\n- 实验版，AI 生成；数值为虚构软模拟，不能用于医疗/财务建议。升级前请备份。\n- 部分宿主 wait(seconds=0) 仍可能空转；插件只能提示，不能改宿主。\n- 生熟只做提示，没有疾病概率模型；卫生用品用完暂无补货入口。\n- 生图 API 默认关闭需自填 [qzone_image]；QQ空间需平台登录态；未在所有平台长测。\n- Minecraft 进其他服务器未实现；ComputerProvider adapter、视频候选发现、部分 UI 面板等仍是后续。\n- 本版不含私人生活费逻辑、测试夹具、内部审计或私有部署资料。\n\n## 资产\n\n- maimai-daily-0.1.2.zip — 679197 bytes — SHA256 $zsha\n- stellaris-bridge-tool-0.2.1.zip — 16910 bytes — SHA256 $bsha\n\n许可：本插件 MIT；MaiBot GPL-3.0 / Plugin SDK LGPL-3.0（未随包）；详见 docs/LICENSE_NOTES.md 与 THIRD_PARTY_NOTICES.md。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.jinzuan.maimai-daily",
+            "version": "0.1.2",
+            "name": "麦麦琐事 | Maimai Daily",
+            "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。由 DSH 生成，人工仅做了部分测试。 v0.1.2：睡眠与环境、有限食物库存、卫生与厨房门禁、QQ空间说说/配图、热平衡与风场、PersonaProfile/Provider 扩展、可靠性修复。",
+            "author": {
+              "name": "Maimai Daily contributors (DSH-generated)",
+              "url": "https://github.com/jinzuan/maimai-daily"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/jinzuan/maimai-daily",
+              "homepage": "https://github.com/jinzuan/maimai-daily",
+              "documentation": "https://github.com/jinzuan/maimai-daily/blob/main/README.md",
+              "issues": "https://github.com/jinzuan/maimai-daily/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "maisaka.proactive.trigger",
+              "config.get",
+              "personality.get_current",
+              "llm.get_available_models",
+              "llm.generate",
+              "api.call"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "book-open",
+                "background": "#F6F0E0"
+              }
+            }
+          }
+        },
+        {
           "version": "0.1.1",
           "tag": "v0.1.1",
           "commit": "c8ed9d4a31c6e44532e41c09b0d711c4acfe1226",
