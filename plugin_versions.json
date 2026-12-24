@@ -21061,6 +21061,87 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.11.0",
+          "tag": "v1.11.0",
+          "commit": "7a51e6ef37108b8e449aa04b6a422ffde51b8880",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-24T02:03:12Z",
+          "release_url": "https://github.com/pan-ice/maibot-music/releases/tag/v1.11.0",
+          "release_notes": "## 主要功能\n\n- 在 MaiBot 侧栏打开「音乐控制台」，可编辑点歌设置、调整平台顺序、管理 Cookie，也可搜歌、试听和顺序播放歌单。浏览器试听不会向聊天发送消息。\n- 每个群聊或私聊可共用一张会话歌单（试用）。发送 `/歌单 添加 晴天` 后用 `/歌单 确认` 收藏，再用 `/歌单 列表` 查看编号、`/歌单 播放 1` 播放。支持引用添加、搜索和导出文本。\n- 控制台支持创建独立歌单，也可以给已有会话添加歌曲。移除曲目、清空会话歌单或删除独立歌单前均需确认。\n- 新增「音频文件」发送方式。在支持分块上传的 SnowLuma 或 NapCat 连接中，大文件可分块暂存，校验后作为一份完整附件发送。\n- 网易云音乐、QQ 音乐、酷狗音乐和 B 站支持独立开启 Cookie 自动续期（**测试项**）。四个平台均未完成真实账号换发验证。\n\n## 修复与调整\n\n- 群内添加者可移除自己的歌曲，群主和管理员可移除其他人的歌曲并二次确认清空。合并身份后按实际发消息的 QQ 号核验群权限。\n- 修复身份合并后的私聊大文件发送。文件统一由 MaiBot 按会话投递，提交后未收到确认时不会自动重发。\n- 修复 QQ 音乐补查详情时可能使用其他曲目音源的问题，改进歌单查重和凭证读写失败后的恢复。\n- 自动解析分享消息最多等待 20 秒，超时且未确认发送时放行原消息。显式点歌不受这一时限限制。\n- 四个平台均可在未填写 Cookie 时参与排序。自动点歌遇到无法播放的来源会按顺序继续尝试。\n\n## 安装与升级\n\n- **最低要求已提高至 MaiBot 1.3.6 和插件 SDK 2.12.0**。本版声明支持 MaiBot 1.3.6–1.5.99、SDK 2.12.0–2.24.99，包含 MaiBot 1.5.0。\n- 下载附件 `maibot-music-v1.11.0.zip`，通过 MaiBot 的 ZIP 安装功能导入，或解压至 `plugins/`。手动升级前请备份配置和插件数据，保留 `webui.json` 与 `webui.html`，并允许插件读取会话列表。\n- **WebUI 登录者拥有音乐插件管理权限**，可修改凭证和管理所有歌单，请仅向可信管理者开放。歌单保存在 MaiBot 实例的 `data/plugins/github.pan-ice.music/playlists.sqlite3`。\n- 首次使用自动点歌，请在「平台状态」中设置平台顺序。也可直接指定平台，例如 `/点歌 网易云 晴天`。\n\n[使用说明](https://github.com/pan-ice/maibot-music/blob/v1.11.0/README.md) · [合并请求 #14](https://github.com/pan-ice/maibot-music/pull/14) · [完整变更](https://github.com/pan-ice/maibot-music/compare/v1.9.2...v1.11.0)",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.pan-ice.music",
+            "version": "1.11.0",
+            "plugin_type": "media",
+            "name": "音乐插件",
+            "description": "支持网易云、QQ 音乐、B 站和酷狗的点歌、歌单与在线试听，可发送音乐卡片、语音和音频文件。",
+            "author": {
+              "name": "磐冰",
+              "url": "https://github.com/pan-ice"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/pan-ice/maibot-music",
+              "issues": "https://github.com/pan-ice/maibot-music/issues"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon-square.png"
+              }
+            },
+            "host_application": {
+              "min_version": "1.3.6",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.12.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              },
+              {
+                "type": "python_package",
+                "name": "cryptography",
+                "version_spec": ">=42.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "opencc",
+                "version_spec": ">=1.1.9,<2"
+              },
+              {
+                "type": "python_package",
+                "name": "packaging",
+                "version_spec": ">=24"
+              },
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.custom",
+              "llm.generate",
+              "api.call",
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.9.2",
           "tag": "v1.9.2",
           "commit": "e122eda0abd31e403876fd7b6799bc5784bce698",
