@@ -94460,6 +94460,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.6",
+          "tag": "v0.1.6",
+          "commit": "082343fb713422b33cbe4aac8495758e67602251",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-24T16:13:21Z",
+          "release_url": "https://github.com/nekowoaini/maibot-jargon-scout/releases/tag/v0.1.6",
+          "release_notes": "## 0.1.6 — 更名「梗词侦察兵」与商店介绍优化\n\n### 变更\n- **显示名改为「梗词侦察兵」**：避免与第三方「梗百科」插件重名混淆；插件 ID（`github.nekowoaini.maibot-jargon-scout`）与本地词库数据目录完全不变，老用户升级后 1 万+ 词库与人工词条无缝保留。\n- **WebUI 侧栏同步更名**：`webui.json` 的 `workspace_title` 与页面标题同步更新。\n- **商店介绍文案精简重构**：参考插件中心头部插件风格，改为「一句话核心作用 + 用户可感知功能点」（68 字），去掉内部实现术语；README 新增一句话标语与「插件信息」表，修正麦麦仓库链接笔误，展示图标改为 `radar`。\n- **补齐根目录 `CHANGELOG.md`**：与根 `_manifest.json` 的 `changelog` 路径对齐。\n\n### 功能说明\n完整功能与修复内容同 v0.1.5（词义直达回复模型、慢搜索后台落库回填、纯数字梗抽取、超时与 Bing 兜底修复等），本版本无逻辑变更，重装或覆盖更新即可。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.nekowoaini.maibot-jargon-scout",
+            "version": "0.1.6",
+            "name": "梗词侦察兵",
+            "description": "让麦麦秒懂群里的梗、缩写和网络热词：自动识别陌生词并联网查义，内置 1 万+ 本地词库越用越聪明，支持数字梗、词库可视化管理与人工纠错。",
+            "author": {
+              "name": "秋刀鱼",
+              "url": "https://github.com/nekowoaini"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/nekowoaini/maibot-jargon-scout",
+              "homepage": "https://github.com/nekowoaini/maibot-jargon-scout",
+              "documentation": "https://github.com/nekowoaini/maibot-jargon-scout#readme",
+              "issues": "https://github.com/nekowoaini/maibot-jargon-scout/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.17.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "chat",
+            "capabilities": [
+              "web.search",
+              "llm.generate",
+              "chat.get_all_streams"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "radar",
+                "fallback": "search",
+                "background": "#1a1a2e"
+              }
+            }
+          }
+        },
+        {
           "version": "0.1.4",
           "tag": "v0.1.4",
           "commit": "e0ec5ff23ac7758f362f1fe70713aad3a6a4a868",
