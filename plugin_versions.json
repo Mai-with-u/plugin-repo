@@ -94832,6 +94832,67 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.garrion233.image-provenance",
+      "manifest_id": "github.garrion233.image-provenance",
+      "repositoryUrl": "https://github.com/Garrion233/maibot-image-provenance",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "tag": "v0.1.1",
+          "commit": "104c5e17d6a91087c6f515e5b3691ea310b5b330",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-21T11:43:13Z",
+          "release_url": "https://github.com/Garrion233/maibot-image-provenance/releases/tag/v0.1.1",
+          "release_notes": "# 更新日志\n\n## 0.1.1 — 2026-12-21\n\n### 修复\n\n- 0.1.0 在 MaiBot 1.5.0 中加载失败。现在已修复，升级到 0.1.1 后可正常加载。\n\n## 0.1.0 — 2026-12-21\n\n### 新增\n\n- 新增 MaiBot 1.5.0+ 图片来源凭证插件：通过 Planner 可选工具 `image_provenance_check` 或 `/AI吗` 指令检查图片中的 OpenAI 来源信号（C2PA 内容凭证 / SynthID 水印）。\n- 支持同条消息带图或引用图片消息；工具用 `msg_id` + `image_index` 指向图片。\n- 可选 Sightengine genai 补充评分，默认关闭，仅在 OpenAI 成功返回且未检出时调用。\n- 配置项：OpenAI API Key/地址/超时/代理/CA/图片数/明细开关，以及 Sightengine 凭据。\n- 明确的文案边界：未检出不能证明不是 AI 生成，也不是通用 AI 检测器。\n\n### 其他\n\n- 本插件为独立重写；没有复制参考项目的源代码或 logo。许可证与致谢见 `THIRD_PARTY_NOTICES.md` 和 README。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.garrion233.image-provenance",
+            "version": "0.1.1",
+            "name": "图片来源凭证 | Image Provenance",
+            "description": "检查图片中的 OpenAI 来源信号（C2PA 内容凭证、SynthID 水印）；可选 Sightengine 补充评分。",
+            "author": {
+              "name": "Garrion233",
+              "url": "https://github.com/Garrion233"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Garrion233/maibot-image-provenance",
+              "homepage": "https://github.com/Garrion233/maibot-image-provenance",
+              "documentation": "https://github.com/Garrion233/maibot-image-provenance/blob/main/README.md",
+              "issues": "https://github.com/Garrion233/maibot-image-provenance/issues"
+            },
+            "host_application": {
+              "min_version": "1.5.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "send.text",
+              "message.get_by_id",
+              "maisaka.context.resolve_image",
+              "image.get_by_hash"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "automation",
+            "changelog": "CHANGELOG.md"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
