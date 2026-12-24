@@ -79310,6 +79310,112 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.0",
+          "tag": "1.5.0",
+          "commit": "4187ebf620b0953a04f407ecbb92da9b2e37c733",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-24T09:55:46Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_bilibili/releases/tag/1.5.0",
+          "release_notes": "## 主要更新\n\n- **免打扰时段（Quiet Hours）**\n  - 在「订阅推送」分区新增 4 项中文配置（默认关闭，支持配置热更新）：`启用免打扰时段`、`免打扰开始时间`（默认 `23:00`）、`免打扰结束时间`（默认 `08:00`）、`免打扰处理方式`。\n  - 支持跨午夜与同日时段；起止相同或格式非法时安全忽略并记录告警日志。\n  - `mute_at_all`（默认）：免打扰时段内正常推送并保留个人 `@提醒`，仅取消群 `@全体成员`。\n  - `delay`：免打扰时段内推进游标不阻塞后续检测，将消息暂缓至免打扰结束后自动补发，不触发失败通知；若到点后首次发送失败，再按配置的 `retry_max_attempts` 进入正常自动重试或管理员告警流程。\n- **WebUI 可视化过滤与提醒表单**\n  - 升级为全中文 8 项动态/直播过滤复选框 + 2 项群 `@全体` 复选框 + 独立多行正则/关键词输入框（含空格正则自动加引号提交，保持原有命令与 `page_save` 接口完全兼容）。\n  - 点击「编辑」精准回填全部复选框与正则，表格「过滤与提醒」列改为中文标签展示并支持中英文关键字搜索。\n- **WebUI 运行状态与诊断面板 + 批量队列操作**\n  - 新增脱敏运行状态卡片面板（绝不暴露任何登录凭据明文），直观展示登录方式与脱敏账号 UID、免打扰状态、最近成功推送时间、连续风控计数、退避中的 UP 主及队列概览。\n  - 待处理列表新增 `deferred`（免打扰暂缓与预计发送时间）展示，并提供「全部立即重试」和「清除全部失败记录」批量操作。\n\n## 兼容范围与校验\n\n- **MaiBot**：`1.4.4` – `1.5.99`（已核验 `v1.5.0` 契约，21 个组件）\n- **MaiBot Plugin SDK**：`2.23.0` – `2.99.99`（已在真实 `2.23.0` 与 `2.24.0` 下通过 140 项测试）\n- **SnowLuma 适配器**：`>=1.3.1,<2`\n\n```text\n406a9f3dc39c78b85ce4e4c7900ef5d04e95f64ed00153fe86c8cff6f080bcce  maibot-plugin-bilibili-1.5.0.zip\n```",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.sora-maru.bilibili",
+            "version": "1.5.0",
+            "name": "Bilibili 动态与直播订阅",
+            "description": "移植自 Soulter 的 AstrBot Bilibili 插件，适配 MaiBot 与 SnowLuma",
+            "author": {
+              "name": "sora-maru（MaiBot移植）；Soulter 及原项目贡献者（上游）",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "AGPL-3.0-only",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_bilibili",
+              "homepage": "https://github.com/sora-maru/maibot_plugin_bilibili",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_bilibili#readme",
+              "issues": "https://github.com/sora-maru/maibot_plugin_bilibili/issues"
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "plugin",
+                "id": "maibot-team.snowluma-adapter",
+                "version_spec": ">=1.3.1,<2"
+              },
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": ">=17.4.1,<18"
+              },
+              {
+                "type": "python_package",
+                "name": "curl_cffi",
+                "version_spec": ">=0.14.0,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "pycryptodomex",
+                "version_spec": ">=3.23.0"
+              },
+              {
+                "type": "python_package",
+                "name": "brotli",
+                "version_spec": ">=1.2.0"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=8.2,<9"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=11"
+              },
+              {
+                "type": "python_package",
+                "name": "jinja2",
+                "version_spec": ">=3.1.6,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.12,<4"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "send.forward",
+              "render.html2png",
+              "chat.get_all_streams",
+              "chat.open_session",
+              "llm.generate",
+              "api.call",
+              "webui.claim_upload"
+            ],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/Astrbot.png"
+              }
+            }
+          }
+        },
+        {
           "version": "1.4.0",
           "tag": "1.4.0",
           "commit": "93644a420eb7c2d96e7ac8425ec34e20cfb5cd98",
