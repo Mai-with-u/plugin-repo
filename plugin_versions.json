@@ -94637,6 +94637,72 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.YangZhaomomo.long-screenshot-reader",
+      "manifest_id": "github.YangZhaomomo.long-screenshot-reader",
+      "repositoryUrl": "https://github.com/YangZhaomomo/maibot-long-screenshot-reader",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "tag": "v0.1.0",
+          "commit": "3d63499ae5054e4286939e106b97acea0f9831ac",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-23T16:38:33Z",
+          "release_url": "https://github.com/YangZhaomomo/maibot-long-screenshot-reader/releases/tag/v0.1.0",
+          "release_notes": "第一个版本。\n\n- 私聊里的长截图（默认高宽比 ≥ 2.5、高 ≥ 1600 像素）按原分辨率在气泡之间的空白处切段，交给能看图的模型逐段转写；转写作为一段文字插在图片后面，原图不动。\n- 分得清说话人：靠右的是截图的人，靠左的私聊用标题栏名字、群聊用气泡上方的昵称。不是聊天界面的图按段落转写。\n- 找不到空白行时（自定义聊天壁纸、大图）改用重叠切法，拼接时去掉重复的行。\n- 模型：默认用 MaiBot 的识图模型任务（`vlm`），也可以用 `model_name` 直接指定模型。没有可用模型时只在日志里提示一次，长截图按原图处理。\n- 某一段没识别出来会在转写里注明；全部失败或超时则不改消息。\n- 日志只记尺寸、段数、耗时和字数，不记转写内容。\n\n安装和配置见 [README](https://github.com/YangZhaomomo/maibot-long-screenshot-reader#readme)。需要 MaiBot 1.5.x 和一个能看图的模型。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.YangZhaomomo.long-screenshot-reader",
+            "version": "0.1.0",
+            "name": "长截图转写",
+            "description": "把聊天记录长截屏按原分辨率切段，用能看图的模型逐段转写成文字（分左右说话人），插到图片后面，让规划器、回复器和聊天总结都能读到。",
+            "author": {
+              "name": "喜多砂糖",
+              "url": "https://github.com/YangZhaomomo/maibot-long-screenshot-reader"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/YangZhaomomo/maibot-long-screenshot-reader"
+            },
+            "host_application": {
+              "min_version": "1.5.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.21.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.26"
+              }
+            ],
+            "capabilities": [
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "media",
+            "changelog": "CHANGELOG.md"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
