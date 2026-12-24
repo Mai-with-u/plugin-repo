@@ -82355,6 +82355,73 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.7.0",
+          "tag": "1.7.0",
+          "commit": "ee0f3251d3205b6b506b93d76fdc50aa632f6f23",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-24T09:23:14Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_personal_assistant_webui/releases/tag/1.7.0",
+          "release_notes": "修复艾特周期与热重载缺陷，新增每月/固定间隔周期、失败退避重试、聊天暂停恢复、WebUI 导入导出/附件预览及浏览器 CI",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.sora-maru.personal-assistant-webui",
+            "version": "1.7.0",
+            "name": "个人备忘助手 WebUI",
+            "description": "创建可持久化的定时备忘提醒，到期由麦麦自然地通知你；通过 WebUI 管理单次、每日、工作日和每周任务，支持暂停恢复、批量清理与图片文件附件。",
+            "author": {
+              "name": "sora-maru；基于 LDrumDusk 个人备忘助手修改",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_personal_assistant_webui",
+              "homepage": "https://github.com/sora-maru/maibot_plugin_personal_assistant_webui",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_personal_assistant_webui/blob/main/README.md",
+              "issues": "https://github.com/sora-maru/maibot_plugin_personal_assistant_webui/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3,<1"
+              }
+            ],
+            "plugin_type": "tool",
+            "capabilities": [
+              "config.get",
+              "llm.generate",
+              "send.text",
+              "send.image",
+              "send.custom",
+              "chat.get_stream_by_user_id",
+              "chat.get_stream_by_group_id",
+              "message.get_by_id",
+              "image.get_by_hash"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "calendar-clock"
+              }
+            }
+          }
+        },
+        {
           "version": "1.6.0",
           "tag": "1.6.0",
           "commit": "9493b44796cec470bc05aa6eade87f9378bc8d02",
