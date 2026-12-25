@@ -4629,7 +4629,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.plastic-memory",
-      "version": "0.4.8",
+      "version": "0.4.9",
       "name": "塑料内存条 (Plastic Memory)",
       "description": "为麦麦提供自我演化接口（全局 my_memory.md 与按聊天流隔离的 chat_notes），在 planner / 时机判断 / replyer 请求中注入演化指令与剩余空间；麦麦可通过工具向接口写入演化指令，实现写入即自我演化。",
       "author": {
@@ -4645,11 +4645,11 @@
       },
       "host_application": {
         "min_version": "1.2.5",
-        "max_version": "1.3.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.8.1",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [],
       "capabilities": [
@@ -4797,7 +4797,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.fetch-url",
-      "version": "0.4.4",
+      "version": "0.4.5",
       "name": "网页抓取 (Fetch URL)",
       "description": "提供 fetch_url 工具：抓取任意 URL，网页 / PDF 通过 jina.ai Reader（或本地 markdownify / pypdf 兜底）转为 Markdown，图片按入站/VLM 双路径处理后直接回传给麦麦观察。支持抓取结果内存缓存、JSON 友好展示、页面元信息、分页读取、超长内容 LLM 总结、VLM 图片描述替换 alt 文本。同时提供公开 @API fetch_url 供其他插件调用（图片默认返回文字描述，return_image=true 时回传图片），并提供 LRS describe_procedures@1 / invoke_procedure@1 可选集成（procedure_id=fetch_url.fetch）。",
       "author": {
@@ -4813,11 +4813,11 @@
       },
       "host_application": {
         "min_version": "1.2.5",
-        "max_version": "1.3.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.8.1",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -5007,7 +5007,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.maibot-corpus-callosum",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "name": "神经闭环反馈",
       "description": "给 replyer 一条内部再审通道：当回复器认为规划器的回复请求与聊天流严重不符时，可驳回发送并要求规划器重新思考，再审理由经内部上下文注入回规划器思考循环，全程聊天对象不可见。",
       "author": {
@@ -5022,12 +5022,12 @@
         "issues": "https://github.com/yufei-pan/maibot-corpus-callosum/issues"
       },
       "host_application": {
-        "min_version": "1.0.0",
-        "max_version": "1.3.99"
+        "min_version": "1.4.4",
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.5.1",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [],
       "plugin_type": "extension",
@@ -5307,7 +5307,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.impression-card",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "name": "印象卡片 (Impression Card)",
       "description": "为麦麦引入一套欢乐向的好感度 / 印象系统：群友可用 /卡片 查询自己（或他人）的印象卡（顶部 title bar 含头像/昵称/别名与好感度数字，下方横向 0-10 好感量表条可双向越界，主区域左侧多维属性雷达、右侧人物印象笔记）。麦麦可通过工具给某人某项加减分并以【系统通知】RPG 风格播报，也可调用 send_impression_card 主动发送印象卡；维度任意多项（默认 22 项），卡面只显示最极端 5 项；数值无上下限（顶出/凹陷更好玩）。图片支持 webp/动图/apng/png/gif/jpg 多格式，动图首帧即完整信息。数据本地存储、跨私聊/群聊共用。新用户结合 PersonInfo 印象与最近聊天由 LLM 冷启动生成。",
       "author": {
@@ -5323,11 +5323,11 @@
       },
       "host_application": {
         "min_version": "1.2.5",
-        "max_version": "1.3.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.8.1",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -5348,7 +5348,6 @@
         "database.get",
         "knowledge.search",
         "person.get_id",
-        "person.get_id_by_name",
         "person.get_value",
         "message.build_readable",
         "render.html2png",
@@ -7951,7 +7950,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.world-clock",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "name": "世界时钟（World Clock）",
       "description": "在 Maisaka 规划器与回复器请求模型前，把 Host 注入的无时区时间提示改写（或追加）为带 IANA 与缩写的本地时间 / 世界时间块。默认展示进程本地时区，并附加 Asia/Shanghai 与 UTC（与本地相同时自动去重）。",
       "author": {
@@ -7967,11 +7966,11 @@
       },
       "host_application": {
         "min_version": "1.0.0",
-        "max_version": "1.3.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.5.1",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [],
       "capabilities": [],
@@ -13104,11 +13103,11 @@
       },
       "host_application": {
         "min_version": "1.2.0",
-        "max_version": "1.3.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.8.0",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [],
       "capabilities": [
@@ -13882,7 +13881,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.maifetch",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "name": "maifetch（麦麦状态）",
       "description": "让麦麦了解自己：版本、平台、插件与工具、模型用量、在线时长（可选硬件信息）。提供规划器工具、规划器自身信息注入与 /maifetch 状态卡片图。",
       "author": {
@@ -13898,11 +13897,11 @@
       },
       "host_application": {
         "min_version": "1.3.1",
-        "max_version": "1.3.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.8.2",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -22446,9 +22445,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.ling-cay.cayrememberyou",
-      "version": "3.12.0",
+      "version": "4.0.0",
       "name": "CAYRememberYou（跨群记忆）",
-      "description": "跨群记忆：检索其他群聊里说过的话并自然提及；可读取 QQ 空间好友动态与指定人的空间（通过 Maizone）。默认纯本地关键词检索，不消耗任何 Token；空间与向量语义均为可选开关。",
+      "description": "让麦麦记得你在其他群聊里说过的话，并在合适时机自然提起。v4.0：记忆管理命令（关于/忘掉/恢复）、相似记忆去重、智能触发、自定义同义词。默认纯本地关键词检索，不消耗任何 Token；向量语义为可选开关。",
       "author": {
         "name": "LING",
         "url": "https://github.com/Ling-CAY"
@@ -22460,34 +22459,17 @@
       },
       "host_application": {
         "min_version": "1.3.6",
-        "max_version": "1.4.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.9.0",
-        "max_version": "2.23.99"
+        "max_version": "2.24.99"
       },
-      "dependencies": [
-        {
-          "type": "python_package",
-          "name": "httpx",
-          "version_spec": ">=0.0.1"
-        },
-        {
-          "type": "python_package",
-          "name": "json5",
-          "version_spec": ">=0.0.1"
-        },
-        {
-          "type": "python_package",
-          "name": "bs4",
-          "version_spec": ">=0.0.1"
-        }
-      ],
+      "dependencies": [],
       "plugin_type": "data",
       "capabilities": [
         "send.text",
-        "llm.embed",
-        "api.call"
+        "llm.embed"
       ],
       "i18n": {
         "default_locale": "zh-CN",
@@ -28024,7 +28006,7 @@
       "manifest_version": 2,
       "id": "maibot-mai-student",
       "name": "麦麦生活-可能是学生",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "麦麦的学生日常：初中、高中、大学三种学段，读取 MaiBot 当前人设来定开局、兴趣、口吻与大学专业。课表、放学、自由活动、食堂与校外吃饭、宿舍琐事及可选的宿主联网资料各有真实层次。低压档轻松混日子，也有损友、吐槽和活人感。极低的Token开销，满血版需要和麦麦身体插件联动",
       "author": {
         "name": "Evil双子",
@@ -28313,7 +28295,7 @@
       "id": "github.jinzuan.maimai-daily",
       "version": "0.1.3",
       "name": "麦麦琐事 | Maimai Daily",
-      "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。由 DSH 生成，人工仅做了部分测试。 v0.1.2：睡眠与环境、有限食物库存、卫生与厨房门禁、QQ空间说说/配图、热平衡与风场、PersonaProfile/Provider 扩展、可靠性修复。 v0.1.3：外卖待取进列表、到点提醒不被安静时段吞、观测站运行状态(QQ心跳/余额402)。 分享提醒自适应/生蛋味觉/食物错误hint。 21–23点睡眠窗/褪黑素提前。 卫生间久留轻提醒。",
+      "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。由 DSH 生成，人工仅做了部分测试。 v0.1.2：睡眠与环境、有限食物库存、卫生与厨房门禁、QQ空间说说/配图、热平衡与风场、PersonaProfile/Provider 扩展、可靠性修复。 v0.1.3：外卖待取进列表、到点提醒不被安静时段吞、观测站运行状态(QQ心跳/余额402)。 分享提醒自适应/生蛋味觉/食物错误hint。 21–23点睡眠窗/褪黑素提前。 卫生间久留轻提醒。 卫生间禁auto-doze/低能量回家睡。",
       "author": {
         "name": "Maimai Daily contributors (DSH-generated)",
         "url": "https://github.com/jinzuan/maimai-daily"
