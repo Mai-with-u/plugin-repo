@@ -46533,7 +46533,13 @@
         }
       ],
       "ignored_tags": [],
-      "rejected_releases": []
+      "rejected_releases": [
+        {
+          "tag": "1.2.0",
+          "version": "1.2.0",
+          "error": "host_application.max_version 第一位和第二位不能填写 99 或 999"
+        }
+      ]
     },
     {
       "id": "org.mai-mai.file-reader",
@@ -95339,7 +95345,7 @@
           "tag": "v0.1.3",
           "commit": "e019cc35da19aea33f87d47c2a61295cf1e6ce03",
           "prerelease": false,
-          "yanked": false,
+          "yanked": true,
           "published_at": "2026-12-24T17:52:30Z",
           "release_url": "https://github.com/jinzuan/maimai-daily/releases/tag/v0.1.3",
           "release_notes": "﻿本插件由生成式 AI（DSH / DeepSeek Harness）生成，人工仅负责测试部分，但是作者也在使用这个插件，边用边改；估计有大量内容无法真实测试到，欢迎反馈。\n\n# 麦麦琐事 v0.1.3 补丁\n\nv0.1.2 的补丁（2026-12-25），来源内部 900.84.6 的脱敏快照；v0.1.2 tag/release 保留不改。\n\n## 修了什么\n\n- **外卖待取可见**：life_food list 现在带 pending_purchase（待取/在途、剩余分钟、claim_payload）与内容提示；到点用同 def_id/qty/via 的 action=buy 领取。\n- **到点提醒不再被安静时段吞**：food_purchase/cook/improvise/order 等世界到点事件、约定 follow-up 在 quiet 时段仍会送达（睡着仍不叫）；社交/分享/idle 的静音不变。\n- **观测站运行状态**：snapshot.runtime + observer 顶部状态条：QQ/NapCat 心跳 online/good/age（超时/离线）、近30分钟余额/402 报错、warning/error 计数。\n- 起因：12-24 23:06 外卖鸡蛋到点被 quiet 拦、list 看不到待取，01:19 satiety 0.008。上线后 01:50 她收到提醒，list 显示待取鸡蛋并领取2份，satiety 回到 0.2。\n\n## 验证\n\n- **556 tests OK**；新增 runtime_health / takeout 回归，更新 quiet 断言。\n- 900.84.6 live 01:49:20 loaded27；01:49:50 补发提醒；01:50:07 list 显示待取；01:50:16 领取成功。\n- runtime_health 实测 QQ online（心跳9.7s）、warnings10、errors0、近30min余额错误0。\n- 公开树 compileall/链接/脱敏扫描通过；无 tests/私人生活费/内部地址。\n\n## 已知限制\n\n- 运行状态依赖 logs/app_*.jsonl（可用 MAIBOT_LOG_DIR 覆盖）；路径不符时显示 unknown。\n- 其它已知限制同 v0.1.2（AI 生成、软模拟、生熟仅提示等）。\n\n## 资产\n\n- maimai-daily-0.1.3.zip — 685437 bytes — SHA256 $zsha\n- stellaris-bridge-tool-0.2.1.zip — 16910 bytes — SHA256 $bsha\n\n许可：本插件 MIT；MaiBot GPL-3.0 / Plugin SDK LGPL-3.0（未随包）。",
@@ -95506,7 +95512,13 @@
         }
       ],
       "ignored_tags": [],
-      "rejected_releases": []
+      "rejected_releases": [
+        {
+          "tag": "v0.1.3",
+          "version": "0.1.3",
+          "error": "已发布版本 0.1.3 的 commit 被修改（actual f7503784f29df3223718ef8130e7df710fe9285e / expected e019cc35da19aea33f87d47c2a61295cf1e6ce03）"
+        }
+      ]
     },
     {
       "id": "com.wocao0.zlibrary-assistant",
