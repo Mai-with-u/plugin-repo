@@ -96191,6 +96191,81 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.1.1",
+          "tag": "v1.1.1",
+          "commit": "de88830c355976dd289090cc508a2fe9ff2f318d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-26T14:39:53Z",
+          "release_url": "https://github.com/Ccchiiiho/maibot-slowpoke/releases/tag/v1.1.1",
+          "release_notes": "- 严格 dHash 匹配默认至少间隔 60 分钟才直接提醒。可通过 `detection.phash_min_age_minutes` 调整，设为 0 时沿用通用最小间隔。\r\n- 窗口内的资讯图仍可通过向量召回交给 Decision 判断。边缘 dHash 复核、SHA-256 和 URL 匹配继续沿用通用间隔。\r\n- 多图消息按 dHash 查重时，当前每张图都必须一一匹配到同一条历史消息，顺序不限。只命中部分图片或缺少图片指纹时，不凭 dHash 判整组重复。\n\n[完整变更](https://github.com/Ccchiiiho/maibot-slowpoke/compare/v1.1.0...v1.1.1)",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chiho.slowpoke",
+            "version": "1.1.1",
+            "name": "火星救援",
+            "description": "群聊旧闻、旧图检测。复用宿主识图与 Embedding，近期重复分群检测，疑似旧闻由 Decision 初判、Planner 自主选工具核查。",
+            "author": {
+              "name": "Chiho",
+              "url": "https://github.com/Ccchiiiho"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Ccchiiiho/maibot-slowpoke",
+              "homepage": "https://github.com/Ccchiiiho/maibot-slowpoke"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "management",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "radar"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27"
+              }
+            ],
+            "capabilities": [
+              "database.get",
+              "message.get_recent",
+              "maisaka.proactive.trigger",
+              "web.search",
+              "image.get_by_hash",
+              "llm.embed",
+              "llm.generate",
+              "personality.get_current",
+              "config.get",
+              "send.text",
+              "send.hybrid",
+              "frequency.get_adjust"
+            ],
+            "changelog": "CHANGELOG.md",
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.1.0",
           "tag": "v1.1.0",
           "commit": "09bda465d30177d0a016a4b92ecb091002f4de78",
