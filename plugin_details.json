@@ -4629,7 +4629,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.plastic-memory",
-      "version": "0.4.9",
+      "version": "0.4.10",
       "name": "塑料内存条 (Plastic Memory)",
       "description": "为麦麦提供自我演化接口（全局 my_memory.md 与按聊天流隔离的 chat_notes），在 planner / 时机判断 / replyer 请求中注入演化指令与剩余空间；麦麦可通过工具向接口写入演化指令，实现写入即自我演化。",
       "author": {
@@ -5124,7 +5124,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.rss-reader",
-      "version": "0.4.3",
+      "version": "0.5.1",
       "name": "麦麦 RSS 阅读器",
       "description": "订阅 RSS 源，将新内容注入 Maisaka 上下文并触发主动处理；提供 Tool 与 /rss 命令供麦麦与用户查阅订阅。",
       "author": {
@@ -5139,12 +5139,12 @@
         "issues": "https://github.com/yufei-pan/MaiBot-rss-reader/issues"
       },
       "host_application": {
-        "min_version": "1.0.0",
-        "max_version": "1.3.99"
+        "min_version": "1.0.9",
+        "max_version": "1.5.99"
       },
       "sdk": {
-        "min_version": "2.5.1",
-        "max_version": "2.16.99"
+        "min_version": "2.6.0",
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -5307,7 +5307,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.impression-card",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "name": "印象卡片 (Impression Card)",
       "description": "为麦麦引入一套欢乐向的好感度 / 印象系统：群友可用 /卡片 查询自己（或他人）的印象卡（顶部 title bar 含头像/昵称/别名与好感度数字，下方横向 0-10 好感量表条可双向越界，主区域左侧多维属性雷达、右侧人物印象笔记）。麦麦可通过工具给某人某项加减分并以【系统通知】RPG 风格播报，也可调用 send_impression_card 主动发送印象卡；维度任意多项（默认 22 项），卡面只显示最极端 5 项；数值无上下限（顶出/凹陷更好玩）。图片支持 webp/动图/apng/png/gif/jpg 多格式，动图首帧即完整信息。数据本地存储、跨私聊/群聊共用。新用户结合 PersonInfo 印象与最近聊天由 LLM 冷启动生成。",
       "author": {
@@ -9700,7 +9700,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.lunagentic-research-swarm",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "name": "麦麦深度调查组 (Lunagentic Research Swarm)",
       "description": "面向 MaiBot 的深度研究智能体蜂群。~~雷霆大思考~~ + 预算系统。Lunagentic = Luna + agentic：以 agentic research swarm 协调多代专职智能体——拆题、检索证据、互相质疑、压缩上下文，并在时间与 credits 预算下持续产出带统计的中间报告与最终结论。开箱即用：九个内置角色、多引擎网页搜索（ddgs / SearXNG / Tavily / You）、记忆/知识库查询、embedding 索引历史调查与质量反馈（含踩过的坑）以便后续改进；可暂停/继续。适合把有竞争力的快模型与大型知识模型组合使用。架构可扩展（其它插件可注册角色与工具）。推荐搭配 fetch-url 抓取全文。",
       "author": {
@@ -9713,11 +9713,11 @@
       },
       "host_application": {
         "min_version": "1.2.5",
-        "max_version": "1.3.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.8.1",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -11164,7 +11164,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "omsociety.bilicaption",
-      "version": "1.2.1",
+      "version": "1.4.0",
       "name": "B站视频字幕解读",
       "description": "提供 bili_view 工具：按 BV 号、av 号、视频链接或短链读取 B 站视频字幕，供 bot 理解与总结视频内容；登录凭据通过配置页扫码获得",
       "author": {
@@ -11176,12 +11176,12 @@
         "repository": "https://github.com/OMSociety/maibot_plugin_bilicaption"
       },
       "host_application": {
-        "min_version": "1.4.8",
-        "max_version": "1.4.99"
+        "min_version": "1.5.0",
+        "max_version": "1.5.99"
       },
       "sdk": {
-        "min_version": "2.23.0",
-        "max_version": "2.23.99"
+        "min_version": "2.24.0",
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -14602,9 +14602,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "org.mai-mai.file-reader",
-      "version": "1.11.5",
+      "version": "2.0.0",
       "name": "文件读取（File Reader）",
-      "description": "解析 QQ 群/私聊上传的文件（pdf/docx/xlsx/pptx/epub/html/csv/zip/代码/文本/音频/视频/图片等），分块后做「向量 + BM25」混合检索，把最相关内容注入 LLM 上下文，实现低开销文件问答。音频经 Omni 模型转写、视频经视觉模型理解后入库，追问免费。文件内嵌图片（docx/pptx/xlsx 内 media、扫描件 PDF 整页、zip 内图片）与直接发送的图片文件经宿主 vlm 任务生成描述后一并入库，走宿主已配的视觉模型、无需额外密钥。图片送模型前先本地压缩（长边 2048、WebP q85 起、渐进降质到 q70 地板），把超大图救回可识别范围并省下传输字节。音视频与图片均有大小/尺寸闸门、每日预算与部分放行策略，超限只登记不解析、正文照常读取。BM25 分词可选 jieba（默认零依赖的二元组）。URL 下载默认只允许 QQ 文件域并拒绝内网地址。参考 astrbot_plugin_file_reader_pro 移植。",
+      "description": "读取 QQ 群/私聊上传的文档、代码、压缩包、音视频与图片，按「向量 + BM25 关键词」混合检索后把相关片段注入模型上下文，实现低成本文件问答。支持 PDF/Word/Excel/PPT/EPUB/HTML/代码/文本等格式；音频经 Omni 转写、视频与图片经视觉模型理解后入库，追问不再重复调用模型。向量模型可选（auto 自动降级纯词法 / off 纯词法）；会话库落盘持久化，重启后文件仍可读；配置精简为 42 个中文可见项。URL 下载默认白名单校验并拒绝内网地址，TLS 证书校验恒开启。",
       "author": {
         "name": "orge-8",
         "url": "https://github.com/orge-8"
@@ -14615,11 +14615,11 @@
       },
       "host_application": {
         "min_version": "1.2.0",
-        "max_version": "1.4.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.5.1",
-        "max_version": "2.23.99"
+        "max_version": "2.24.99"
       },
       "plugin_type": "data",
       "dependencies": [
@@ -15588,9 +15588,9 @@
     "id": "org.civetc.char-recog",
     "manifest": {
       "manifest_version": 2,
-      "version": "0.8.2",
+      "version": "0.11.0",
       "name": "角色识别",
-      "description": "按角色标注、训练与版本管理（每角色一个二分类模型）；自动识别收到的图片中的角色并添加上下文提示。基于 SengokuCola/MaiSelfPlugin 泛化改造。",
+      "description": "识别收到图片中的动漫角色并注入上下文提示，让 bot 知道图里是谁。按角色标注、训练与版本管理（每角色一个二分类模型），WebUI 上传标注。基于 SengokuCola/MaiSelfPlugin 泛化改造。",
       "author": {
         "name": "orge-8",
         "url": "https://github.com/orge-8"
@@ -15604,11 +15604,11 @@
       },
       "host_application": {
         "min_version": "1.3.6",
-        "max_version": "1.4.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.11.0",
-        "max_version": "2.21.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -25146,7 +25146,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.orge-8.endfield-theme",
-      "version": "0.6.4",
+      "version": "0.6.6",
       "name": "终末地主题",
       "description": "终末地风格 WebUI 主题：注入式设计语言覆盖，六维外观可配置，官方风格让位，操作反馈动效",
       "author": {
@@ -25159,11 +25159,11 @@
       },
       "host_application": {
         "min_version": "1.4.2",
-        "max_version": "1.4.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.23.0",
-        "max_version": "2.23.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [],
       "capabilities": [
@@ -28295,7 +28295,7 @@
       "id": "github.jinzuan.maimai-daily",
       "version": "0.1.3",
       "name": "麦麦琐事 | Maimai Daily",
-      "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。由 DSH 生成，人工仅做了部分测试。 v0.1.2：睡眠与环境、有限食物库存、卫生与厨房门禁、QQ空间说说/配图、热平衡与风场、PersonaProfile/Provider 扩展、可靠性修复。 v0.1.3：外卖待取进列表、到点提醒不被安静时段吞、观测站运行状态(QQ心跳/余额402)。 分享提醒自适应/生蛋味觉/食物错误hint。 21–23点睡眠窗/褪黑素提前。 卫生间久留轻提醒。 卫生间禁auto-doze/低能量回家睡。",
+      "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。由 DSH 生成，人工仅做了部分测试。 v0.1.2：睡眠与环境、有限食物库存、卫生与厨房门禁、QQ空间说说/配图、热平衡与风场、PersonaProfile/Provider 扩展、可靠性修复。 v0.1.3：外卖待取进列表、到点提醒不被安静时段吞、观测站运行状态(QQ心跳/余额402)。 分享提醒自适应/生蛋味觉/食物错误hint。 21–23点睡眠窗/褪黑素提前。 卫生间久留轻提醒。 卫生间禁auto-doze/低能量回家睡。 卫生间拒life_sleep/饥饿先即食熟食/list标变质/em。 说说提醒用实际门槛/没发更勤。",
       "author": {
         "name": "Maimai Daily contributors (DSH-generated)",
         "url": "https://github.com/jinzuan/maimai-daily"
@@ -28395,6 +28395,432 @@
       ],
       "i18n": {
         "default_locale": "zh-CN"
+      }
+    }
+  },
+  {
+    "id": "github.haoxiangxia.crazy-thursday",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.haoxiangxia.crazy-thursday",
+      "name": "麦麦疯狂星期四",
+      "version": "1.0.1",
+      "description": "每周四在随机时间点主动触发麦麦发送一条「疯狂星期四」抽象整活文案，纯后台定时运行。",
+      "author": {
+        "name": "HaoxiangXia",
+        "url": "https://github.com/HaoxiangXia"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/HaoxiangXia/crazy-thursday",
+        "homepage": "https://github.com/HaoxiangXia/crazy-thursday",
+        "documentation": "https://github.com/HaoxiangXia/crazy-thursday/blob/main/README.md",
+        "issues": "https://github.com/HaoxiangXia/crazy-thursday/issues"
+      },
+      "host_application": {
+        "min_version": "1.0.0",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.5.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "plugin_type": "automation",
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "vw50.png",
+          "fallback": "package"
+        }
+      },
+      "capabilities": [
+        "maisaka.proactive.trigger",
+        "chat.get_stream_by_group_id"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN",
+          "en-US"
+        ]
+      }
+    },
+    "assets": {
+      "icon_64": "icons/github.haoxiangxia.crazy-thursday.webp"
+    }
+  },
+  {
+    "id": "frbkas.english-practice",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "frbkas.english-practice",
+      "name": "和麦麦一起学英语",
+      "version": "1.6.7",
+      "description": "让麦麦变成你的英语搭子：免指令开练、1–10 自适应难度、先纠错再续聊，支持语音与成长面板。",
+      "author": {
+        "name": "frbkas",
+        "url": "https://github.com/frbkas"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/frbkas/maimai-english-practice",
+        "homepage": "https://github.com/frbkas/maimai-english-practice",
+        "documentation": "https://github.com/frbkas/maimai-english-practice#readme",
+        "issues": "https://github.com/frbkas/maimai-english-practice/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.8",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.99.99"
+      },
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "dependencies": [],
+      "capabilities": [
+        "api.list",
+        "api.call",
+        "send.custom",
+        "send.text",
+        "message.get_by_time_in_chat",
+        "llm.generate",
+        "chat.get_all_streams"
+      ],
+      "plugin_type": "chat",
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "assets/icon.png",
+          "fallback": "languages"
+        }
+      },
+      "changelog": "CHANGELOG.md"
+    },
+    "assets": {
+      "icon_64": "icons/frbkas.english-practice.webp"
+    }
+  },
+  {
+    "id": "chiho.slowpoke",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "chiho.slowpoke",
+      "version": "1.1.1",
+      "name": "火星救援",
+      "description": "群聊旧闻、旧图检测。复用宿主识图与 Embedding，近期重复分群检测，疑似旧闻由 Decision 初判、Planner 自主选工具核查。",
+      "author": {
+        "name": "Chiho",
+        "url": "https://github.com/Ccchiiiho"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/Ccchiiiho/maibot-slowpoke",
+        "homepage": "https://github.com/Ccchiiiho/maibot-slowpoke"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "plugin_type": "management",
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "assets/icon.svg",
+          "fallback": "radar"
+        }
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "pillow",
+          "version_spec": ">=10.0"
+        },
+        {
+          "type": "python_package",
+          "name": "httpx",
+          "version_spec": ">=0.27"
+        }
+      ],
+      "capabilities": [
+        "database.get",
+        "message.get_recent",
+        "maisaka.proactive.trigger",
+        "web.search",
+        "image.get_by_hash",
+        "llm.embed",
+        "llm.generate",
+        "personality.get_current",
+        "config.get",
+        "send.text",
+        "send.hybrid",
+        "frequency.get_adjust"
+      ],
+      "changelog": "CHANGELOG.md",
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    },
+    "assets": {
+      "icon_64": "icons/chiho.slowpoke.webp"
+    }
+  },
+  {
+    "id": "github.BBLwan2befat.OwnHaiLing_Skin",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.BBLwan2befat.OwnHaiLing_Skin",
+      "name": "OwnHaiLing · 虎鲸海盐自定义主题",
+      "version": "1.0.1",
+      "description": "可自定义角色立绘与品牌名的 MaiBot WebUI 主题：虎鲸高反差黑白 × 海盐冰蓝果冻质感 × 2.5D 邮票登录台 × 底部悬浮果冻导航坞 × 四卡手账画报与思维过程浮窗精修。默认不自动接管，在「设置 → 外观」点击风格卡启用；WebUI 停用/卸载时自动清理注入并恢复官方界面。",
+      "author": {
+        "name": "BBLwan2befat",
+        "url": "https://github.com/BBLwan2befat"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/BBLwan2befat/OwnHaiLing_Skin",
+        "homepage": "https://github.com/BBLwan2befat/OwnHaiLing_Skin",
+        "documentation": "https://github.com/BBLwan2befat/OwnHaiLing_Skin/blob/main/README.md",
+        "issues": "https://github.com/BBLwan2befat/OwnHaiLing_Skin/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [],
+      "capabilities": [],
+      "plugin_type": "other",
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "icon.png",
+          "fallback": "sparkles",
+          "background": "#131620"
+        }
+      }
+    },
+    "assets": {
+      "icon_64": "icons/github.BBLwan2befat.OwnHaiLing_Skin.webp"
+    }
+  },
+  {
+    "id": "github.sora-maru.tldr",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.sora-maru.tldr",
+      "version": "0.1.2",
+      "name": "MaiBot 长内容省流助手",
+      "description": "提供 /省流（或 @机器人 省流）命令、群聊/私聊自动链接与 B 站小程序省流，以及 summarize_content 工具；覆盖哔哩哔哩、网页、GitHub 与授权群聊历史，支持分块摘要与卡片/文本降级。",
+      "author": {
+        "name": "sora-maru",
+        "url": "https://github.com/sora-maru"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/sora-maru/maibot_plugin_tldr",
+        "homepage": "https://github.com/sora-maru/maibot_plugin_tldr",
+        "documentation": "https://github.com/sora-maru/maibot_plugin_tldr#readme",
+        "issues": "https://github.com/sora-maru/maibot_plugin_tldr/issues"
+      },
+      "host_application": {
+        "min_version": "1.4.8",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.23.0",
+        "max_version": "2.24.99"
+      },
+      "plugin_type": "tool",
+      "display": {
+        "icon": {
+          "type": "lucide",
+          "value": "file-text"
+        }
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "pycryptodomex",
+          "version_spec": ">=3.20,<4"
+        },
+        {
+          "type": "python_package",
+          "name": "qrcode",
+          "version_spec": ">=7.4,<9"
+        },
+        {
+          "type": "python_package",
+          "name": "Pillow",
+          "version_spec": ">=10,<14"
+        },
+        {
+          "type": "python_package",
+          "name": "aiohttp",
+          "version_spec": ">=3.9,<4"
+        },
+        {
+          "type": "python_package",
+          "name": "beautifulsoup4",
+          "version_spec": ">=4.12,<5"
+        }
+      ],
+      "capabilities": [
+        "send.text",
+        "send.hybrid",
+        "render.html2png",
+        "llm.generate",
+        "message.get_recent",
+        "message.get_by_time_in_chat",
+        "message.build_readable",
+        "chat.open_session"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "chiho.antigravity-acp",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "chiho.antigravity-acp",
+      "version": "1.0.0",
+      "name": "Antigravity ACP",
+      "description": "通过本机 Google Antigravity 官方 CLI（ACP 协议）接入 Gemini / Claude 模型作为 MaiBot 原生 LLM Provider（兼容 1.3.17+），免 API Key、无非官方反代。",
+      "author": {
+        "name": "Chiho",
+        "url": "https://github.com/Ccchiiiho"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp",
+        "homepage": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp",
+        "documentation": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp/blob/main/README.md",
+        "issues": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp/issues"
+      },
+      "host_application": {
+        "min_version": "1.3.17",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.19.0",
+        "max_version": "2.99.99"
+      },
+      "plugin_type": "provider",
+      "display": {
+        "icon": {
+          "type": "emoji",
+          "value": "🪐",
+          "fallback": "sparkles"
+        }
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "tomlkit",
+          "version_spec": ">=0.11"
+        }
+      ],
+      "capabilities": [
+        "send.text"
+      ],
+      "llm_providers": [
+        {
+          "client_type": "antigravity_acp",
+          "name": "Antigravity ACP",
+          "description": "使用本机官方 agy CLI 的 ACP 协议提供对话与多模态能力，无需 API Key。",
+          "version": "1.0.0"
+        }
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  {
+    "id": "github.haoxiangxia.agent-watch",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.haoxiangxia.agent-watch",
+      "plugin_type": "extension",
+      "version": "2.1.1",
+      "name": "麦麦监工 (Agent Watch)",
+      "description": "被动监听外部 OMP、AGY、Codex CLI 与 Claude Code 会话，通过 QQ 私聊提醒任务结果、异常和人工介入，并提供 /watch 状态查询",
+      "author": {
+        "name": "HaoxiangXia",
+        "url": "https://github.com/HaoxiangXia"
+      },
+      "license": "GPL-3.0-or-later",
+      "urls": {
+        "repository": "https://github.com/HaoxiangXia/maibot-agent-watch",
+        "homepage": "https://github.com/HaoxiangXia/maibot-agent-watch",
+        "documentation": "https://github.com/HaoxiangXia/maibot-agent-watch/blob/main/README.md",
+        "issues": "https://github.com/HaoxiangXia/maibot-agent-watch/issues"
+      },
+      "changelog": "CHANGELOG.md",
+      "host_application": {
+        "min_version": "1.3.0",
+        "max_version": "1.5.99"
+      },
+      "sdk": {
+        "min_version": "2.0.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "markdown-it-py",
+          "version_spec": ">=3.0.0"
+        },
+        {
+          "type": "python_package",
+          "name": "Pygments",
+          "version_spec": ">=2.15.0"
+        }
+      ],
+      "capabilities": [
+        "send.text",
+        "send.image",
+        "send.hybrid",
+        "render.html2png",
+        "chat.open_session",
+        "api.call"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
       }
     }
   }
