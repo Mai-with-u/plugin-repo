@@ -96130,6 +96130,81 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "commit": "09bda465d30177d0a016a4b92ecb091002f4de78",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-26T11:33:18Z",
+          "release_url": "https://github.com/Ccchiiiho/maibot-slowpoke/releases/tag/v1.1.0",
+          "release_notes": "- 新增公开事件核查。明确迟知或惊讶确认时，由 Decision 区分旧闻、近期跟问、新进展和普通聊天。群聊仅用于消歧，提醒需要可靠公开来源。\n- 同群滚动 24 小时内，结合近期消息与已索引的图文识别跟问。按命中事件计算保护期，图片、链接和实质性文字搬运继续独立查重。\n- 精简核查请求，最多携带两条上下文和三条各 120 字的候选摘要。保留原始索引，按群缓存判定结果。\n- Planner 接手核查后只记录 180 秒提交状态，普通回复不占用搬运提醒冷却。静默群可通过宿主搜索核对带日期的来源和原文摘录。\n\n### 升级说明\n新增宿主能力 `message.get_recent`、`maisaka.proactive.trigger` 和 `web.search`。公开核查默认开启，可在 detection 中关闭 verification_enabled。升级时请保留本地 config.toml。\n\n[完整变更](https://github.com/Ccchiiiho/maibot-slowpoke/compare/v1.0.0...v1.1.0)",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chiho.slowpoke",
+            "version": "1.1.0",
+            "name": "火星救援",
+            "description": "群聊旧闻、旧图检测。复用宿主识图与 Embedding，近期重复分群检测，疑似旧闻由 Decision 初判、Planner 自主选工具核查。",
+            "author": {
+              "name": "Chiho",
+              "url": "https://github.com/Ccchiiiho"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Ccchiiiho/maibot-slowpoke",
+              "homepage": "https://github.com/Ccchiiiho/maibot-slowpoke"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "management",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "radar"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27"
+              }
+            ],
+            "capabilities": [
+              "database.get",
+              "message.get_recent",
+              "maisaka.proactive.trigger",
+              "web.search",
+              "image.get_by_hash",
+              "llm.embed",
+              "llm.generate",
+              "personality.get_current",
+              "config.get",
+              "send.text",
+              "send.hybrid",
+              "frequency.get_adjust"
+            ],
+            "changelog": "CHANGELOG.md",
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.0.0",
           "tag": "v1.0.0",
           "commit": "01add0eb4e0ca4d29e9caf19ff42a563be163ab2",
