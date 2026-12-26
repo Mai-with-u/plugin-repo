@@ -95873,6 +95873,88 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "chiho.slowpoke",
+      "manifest_id": "chiho.slowpoke",
+      "repositoryUrl": "https://github.com/Ccchiiiho/maibot-slowpoke",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "01add0eb4e0ca4d29e9caf19ff42a563be163ab2",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-25T15:24:07Z",
+          "release_url": "https://github.com/Ccchiiiho/maibot-slowpoke/releases/tag/v1.0.0",
+          "release_notes": "# Changelog\n\n## 1.0.0\n\n- 首个发布版本（插件 ID：`chiho.slowpoke` / 火星救援）：纯 MaiBot 1.5 官方 SDK 实现，零外部插件依赖、不修改宿主。\n- 支持 L0（`OBSERVE` 零阻塞入站、URL 归一化、图片 SHA-256、基于 `image.get_by_hash` 的 64 位 dHash）、L1（复用宿主 `Images` 图转文 + 短等待与 `maisaka.planner.before_request` 懒补录 + 原生 Embedding 向量召回）、L2（Gemini Decision 2 / Jev / MAI Decision 1 五分类精判）、L3（实时人设 + 独立轻量模型吐槽 + 主 Planner 一次性防重提示）。\n- 提供 `/火星救援`、`/火星救援 开启`、`/火星救援 关闭` 命令与严格按 `session_id` 隔离的 SQLite 索引。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chiho.slowpoke",
+            "version": "1.0.0",
+            "name": "火星救援",
+            "description": "MaiBot 1.4+ 原生群聊火星救援（旧闻/旧图重发检测）插件：完全基于官方 SDK，零阻塞入站、复用宿主图转文与本地 dHash、原生 Embedding 粗召回、Decision 模型（Gemini Decision 2 / Jev / MAI Decision 1）5 分类精判，以及独立轻量模型人设吐槽。",
+            "author": {
+              "name": "Chiho",
+              "url": "https://github.com/Ccchiiiho"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Ccchiiiho/maibot-slowpoke",
+              "homepage": "https://github.com/Ccchiiiho/maibot-slowpoke"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "management",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "radar"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27"
+              }
+            ],
+            "capabilities": [
+              "database.get",
+              "image.get_by_hash",
+              "llm.embed",
+              "llm.generate",
+              "personality.get_current",
+              "config.get",
+              "send.text",
+              "send.hybrid",
+              "frequency.get_adjust"
+            ],
+            "changelog": "CHANGELOG.md",
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
