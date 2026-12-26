@@ -96114,6 +96114,84 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "chiho.antigravity-acp",
+      "manifest_id": "chiho.antigravity-acp",
+      "repositoryUrl": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "8d0c447a28d4567fe7b297db824c8dcd31e51cdd",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-24T14:34:33Z",
+          "release_url": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp/releases/tag/v1.0.0",
+          "release_notes": "## Antigravity ACP v1.0.0\n\n通过本机官方 Google Antigravity CLI（`agy`）的原生 ACP stdio 协议接入 MaiBot（兼容 `1.3.17 ~ 1.5.x`，`maibot-plugin-sdk >= 2.19.0`）作为原生 LLM Provider 插件：\n\n- **免 API Key 原生接入**：支持软链本机官方认证目录（`auth_bridge`），无第三方反代、不修改 MaiBot 宿主源码。\n- **自动模型探测与目录同步**：纯握手探测（零 Token 消耗），原地同步至 `config/model_config.toml` 或公共目录 `host/model_catalog.toml`（`/agy sync` 与 WebUI 按钮），保留手写注释并兼容空内联数组。\n- **常驻进程加速与会话隔离**：按系统提示词分配隔离工作目录，每轮通过 `session/new` 创建独立会话，始终启用 `toolPermission: \"strict\"` 安全护栏与 429 熔断冷却。\n- **可切换纯聊天隔离 Agent（`agent_mode`）**：支持 `default` 与 `maibot-chat`（`excludeDefaultComponents: true` + `tools: []`），一键回退。\n- **离线验证**：已在 MaiBot `v1.3.17 ~ v1.5.0` 与 `maibot-plugin-sdk 2.19.0 ~ 2.24.0` 全版本通过 19 项离线单测与端到端契约校验。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chiho.antigravity-acp",
+            "version": "1.0.0",
+            "name": "Antigravity ACP",
+            "description": "通过本机 Google Antigravity 官方 CLI（ACP 协议）接入 Gemini / Claude 模型作为 MaiBot 原生 LLM Provider（兼容 1.3.17+），免 API Key、无非官方反代。",
+            "author": {
+              "name": "Chiho",
+              "url": "https://github.com/Ccchiiiho"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp",
+              "homepage": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp",
+              "documentation": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp/blob/main/README.md",
+              "issues": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.17",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "provider",
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "🪐",
+                "fallback": "sparkles"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.11"
+              }
+            ],
+            "capabilities": [
+              "send.text"
+            ],
+            "llm_providers": [
+              {
+                "client_type": "antigravity_acp",
+                "name": "Antigravity ACP",
+                "description": "使用本机官方 agy CLI 的 ACP 协议提供对话与多模态能力，无需 API Key。",
+                "version": "1.0.0"
+              }
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
