@@ -95937,6 +95937,62 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "commit": "8dd5b6ea368a2f925e2398c64667cd4ca0330c6c",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-24T13:54:41Z",
+          "release_url": "https://github.com/HaoxiangXia/crazy-thursday/releases/tag/v1.0.1",
+          "release_notes": "Fix: strictly enforce trigger time window (no triggers/retries after window_end_hour) and load persisted state in on_load() so reloads do not reset daily sent/scheduled state.",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.haoxiangxia.crazy-thursday",
+            "name": "麦麦疯狂星期四",
+            "version": "1.0.1",
+            "description": "每周四在随机时间点主动触发麦麦发送一条「疯狂星期四」抽象整活文案，纯后台定时运行。",
+            "author": {
+              "name": "HaoxiangXia",
+              "url": "https://github.com/HaoxiangXia"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/HaoxiangXia/crazy-thursday",
+              "homepage": "https://github.com/HaoxiangXia/crazy-thursday",
+              "documentation": "https://github.com/HaoxiangXia/crazy-thursday/blob/main/README.md",
+              "issues": "https://github.com/HaoxiangXia/crazy-thursday/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.5.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "automation",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "vw50.png",
+                "fallback": "package"
+              }
+            },
+            "capabilities": [
+              "maisaka.proactive.trigger",
+              "chat.get_stream_by_group_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.0.0",
           "tag": "v1.0.0",
           "commit": "35b95102b09ba3d7e63e141d78d0cc198b30dc08",
