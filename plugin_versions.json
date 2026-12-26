@@ -96059,6 +96059,67 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.6.7",
+          "tag": "v1.6.7",
+          "commit": "b8ca9d6f5ae37423b38d92005f1e10b707be23c7",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-26T07:06:48Z",
+          "release_url": "https://github.com/frbkas/maimai-english-practice/releases/tag/v1.6.7",
+          "release_notes": "## 和麦麦一起学英语 v1.6.7\n\n### 主要更新\n- **英文语气透传与克制提示**：英语模式下统一提示词与工具描述使用简短英文描述轻度语气或节奏（不写年龄、口音、音色或强表演词）；对声明 `language` 能力的语音插件保留纯英文语气透传，仅拦截含中文的语气描述以防串味。\n- **通用声音事件标签支持**：支持语音插件通过 `metadata.audio_tags` / `audio_tags_strip` 声明声音事件标签；有声明时自动注入提示词，并在发往聊天框的展示文字中剥离标签、传给语音接口的文本中保留标签（未声明的插件零影响）。\n- **收窄参数重试判定**：落实市场审核建议，收窄 `_is_voice_param_error`（移除宽泛的 `speed` / `参数` 子串匹配），且在接口已返回 `sent_voice=True` 或 `sent_text=True` 时绝不重复重试。\n- **其他修复与测试**：修复部分已声明 `supports` 的语音插件在群聊场景丢失 `scope` 传递的问题；补齐 33 项单元测试（stub + 真实 `maibot_sdk` 环境）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "frbkas.english-practice",
+            "name": "和麦麦一起学英语",
+            "version": "1.6.7",
+            "description": "让麦麦变成你的英语搭子：免指令开练、1–10 自适应难度、先纠错再续聊，支持语音与成长面板。",
+            "author": {
+              "name": "frbkas",
+              "url": "https://github.com/frbkas"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/frbkas/maimai-english-practice",
+              "homepage": "https://github.com/frbkas/maimai-english-practice",
+              "documentation": "https://github.com/frbkas/maimai-english-practice#readme",
+              "issues": "https://github.com/frbkas/maimai-english-practice/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "dependencies": [],
+            "capabilities": [
+              "api.list",
+              "api.call",
+              "send.custom",
+              "send.text",
+              "message.get_by_time_in_chat",
+              "llm.generate",
+              "chat.get_all_streams"
+            ],
+            "plugin_type": "chat",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "languages"
+              }
+            },
+            "changelog": "CHANGELOG.md"
+          }
+        },
+        {
           "version": "1.6.6",
           "tag": "v1.6.6",
           "commit": "627b27410d088f2812d0194b15b57e219eeb1f0e",
