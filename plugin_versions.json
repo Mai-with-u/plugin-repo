@@ -95802,6 +95802,77 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "frbkas.english-practice",
+      "manifest_id": "frbkas.english-practice",
+      "repositoryUrl": "https://github.com/frbkas/maimai-english-practice",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.6.6",
+          "tag": "v1.6.6",
+          "commit": "627b27410d088f2812d0194b15b57e219eeb1f0e",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-26T05:18:42Z",
+          "release_url": "https://github.com/frbkas/maimai-english-practice/releases/tag/v1.6.6",
+          "release_notes": "## 和麦麦一起学英语 v1.6.6\n\n让麦麦变成你的英语搭子：免指令开练、1–10 自适应难度、先纠错再续聊，支持语音与成长面板。\n\n### 主要更新\n- **更名与文案优化**：插件正式更名为「和麦麦一起学英语」，同步更新 `_manifest.json` 简介、WebUI 标题、文档与提示文案；更换 Q 版麦麦图标。\n- **生态兼容优先**：`skip_replyer` 默认改为 `false`（设置页显示为「英文直发模式（进阶）」），默认走 MaiBot 标准回复链路，完整兼容表情包、引用回复、人设润色及 `@ReplyExtension` 等插件；保留一键提速直发与纯语音盲听选项。\n- **语音插件适配加固**：\n  - 原生适配 **麦麦多平台TTS语音**（`WhiteCloudOL.maimai-tts-plugin`）：默认走 `output=\"send\"` 完成 QQ SILK 转码与投递，显式 `synth` 模式带 `delivery_format=\"silk\"`；支持 `tts_advanced` 语速回退原速、嵌套 `send` 回执校验、`tts_voices` 合并收藏/预设/账号音色，并在 `plugin` / `builtin` / 显式 `off` 模式下剥离 `voice_reply` 与 `probability_tts` 冲突参数。\n  - 通用公开 `@API` 语音插件改为动态读取接口版本号、默认仅传最小必需参数（不再盲传 `scope` / `instruct`），修复 `base64` 大小写识别与 `is_*` 状态接口过滤；遇到 `TypeError` 或参数不兼容时自动依次回退原速与最小参数重试，仍失败则安全降级纯文字。\n  - 修复冷启动 API 探测、标准回复链路 `auto` 模式误禁 `@ReplyExtension`、以及补发语音等待超时后仍盲发导致的双语音问题。\n- **稳定性与体验修复**：\n  - 修复默认标准回复链路下主动任务识别失效导致的误打卡、误纠错与难度推进，并保留首段引用标记 `quote_previous`。\n  - 修复跨多日报告时间戳缺少日期与重复点击生成分析反复拉偏难度的问题。\n  - 修复 WebUI 暗色模式下原生下拉弹窗配色、空白报告卡与 `runAction` 轮询竞态；会话下拉框显示群名/昵称，新增语音状态徽章与「3 步开始」引导。\n  - 自动从旧插件目录 `data/plugins/english.practice` 复制迁移练习数据（只复制不删旧文件）。\n- **测试**：补齐 32 项单元测试（兼容 stub 与真实 `maibot_sdk` 环境）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "frbkas.english-practice",
+            "name": "和麦麦一起学英语",
+            "version": "1.6.6",
+            "description": "让麦麦变成你的英语搭子：免指令开练、1–10 自适应难度、先纠错再续聊，支持语音与成长面板。",
+            "author": {
+              "name": "frbkas",
+              "url": "https://github.com/frbkas"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/frbkas/maimai-english-practice",
+              "homepage": "https://github.com/frbkas/maimai-english-practice",
+              "documentation": "https://github.com/frbkas/maimai-english-practice#readme",
+              "issues": "https://github.com/frbkas/maimai-english-practice/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "dependencies": [],
+            "capabilities": [
+              "api.list",
+              "api.call",
+              "send.custom",
+              "send.text",
+              "message.get_by_time_in_chat",
+              "llm.generate",
+              "chat.get_all_streams"
+            ],
+            "plugin_type": "chat",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "languages"
+              }
+            },
+            "changelog": "CHANGELOG.md"
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
