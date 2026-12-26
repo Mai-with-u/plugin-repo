@@ -28413,6 +28413,78 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.4.0",
+          "tag": "v1.4.0",
+          "commit": "223a2f1d6754ed7f2bb1c3d3361c99ba8c332b6f",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-26T11:06:12Z",
+          "release_url": "https://github.com/OMSociety/maibot_plugin_bilicaption/releases/tag/v1.4.0",
+          "release_notes": "### 变更\n\n- 插件支持 MaiBot 1.5.0–1.5.99 和 `maibot-plugin-sdk` 2.24.0–2.24.99。仍在使用 MaiBot 1.4 的用户请先升级宿主，或继续使用插件 1.2.1。\n\n### 修复\n\n- 如果 AI 字幕地址中的视频或分 P 编号不符，或当前分 P 结束 5 秒后仍有字幕，插件会重新获取字幕轨，最多重试 3 次。未通过校验的字幕不会返回或缓存。\n\n### Changed\n\n- The plugin supports MaiBot 1.5.0–1.5.99 and `maibot-plugin-sdk` 2.24.0–2.24.99. If you use MaiBot 1.4, upgrade the host first or stay on plugin version 1.2.1.\n\n### Fixed\n\n- If an AI subtitle URL identifies a different video or part, or a cue ends more than 5 seconds after the part ends, the plugin requests fresh tracks up to 3 more times. It never returns or caches a rejected track.\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "omsociety.bilicaption",
+            "version": "1.4.0",
+            "name": "B站视频字幕解读",
+            "description": "提供 bili_view 工具：按 BV 号、av 号、视频链接或短链读取 B 站视频字幕，供 bot 理解与总结视频内容；登录凭据通过配置页扫码获得",
+            "author": {
+              "name": "OMSociety",
+              "url": "https://github.com/OMSociety"
+            },
+            "license": "MIT-NA",
+            "urls": {
+              "repository": "https://github.com/OMSociety/maibot_plugin_bilicaption"
+            },
+            "host_application": {
+              "min_version": "1.5.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": ">=16.0.0,<18.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.8.0"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=7.4"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10.0.0"
+              }
+            ],
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "logo.png",
+                "fallback": "package"
+              }
+            },
+            "capabilities": [],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.2.1",
           "tag": "v1.2.1",
           "commit": "6df022614bdadcfc9630e10e2089e5154162e5cc",
