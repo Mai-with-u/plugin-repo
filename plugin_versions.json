@@ -96328,6 +96328,92 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.2",
+          "tag": "0.1.2",
+          "commit": "2cca4e1f0b751916019d13c0eab50fb574aa0721",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-25T02:29:00Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_tldr/releases/tag/0.1.2",
+          "release_notes": "新增「消息末尾附带来源文字」独立开关，可与卡片内来源链接分别控制显示",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.sora-maru.tldr",
+            "version": "0.1.2",
+            "name": "MaiBot 长内容省流助手",
+            "description": "提供 /省流（或 @机器人 省流）命令、群聊/私聊自动链接与 B 站小程序省流，以及 summarize_content 工具；覆盖哔哩哔哩、网页、GitHub 与授权群聊历史，支持分块摘要与卡片/文本降级。",
+            "author": {
+              "name": "sora-maru",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_tldr",
+              "homepage": "https://github.com/sora-maru/maibot_plugin_tldr",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_tldr#readme",
+              "issues": "https://github.com/sora-maru/maibot_plugin_tldr/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.99"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "file-text"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pycryptodomex",
+                "version_spec": ">=3.20,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=7.4,<9"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10,<14"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "beautifulsoup4",
+                "version_spec": ">=4.12,<5"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "render.html2png",
+              "llm.generate",
+              "message.get_recent",
+              "message.get_by_time_in_chat",
+              "message.build_readable",
+              "chat.open_session"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.1.0",
           "tag": "0.1.0",
           "commit": "381760b8eb38dc060bd4a2b2cf00bbb2a9c5698a",
