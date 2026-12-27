@@ -77676,6 +77676,61 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "4.0.2",
+          "tag": "v4.0.2",
+          "commit": "55d13b812e2680ed8d29fbccccc0a1ee950706d7",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-27T06:51:27Z",
+          "release_url": "https://github.com/Ling-CAY/PROJECT-CAY/releases/tag/v4.0.2",
+          "release_notes": "## 跨群记忆 v4.0.2\n\n隐私修复版本：修复接收方访问策略（私聊 / 群组范围）在关键词命令、按人检索与模型工具入口未生效的问题。\n\n### 修复\n\n- **接收方策略全覆盖**：`/跨群记忆 <关键词>`、`/跨群记忆 关于 <昵称或QQ>`、模型工具 `search_cross_group_memory` 现在都会带上当前会话的 `is_private` / `current_group`，与自动注入走同一套接收方检查：\n  - `privacy.private_as_target = false` 时，私聊里这些入口不再能读出记忆\n  - `groups.mode` 为 none / whitelist / blacklist 时，不在允许范围内的群不能通过命令或工具绕过\n- **安全默认**：命令 / 工具回调缺少会话字段、无法判定当前会话时直接拒绝检索（不再默认放行）。\n  工具只带 stream_id 时，会查 `chat_sessions` 判断该会话是群聊还是私聊。\n- **按人检索补齐时间过滤**：`_person_memories()` 现在会把 `now` 传给 `_source_allowed()`，\n  `lookback_days` 回溯上限与记忆曲线衰减在按人检索里同样生效。\n\n完整变更见 [CHANGELOG](https://github.com/Ling-CAY/PROJECT-CAY/blob/main/CHANGELOG.md)\n\n\n**Full Changelog**: https://github.com/Ling-CAY/PROJECT-CAY/compare/v4.0.1...v4.0.2",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.ling-cay.cayrememberyou",
+            "version": "4.0.2",
+            "name": "CAYRememberYou（跨群记忆）",
+            "description": "让麦麦记得你在其他群聊里说过的话，并在合适时机自然提起。v4.0：记忆管理命令（关于/忘掉/恢复）、相似记忆去重、智能触发、自定义同义词。默认纯本地关键词检索，不消耗任何 Token；向量语义为可选开关。",
+            "author": {
+              "name": "LING",
+              "url": "https://github.com/Ling-CAY"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Ling-CAY/PROJECT-CAY",
+              "issues": "https://github.com/Ling-CAY/PROJECT-CAY/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.6",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.9.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "plugin_type": "data",
+            "capabilities": [
+              "send.text",
+              "llm.embed"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "locales_path": "i18n",
+              "supported_locales": [
+                "zh-CN",
+                "en-US"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "database"
+              }
+            }
+          }
+        },
+        {
           "version": "3.9.0",
           "tag": "v3.9.0",
           "commit": "aef9ee1476ebad4ad59495760e00ff8b1092d1f6",
