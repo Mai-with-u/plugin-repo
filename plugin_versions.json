@@ -95263,6 +95263,70 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.4.0",
+          "tag": "v1.4.0",
+          "commit": "27a2cc801fa4e8e03c3087c0e7dff8a181678fb6",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-26T22:47:11Z",
+          "release_url": "https://github.com/ShuangziG/maibot-mai-student/releases/tag/v1.4.0",
+          "release_notes": "# 麦麦生活-可能是学生 v1.4.0\r\n\r\n> **要与麦麦身体 v1.5.4 搭配部署**：身体 v1.5.3 及更早版本的 `log_meal` 接口有必崩缺陷，只升这一边的话，你推荐的菜依然进不了身体。\r\n\r\n这一版修两个实打实的出戏点：**① 她晚上明明睡了，半夜被你消息吵醒，回话却跟没事人一样**；**② 问她晚饭吃什么，你报了菜名，她转头又问一遍，最后吃的是引擎自己选的另一套**。前者重做了递给模型的话，后者修复了答复捕获链路。\r\n\r\n## 这个版本有什么\r\n\r\n### 睡觉被吵醒：她真的会\"被吵醒\"\r\n\r\n- **按睡眠分期给模型递状态**：私聊把她吵醒后，planner / replyer 不再只收到一句谁都可以无视的「她此刻：刚被私聊消息吵醒，暂时醒着。顺势即可」，而是收到按分期写好的状态与表达要求。半夜不同时段吵醒她，体验不一样.\r\n\r\n- **你说什么，决定她什么反应**：深睡和 REM 的提示里带了一句条件句——**你说的是正事就正常接；纯废话或没事找事，她可以按自己的脾气把起床气露出来**。她冲不冲由她的人设决定，插件不替她写台词，所以换人设不用改插件。\r\n- **事实不编造**：提示里的全部状态来自睡眠模拟自己的分期数据，不会凭空多出「她揉着眼睛坐起来」之类的剧情。\r\n- **睡眠模型没动**：分期的情绪影响、被吵醒的生理代价、10 分钟唤醒窗口都和之前一致；这次只重做了\"递给模型的话\"。\r\n- **已知边界**：唤醒提示仍受 10 分钟注入节流约束（睡前刚聊过天时，半夜第一条可能拿不到新文案）；另外她只认配置的目标 QQ 私聊吵醒，`target_qq` 没配的话唤醒链路不会触发——这是配置项，不是代码问题。\r\n\r\n### 外食推荐答复：你报的菜名终于能进日程、进身体了\r\n\r\n- **修复**：文本提取适配宿主真实载荷形态，字符串旧形态继续兼容。解析、结算、15 分钟补偿窗口等下游机制不动。\r\n- **效果**：问完吃什么，你的答复会立刻写进本顿偏好并立即结算，身体（需 v1.5.4）会吃到你点的真菜；不回答才回退到引擎自选。\r\n\r\n### 联动称呼对齐\r\n\r\n- 身体侧联动文案里的「新日程插件」旧说法与旧插件 ID 残留，统一对齐为「麦麦生活-可能是学生」（`maibot-mai-student`）。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-mai-student",
+            "name": "麦麦生活-可能是学生",
+            "version": "1.4.0",
+            "description": "麦麦的学生日常：初中、高中、大学三种学段，读取 MaiBot 当前人设来定开局、兴趣、口吻与大学专业。课表、放学、自由活动、食堂与校外吃饭、宿舍琐事及可选的宿主联网资料各有真实层次。低压档轻松混日子，也有损友、吐槽和活人感。极低的Token开销，满血版需要和麦麦身体插件联动",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "llm.generate",
+              "api.call",
+              "api.list",
+              "component.list_loaded_plugins",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_private_streams",
+              "maisaka.proactive.trigger",
+              "personality.get_current",
+              "web.search"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "school",
+                "background": "#E8DCC8"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-mai-student",
+              "homepage": "https://github.com/ShuangziG/maibot-mai-student",
+              "documentation": "https://github.com/ShuangziG/maibot-mai-student/blob/main/README.md"
+            }
+          }
+        },
+        {
           "version": "1.3.0",
           "tag": "v1.3.0",
           "commit": "c6885917dfdde4868a7d4429b4eff66d7cd5aa5c",
