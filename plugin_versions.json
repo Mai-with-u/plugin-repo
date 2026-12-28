@@ -97408,6 +97408,76 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "commit": "59444a1397c27ada3759e42a52bb0c0c28dd41cb",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-28T03:06:50Z",
+          "release_url": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp/releases/tag/v1.1.0",
+          "release_notes": "## Antigravity ACP v1.1.0\n\n面向 MaiBot `1.3.17 ~ 1.5.x`（`maibot-plugin-sdk >= 2.19.0`）的官方 Antigravity CLI 原生 ACP 插件功能更新：\n\n### 主要更新\n\n- **单包分级兼容**：注册阶段检测 `MAIBOT_HOST_VERSION`，`1.3.17 ~ 1.4.x` 跳过 1.5 专属 Hook、扩展与独立面板 API 注册，保持无状态常驻进程池；`1.5.x` 启用同聊天流增量续接、按需看图与独立 WebUI 控制台。\n- **MaiBot 1.5 同聊天流增量续接与缓存统计**：\n  - 新增 `reply_delta.py` 与 `hook_bridge.py`，通过只读原生 Replyer Hook（始终返回 `{}`）按完整 `item_ids` 与模型名精确关联真实 `session_id`，复用活跃 ACP 会话发送增量历史以争取上游 Prompt Cache 命中；\n  - 核验上下文占用阈值、上游压缩标记、历史前缀与上一轮回复一致性、`after_response` 改写/重试/中止状态及 `turn_seq` / `reply_id` 回执，异常终态或重复 `sessionId` 不写入基线；\n  - 修复槽位回收目录竞争、公开 `/agy models` 单飞并发限制与单条历史字节预算截断。\n- **MaiBot 1.5 纯原生按需看图（移除外部插件依赖）**：\n  - 新增 `native_images.py`、`target_images.py` 与 `@ReplyExtension(\"visual_request\")`，仅使用官方只读 `message.get_by_id` 与 `database.get(Images)` 完成可见性校验、首看等待、封禁/拒答拦截、目录边界与 SHA-256 核验及自适应缩放（普通 `1280px` / 精读 `2048px`）；\n  - 采用纯显式 Planner 选图契约（`inspect` / `detail` / `compare` / `summary` / `none`），统一视觉直传与按需取图的实际图片格式、字节数、像素数与完整解码校验，并在 `mode=\"none\"` 或已发图片后续被封禁/拒答时强制重建无图会话。\n- **中文配置表单与 MaiBot 1.5 独立 WebUI 运行控制台**：\n  - 全中文化插件配置分组、字段名、内联说明与下拉枚举，配置页状态卡展示最近 5 轮复用明细；\n  - 新增 `webui.json`、`webui/index.html`、`usage_store.py` 及 16 个 `public=False` 私有面板 API，提供一行四格 KPI 总览、最近 60 轮脱敏复用明细、常驻槽位上下文占用与单槽位定向重置、本地 SQLite 持久化 30/90/365 天每日用量热力图、60s/120s/300s 额度自动刷新、内置官方 `agy acp --login` 登录向导以及无生成环境自检与脱敏诊断报告导出。\n- **商店规范与维护清理**：统一版本号来源（`1.1.0`）、微秒级模型配置备份命名、对齐 `_manifest.json` 描述并清理旧宿主残余文案。\n\n### 验证\n\n- 已通过 68 项离线单元测试（含真实 MaiBot 1.5 序列化/客户端往返、宿主 `load_webui_extension` 协议校验、SQLite 重启持久化、登录向导与按需取图边界）。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chiho.antigravity-acp",
+            "version": "1.1.0",
+            "name": "Antigravity ACP",
+            "description": "通过本机 Google Antigravity 官方 CLI（ACP 协议）接入 Gemini 模型作为 MaiBot 原生 LLM Provider（兼容 1.3.17+，1.5+ 支持同聊天流增量续接），免 API Key、无非官方反代。",
+            "author": {
+              "name": "Chiho",
+              "url": "https://github.com/Ccchiiiho"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp",
+              "homepage": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp",
+              "documentation": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp/blob/main/README.md",
+              "issues": "https://github.com/Ccchiiiho/maibot-plugin-antigravity-acp/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.17",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "provider",
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "🪐",
+                "fallback": "sparkles"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.11"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "message.get_by_id",
+              "database.get"
+            ],
+            "llm_providers": [
+              {
+                "client_type": "antigravity_acp",
+                "name": "Antigravity ACP",
+                "description": "使用本机官方 agy CLI 的 ACP 协议提供对话与多模态能力，无需 API Key。",
+                "version": "1.1.0"
+              }
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.0.0",
           "tag": "v1.0.0",
           "commit": "8d0c447a28d4567fe7b297db824c8dcd31e51cdd",
