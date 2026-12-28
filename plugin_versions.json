@@ -97528,6 +97528,57 @@
               }
             }
           }
+        },
+        {
+          "version": "1.3.1",
+          "tag": "v1.3.1",
+          "commit": "6e506909c086f7a43c6a2f387d00bf58bb65d237",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-27T02:33:10Z",
+          "release_url": "https://github.com/universem78/maibot-sticker-cue/releases/tag/v1.3.1",
+          "release_notes": "这是「此处应有表情包」的首个公开版本。麦麦遇到玩笑、斗图邀请或明确索图时，会收到一句简短的配图建议。是否回应、用哪张图，仍由麦麦和已有工具决定。\r\n\r\n## 使用与安装\r\n\r\n1. 下载下方的 `maibot-sticker-cue-1.3.1.zip`，解压后把 `local_sticker-cue` 放入 MaiBot 的 `plugins/` 目录。\r\n2. 启动 MaiBot，在插件管理中找到「此处应有表情包」。默认仅 QQ，建议先点「试算规则」。\r\n3. 旧版沿用插件 ID 和配置格式。升级前请备份并保留 `config.toml`，同一实例只安装一份。\r\n\r\n## 这一版的变化\r\n\r\n- 保留默认 3 次文字回复和 10 分钟间隔。支持明确索图、斗图和短玩笑后 8 秒内补图。\r\n- 可选省 Token、均衡或准确优先。三档均在本地判断，不额外调用模型。历史精简仅用于可确认的原生独立选图请求。\r\n- 修复撤回索图、引文和图片描述误触发，避免重复记录多算回复。遇到同名工具冲突或无法确认选图对象时保留原请求。\r\n- 支持配置试算和暂停 30 分钟，无需额外发送、数据库或模型权限。\r\n\r\n## 兼容性与检查\r\n\r\n已在 MaiBot 1.3.18 至 1.5.0 的 15 个版本中验证加载和消息格式，并在 5 个 SDK 版本上通过 61 项离线测试。测试包含 120 条合成来信，未向真实会话发消息。只支持随文配图的工具不会单独补图。\r\n\r\n[配置与常见问题](https://github.com/universem78/maibot-sticker-cue/blob/v1.3.1/README.md) · [更新记录](https://github.com/universem78/maibot-sticker-cue/blob/v1.3.1/CHANGELOG.md) · [MIT 许可证](https://github.com/universem78/maibot-sticker-cue/blob/v1.3.1/LICENSE)\r\n\r\n安装包 SHA-256\r\n\r\n`fd0d8d2ceec448c6e88e714656d9085b998bb52a67018ef76da6f68676bbb673`",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.sticker-cue",
+            "version": "1.3.1",
+            "name": "此处应有表情包",
+            "plugin_type": "chat",
+            "description": "在接梗、斗图或被索图时，提醒麦麦考虑配一张表情包。本地判断，可调频率和选图上下文，支持试算与暂停。默认仅 QQ，不额外调用模型。",
+            "changelog": "CHANGELOG.md",
+            "author": {
+              "name": "universem78",
+              "url": "https://github.com/universem78"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/universem78/maibot-sticker-cue",
+              "documentation": "https://github.com/universem78/maibot-sticker-cue/blob/main/README.md",
+              "issues": "https://github.com/universem78/maibot-sticker-cue/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.18",
+              "max_version": "1.5.0"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [],
+            "capabilities": [],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "Smile"
+              }
+            }
+          }
         }
       ],
       "ignored_tags": [],
