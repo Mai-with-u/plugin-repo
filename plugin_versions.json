@@ -93558,6 +93558,84 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.2.2",
+          "tag": "v0.2.2",
+          "commit": "55a71f43378bc8596f50bbe02d06c3d5f87c9987",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-28T06:02:53Z",
+          "release_url": "https://github.com/Yu1KoQAQ/maibot-see-now/releases/tag/v0.2.2",
+          "release_notes": "v0.2.2 更新- 新增抖音支持：识别 douyin.com / v.douyin.com / iesdouyin 分享链接与整段分享文案；匿名可解析标题、作者并抽帧；填写抖音 Cookie（选填）可补官方 AI 总结 / 章节要点。- 看完后默认按宿主当前人设卡的口吻讲解，换人设自动跟随；配置页「怎么说 → 按人设卡说话」可关闭，关掉就是中性讲解。- 插件简介、README 与 _manifest.json 同步更新（plugin_type: media，新增 personality.get_current 能力）。- 发布包不含 config.toml 与任何 Cookie / API Key，示例配置凭据全空。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.whale.see",
+            "version": "0.2.2",
+            "name": "看完再说",
+            "description": "发个B站或抖音链接，她真的看完再说话。长视频分段逐段看、逐段记笔记，还会按当前人设卡的口吻讲给你听。",
+            "author": {
+              "name": "Yu1KoQAQ",
+              "url": "https://github.com/Yu1KoQAQ/maibot-see-now"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Yu1KoQAQ/maibot-see-now",
+              "homepage": "https://github.com/Yu1KoQAQ/maibot-see-now",
+              "issues": "https://github.com/Yu1KoQAQ/maibot-see-now/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.6.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": ">=17.4.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=8.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "llm.generate",
+              "personality.get_current",
+              "message.get_recent"
+            ],
+            "plugin_type": "media",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "video"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.2.1",
           "tag": "v0.2.1",
           "commit": "df54e3620643649519b6a6e4d3f4a3a94e1f6332",
