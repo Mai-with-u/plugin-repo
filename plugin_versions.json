@@ -97204,6 +97204,90 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.beixiaole.maimai-shiqu",
+      "manifest_id": "github.beixiaole.maimai-shiqu",
+      "repositoryUrl": "https://github.com/beixiaole/maimai-shiqu",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.3.0",
+          "tag": "v1.3.0",
+          "commit": "5ff0bfad61300d77d9865510f73fdab620d29a65",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-27T13:45:34Z",
+          "release_url": "https://github.com/beixiaole/maimai-shiqu/releases/tag/v1.3.0",
+          "release_notes": "麦麦识曲 v1.3.0 社区首次发布版本（由 Gemini Neon / Google Antigravity 协助开发与社区规范适配）：\n\n- 多平台顺序歌词识曲（本地歌词本 0 延迟速查 → QQ音乐 → 酷狗 → 网易云 → 咪咕）+ 快速模型甄别\n- 多模态真实音频听歌鉴赏（MP3 轻量转码、单曲锁、听感缓存 0 下载直出）\n- 听歌并发四平台 / B站 CC 字幕补词与历史缺词批量补全\n- WebUI 一体化管理页面（主动听歌 / 歌词识曲 / 歌词本页内编辑）\n- 社区规范适配：跨插件 B 站凭据复用默认关闭（按需手动开启），移除未使用的任意本地文件路径读取分支",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.beixiaole.maimai-shiqu",
+            "name": "麦麦识曲",
+            "version": "1.3.0",
+            "description": "一体化歌词识曲、真实音频听歌鉴赏与歌词本管理插件（由 Gemini Neon / Google Antigravity 协助开发与社区规范适配）：支持本地歌词本0延迟速查 + QQ音乐/酷狗/网易云/咪咕四平台顺序识曲与快速模型甄别、MP3轻量化实听与听感缓存、听歌同时并发执行四平台/B站CC顺序补词与历史批量补全、统一听歌档案模糊召回，并支持可选开启刷B站联动。",
+            "author": {
+              "name": "beixiaole",
+              "url": "https://github.com/beixiaole"
+            },
+            "urls": {
+              "repository": "https://github.com/beixiaole/maimai-shiqu",
+              "homepage": "https://github.com/beixiaole/maimai-shiqu",
+              "documentation": "https://github.com/beixiaole/maimai-shiqu/blob/main/README.md",
+              "issues": "https://github.com/beixiaole/maimai-shiqu/issues"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.15",
+              "max_version": "1.9.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": ">=17.4.0,<18"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "imageio-ffmpeg",
+                "version_spec": ">=0.4"
+              }
+            ],
+            "capabilities": [
+              "llm.generate",
+              "chat.get_group_streams",
+              "message.get_recent",
+              "maisaka.context.append"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "plugin_type": "integration",
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "🎵",
+                "fallback": "music",
+                "background": "#EEF6FF"
+              }
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
