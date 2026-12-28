@@ -97288,6 +97288,67 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "local.sticker-cue",
+      "manifest_id": "local.sticker-cue",
+      "repositoryUrl": "https://github.com/universem78/maibot-sticker-cue",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.4.1",
+          "tag": "v1.4.1",
+          "commit": "b8f4b84ddda257fe2d3a81083572f63be9c86c0d",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-27T13:53:20Z",
+          "release_url": "https://github.com/universem78/maibot-sticker-cue/releases/tag/v1.4.1",
+          "release_notes": "本版新增可选的多语言识别和自定义接梗短句。升级后默认沿用原有规则和已保存的频率设置，不额外调用模型。\r\n\r\n### 安装和升级\r\n\r\n1. 下载下方的 `maibot-sticker-cue-1.4.1.zip`，解压后把 `local_sticker-cue` 放进 MaiBot 的 `plugins/` 目录。\r\n2. 从 1.3.1 升级时，先备份并保留 `config.toml`，在原目录覆盖插件文件，避免安装两份。配置格式会升级到 `1.4.0`，如需降级请恢复原配置备份。\r\n3. 在「接梗与索图」中选择「多语言」或「自选语言」，保存后点「试算规则」。希望保持原有节奏时，建议让「新增索图可跳过间隔」保持关闭。\r\n\r\n### 主要变化\r\n\r\n- 支持简繁中文、英语、日语、韩语和部分混合短句。自定义接梗短句按整句匹配。\r\n- 更好地识别拒绝、撤回、严肃话题和引用，减少图注误触发与同一条消息的重复提醒。\r\n- 「当前生效的设置」会说明最近一轮建议配图或跳过的原因。九组虚构示例可以检查间隔、拒绝和补图。\r\n- 原生选图遇到其他会话或未知参数时保留完整上下文。默认仍为 3 次成功文字回复、10 分钟间隔，短玩笑补图窗口为 8 秒。\r\n\r\n### 兼容与验证\r\n\r\n在 MaiBot 1.3.18 至 1.5.0 的 15 个版本上验证了安装、配置迁移和重载。5 个 SDK 版本各通过 92 项离线测试。与 1.3.1 对照，1 万条合成中文消息的提醒轮次相同。实际发图由麦麦和已启用的工具决定。\r\n\r\n[配置说明](https://github.com/universem78/maibot-sticker-cue/blob/v1.4.1/README.md) · [更新记录](https://github.com/universem78/maibot-sticker-cue/blob/v1.4.1/CHANGELOG.md) · [MIT 许可证](https://github.com/universem78/maibot-sticker-cue/blob/v1.4.1/LICENSE)\r\n\r\n安装包 SHA-256\r\n\r\n`38913178a6c2b18640b837b97be671792b476279aef21c032c936fb579a7b12c`",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.sticker-cue",
+            "version": "1.4.1",
+            "name": "此处应有表情包",
+            "plugin_type": "chat",
+            "description": "在接梗、斗图或被索图时提醒麦麦考虑配图。可选简繁中文、英、日、韩和混合消息。本地判断，频率可调，默认仅 QQ，不额外调用模型。",
+            "changelog": "CHANGELOG.md",
+            "author": {
+              "name": "universem78",
+              "url": "https://github.com/universem78"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/universem78/maibot-sticker-cue",
+              "documentation": "https://github.com/universem78/maibot-sticker-cue/blob/main/README.md",
+              "issues": "https://github.com/universem78/maibot-sticker-cue/issues"
+            },
+            "host_application": {
+              "min_version": "1.3.18",
+              "max_version": "1.5.0"
+            },
+            "sdk": {
+              "min_version": "2.19.0",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [],
+            "capabilities": [],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "Smile"
+              }
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
