@@ -2182,18 +2182,18 @@
         "issues": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues"
       },
       "host_application": {
-        "min_version": "1.3.19",
+        "min_version": "1.5.0",
         "max_version": "1.5.99"
       },
       "sdk": {
-        "min_version": "2.20.0",
+        "min_version": "2.24.0",
         "max_version": "2.24.0"
       },
       "dependencies": [
         {
           "type": "python_package",
           "name": "aiohttp",
-          "version_spec": ">=3.9.0"
+          "version_spec": ">=3.14.3,<4"
         },
         {
           "type": "python_package",
@@ -2203,7 +2203,7 @@
         {
           "type": "python_package",
           "name": "pillow",
-          "version_spec": ">=9.0.0"
+          "version_spec": ">=12.3.0"
         },
         {
           "type": "python_package",
@@ -2219,11 +2219,9 @@
         "chat.get_all_streams",
         "chat.get_group_streams",
         "chat.get_private_streams",
-        "chat.open_session",
-        "chat.get_stream_by_group_id",
-        "chat.get_stream_by_user_id",
         "message.get_recent",
         "message.get_by_id",
+        "image.get_by_hash",
         "webui.claim_upload",
         "web.search",
         "web.fetch"
@@ -4948,7 +4946,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.image-recompress",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "name": "智能入站图片重压缩",
       "description": "在入站消息进入处理流程前，把图片组件重压缩为更高效的 WebP（可配置 JPEG/PNG）。支持动图转动态 WebP、仅压缩超大图、目标大小循环压缩等模式，用于替代主程序内置的 JPEG 压缩（需关闭 visual.handle_oversized_images）。",
       "author": {
@@ -4964,17 +4962,17 @@
       },
       "host_application": {
         "min_version": "1.0.0",
-        "max_version": "1.3.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.5.1",
-        "max_version": "2.16.99"
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
           "type": "python_package",
           "name": "pillow",
-          "version_spec": ">=10.0.0"
+          "version_spec": ">=10.1.0"
         }
       ],
       "capabilities": [
@@ -5290,7 +5288,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.impression-card",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "name": "印象卡片 (Impression Card)",
       "description": "为麦麦引入一套欢乐向的好感度 / 印象系统：群友可用 /卡片 查询自己（或他人）的印象卡（顶部 title bar 含头像/昵称/别名与好感度数字，下方横向 0-10 好感量表条可双向越界，主区域左侧多维属性雷达、右侧人物印象笔记）。麦麦可通过工具给某人某项加减分并以【系统通知】RPG 风格播报，也可调用 send_impression_card 主动发送印象卡；维度任意多项（默认 22 项），卡面只显示最极端 5 项；数值无上下限（顶出/凹陷更好玩）。图片支持 webp/动图/apng/png/gif/jpg 多格式，动图首帧即完整信息。数据本地存储、跨私聊/群聊共用。新用户结合 PersonInfo 印象与最近聊天由 LLM 冷启动生成。",
       "author": {
@@ -9381,7 +9379,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.email-adapter",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "name": "邮件适配器（Email Adapter）",
       "description": "通过 IMAP/SMTP 将一个机器人邮箱接入 MaiBot 消息网关：收取邮件、按名单过滤、按会话回复，并可选提供 send_email 工具主动开启对话。",
       "author": {
@@ -9397,12 +9395,12 @@
       },
       "plugin_type": "adapter",
       "host_application": {
-        "min_version": "1.0.0",
-        "max_version": "1.3.99"
+        "min_version": "1.0.9",
+        "max_version": "1.5.99"
       },
       "sdk": {
-        "min_version": "2.5.1",
-        "max_version": "2.16.99"
+        "min_version": "2.6.0",
+        "max_version": "2.24.99"
       },
       "dependencies": [
         {
@@ -9414,6 +9412,11 @@
           "type": "python_package",
           "name": "aiosmtplib",
           "version_spec": ">=3.0.0"
+        },
+        {
+          "type": "python_package",
+          "name": "pillow",
+          "version_spec": ">=10.0.0"
         }
       ],
       "capabilities": [
@@ -9682,7 +9685,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.lunagentic-research-swarm",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "name": "麦麦深度调查组 (Lunagentic Research Swarm)",
       "description": "面向 MaiBot 的深度研究智能体蜂群。~~雷霆大思考~~ + 预算系统。Lunagentic = Luna + agentic：以 agentic research swarm 协调多代专职智能体——拆题、检索证据、互相质疑、压缩上下文，并在时间与 credits 预算下持续产出带统计的中间报告与最终结论。开箱即用：九个内置角色、多引擎网页搜索（ddgs / SearXNG / Tavily / You）、记忆/知识库查询、embedding 索引历史调查与质量反馈（含踩过的坑）以便后续改进；可暂停/继续。适合把有竞争力的快模型与大型知识模型组合使用。架构可扩展（其它插件可注册角色与工具）。推荐搭配 fetch-url 抓取全文。",
       "author": {
@@ -14584,9 +14587,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "org.mai-mai.file-reader",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "name": "文件读取（File Reader）",
-      "description": "读取 QQ 群/私聊上传的文档、代码、压缩包、音视频与图片，按「向量 + BM25 关键词」混合检索后把相关片段注入模型上下文，实现低成本文件问答。支持 PDF/Word/Excel/PPT/EPUB/HTML/代码/文本等格式；音频经 Omni 转写、视频与图片经视觉模型理解后入库，追问不再重复调用模型。向量模型可选（auto 自动降级纯词法 / off 纯词法）；会话库落盘持久化，重启后文件仍可读；配置精简为 42 个中文可见项。URL 下载默认白名单校验并拒绝内网地址，TLS 证书校验恒开启。",
+      "description": "读取 QQ 群/私聊上传的文档、代码、压缩包、音视频与图片，按「向量 + BM25 关键词」混合检索后把相关片段注入模型上下文，实现低成本文件问答。支持 PDF/Word/Excel/PPT/EPUB/HTML/代码/文本等格式；音频经 Omni 转写、视频与图片经视觉模型理解后入库，追问不再重复调用模型。向量模型可选（auto 自动降级纯词法 / off 纯词法）；会话库落盘持久化，重启后文件仍可读；配置精简为 42 个中文可见项。URL 下载默认白名单校验并拒绝内网地址，TLS 证书校验恒开启；会话严格隔离（search_file 只查当前会话，模型无法指定其他会话）；状态/检索开关等管理命令仅管理员可用；ZIP 成员解压按流式分块读取并实时累计字节上限。",
       "author": {
         "name": "orge-8",
         "url": "https://github.com/orge-8"
@@ -27007,9 +27010,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "local.whale.see",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "name": "看完再说",
-      "description": "发个B站链接，她真的看完再说话。长视频分段逐段看、逐段记笔记，再从头到尾讲给你听。",
+      "description": "发个B站或抖音链接，她真的看完再说话。长视频分段逐段看、逐段记笔记，还会按当前人设卡的口吻讲给你听。",
       "author": {
         "name": "Yu1KoQAQ",
         "url": "https://github.com/Yu1KoQAQ/maibot-see-now"
@@ -27022,7 +27025,7 @@
       },
       "host_application": {
         "min_version": "1.4.0",
-        "max_version": "1.4.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.6.0",
@@ -27054,6 +27057,7 @@
         "send.text",
         "send.image",
         "llm.generate",
+        "personality.get_current",
         "message.get_recent"
       ],
       "plugin_type": "media",
@@ -27988,7 +27992,7 @@
       "manifest_version": 2,
       "id": "maibot-mai-student",
       "name": "麦麦生活-可能是学生",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "麦麦的学生日常：初中、高中、大学三种学段，读取 MaiBot 当前人设来定开局、兴趣、口吻与大学专业。课表、放学、自由活动、食堂与校外吃饭、宿舍琐事及可选的宿主联网资料各有真实层次。低压档轻松混日子，也有损友、吐槽和活人感。极低的Token开销，满血版需要和麦麦身体插件联动",
       "author": {
         "name": "Evil双子",
@@ -28613,9 +28617,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.sora-maru.tldr",
-      "version": "0.1.2",
+      "version": "0.1.6",
       "name": "MaiBot 长内容省流助手",
-      "description": "提供 /省流（或 @机器人 省流）命令、群聊/私聊自动链接与 B 站小程序省流，以及 summarize_content 工具；覆盖哔哩哔哩、网页、GitHub 与授权群聊历史，支持分块摘要与卡片/文本降级。",
+      "description": "通过 /省流、@机器人 省流、自动链接或 summarize_content 工具归纳哔哩哔哩、NGA 帖子、小黑盒帖子、小红书笔记与分享短链、网页、GitHub 与授权群聊历史，支持图片卡片、长文本合并转发及普通文字回退。",
       "author": {
         "name": "sora-maru",
         "url": "https://github.com/sora-maru"
@@ -28672,6 +28676,7 @@
       "capabilities": [
         "send.text",
         "send.hybrid",
+        "send.forward",
         "render.html2png",
         "llm.generate",
         "message.get_recent",
@@ -28692,9 +28697,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "chiho.antigravity-acp",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "Antigravity ACP",
-      "description": "通过本机 Google Antigravity 官方 CLI（ACP 协议）接入 Gemini / Claude 模型作为 MaiBot 原生 LLM Provider（兼容 1.3.17+），免 API Key、无非官方反代。",
+      "description": "通过本机 Google Antigravity 官方 CLI（ACP 协议）接入 Gemini 模型作为 MaiBot 原生 LLM Provider（兼容 1.3.17+，1.5+ 支持同聊天流增量续接），免 API Key、无非官方反代。",
       "author": {
         "name": "Chiho",
         "url": "https://github.com/Ccchiiiho"
@@ -28730,14 +28735,16 @@
         }
       ],
       "capabilities": [
-        "send.text"
+        "send.text",
+        "message.get_by_id",
+        "database.get"
       ],
       "llm_providers": [
         {
           "client_type": "antigravity_acp",
           "name": "Antigravity ACP",
           "description": "使用本机官方 agy CLI 的 ACP 协议提供对话与多模态能力，无需 API Key。",
-          "version": "1.0.0"
+          "version": "1.1.0"
         }
       ],
       "i18n": {
@@ -28803,6 +28810,175 @@
           "zh-CN"
         ]
       }
+    }
+  },
+  {
+    "id": "github.beixiaole.maimai-shiqu",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.beixiaole.maimai-shiqu",
+      "name": "麦麦识曲",
+      "version": "1.3.0",
+      "description": "一体化歌词识曲、真实音频听歌鉴赏与歌词本管理插件（由 Gemini Neon / Google Antigravity 协助开发与社区规范适配）：支持本地歌词本0延迟速查 + QQ音乐/酷狗/网易云/咪咕四平台顺序识曲与快速模型甄别、MP3轻量化实听与听感缓存、听歌同时并发执行四平台/B站CC顺序补词与历史批量补全、统一听歌档案模糊召回，并支持可选开启刷B站联动。",
+      "author": {
+        "name": "beixiaole",
+        "url": "https://github.com/beixiaole"
+      },
+      "urls": {
+        "repository": "https://github.com/beixiaole/maimai-shiqu",
+        "homepage": "https://github.com/beixiaole/maimai-shiqu",
+        "documentation": "https://github.com/beixiaole/maimai-shiqu/blob/main/README.md",
+        "issues": "https://github.com/beixiaole/maimai-shiqu/issues"
+      },
+      "license": "MIT",
+      "host_application": {
+        "min_version": "1.3.15",
+        "max_version": "1.9.99"
+      },
+      "sdk": {
+        "min_version": "2.16.0",
+        "max_version": "2.99.99"
+      },
+      "dependencies": [
+        {
+          "type": "python_package",
+          "name": "bilibili-api-python",
+          "version_spec": ">=17.4.0,<18"
+        },
+        {
+          "type": "python_package",
+          "name": "httpx",
+          "version_spec": ">=0.27,<1"
+        },
+        {
+          "type": "python_package",
+          "name": "imageio-ffmpeg",
+          "version_spec": ">=0.4"
+        }
+      ],
+      "capabilities": [
+        "llm.generate",
+        "chat.get_group_streams",
+        "message.get_recent",
+        "maisaka.context.append"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "plugin_type": "integration",
+      "display": {
+        "icon": {
+          "type": "emoji",
+          "value": "🎵",
+          "fallback": "music",
+          "background": "#EEF6FF"
+        }
+      }
+    }
+  },
+  {
+    "id": "local.sticker-cue",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "local.sticker-cue",
+      "version": "1.4.1",
+      "name": "此处应有表情包",
+      "plugin_type": "chat",
+      "description": "在接梗、斗图或被索图时提醒麦麦考虑配图。可选简繁中文、英、日、韩和混合消息。本地判断，频率可调，默认仅 QQ，不额外调用模型。",
+      "changelog": "CHANGELOG.md",
+      "author": {
+        "name": "universem78",
+        "url": "https://github.com/universem78"
+      },
+      "license": "MIT",
+      "urls": {
+        "repository": "https://github.com/universem78/maibot-sticker-cue",
+        "documentation": "https://github.com/universem78/maibot-sticker-cue/blob/main/README.md",
+        "issues": "https://github.com/universem78/maibot-sticker-cue/issues"
+      },
+      "host_application": {
+        "min_version": "1.3.18",
+        "max_version": "1.5.0"
+      },
+      "sdk": {
+        "min_version": "2.19.0",
+        "max_version": "2.24.0"
+      },
+      "dependencies": [],
+      "capabilities": [],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      },
+      "display": {
+        "icon": {
+          "type": "lucide",
+          "value": "Smile"
+        }
+      }
+    }
+  },
+  {
+    "id": "github.bblwan2befat.autonomous-motivation",
+    "manifest": {
+      "manifest_version": 2,
+      "id": "github.bblwan2befat.autonomous-motivation",
+      "plugin_type": "chat",
+      "version": "1.0.1",
+      "name": "自主动机 (Autonomous Motivation)",
+      "description": "让麦麦从群聊与私聊中提炼并演化自己的双层自主动机（会话局部 + 全局兴趣），通过上下文注入、主动唤醒与自主管理工具形成持续连贯的行为内驱力。",
+      "author": {
+        "name": "BBLwan2befat",
+        "url": "https://github.com/BBLwan2befat"
+      },
+      "license": "GPL-3.0-or-later",
+      "urls": {
+        "repository": "https://github.com/BBLwan2befat/maibot-autonomous-motivation",
+        "homepage": "https://github.com/BBLwan2befat/maibot-autonomous-motivation",
+        "documentation": "https://github.com/BBLwan2befat/maibot-autonomous-motivation/blob/main/README.md",
+        "issues": "https://github.com/BBLwan2befat/maibot-autonomous-motivation/issues"
+      },
+      "changelog": "CHANGELOG.md",
+      "host_application": {
+        "min_version": "1.4.0",
+        "max_version": "1.4.99"
+      },
+      "sdk": {
+        "min_version": "2.20.0",
+        "max_version": "2.30.99"
+      },
+      "dependencies": [],
+      "display": {
+        "icon": {
+          "type": "local",
+          "value": "assets/icon.svg",
+          "fallback": "sparkles",
+          "background": "#1E1B4B"
+        }
+      },
+      "capabilities": [
+        "llm.generate",
+        "chat.get_all_streams",
+        "message.get_recent",
+        "message.build_readable",
+        "maisaka.proactive.trigger",
+        "send.text",
+        "config.get"
+      ],
+      "i18n": {
+        "default_locale": "zh-CN",
+        "supported_locales": [
+          "zh-CN"
+        ]
+      }
+    },
+    "assets": {
+      "icon_64": "icons/github.bblwan2befat.autonomous-motivation.webp"
     }
   }
 ]
