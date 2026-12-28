@@ -46722,6 +46722,87 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.0.1",
+          "tag": "v2.0.1",
+          "commit": "394946294941f7a9f1c37bf90f6fd918806c8d6f",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-28T09:32:28Z",
+          "release_url": "https://github.com/orge-8/file-reader/releases/tag/v2.0.1",
+          "release_notes": "## v2.0.1 更新（安全审计整改）\n\n- **`search_file` 严格会话隔离**：工具参数表移除 `session_id`（宿主按 schema 过滤未声明参数），\n  逻辑改为宿主注入的 `stream_id`/`chat_id` 强制优先，模型传入的 `session_id` 一律忽略并留告警日志；\n  仅无宿主上下文时作兜底。堵住「模型覆盖会话 ID 跨会话读取其他私聊/群文件」的风险。\n- **管理命令仅管理员**：`/file_status`（含最近检索提问、上传文件名、解析/重试队列、PID、NapCat 地址等）\n  与 `/file_bm25`（全局检索开关）声明 `permission=\"operator\"`，普通成员不可触发。\n- **ZIP 解压流式限长**：`_ZipBudget.read`、OOXML 媒体抽取、`_read_zip` 图片分支均改 64KB 分块读取并\n  实时累计字节上限，不再信任 ZIP 头声明的 `file_size`；媒体超预算的那张跳过并记原因（`/file_status` 可见），\n  其余继续解析；`media_total_budget=0` 时仍保留 500MB 兜底硬顶。`detect_format` 的 `mimetype` 读取同样限 1KB。\n- 无新增配置键，版本标记 2.0.1。\n\n兼容 MaiBot 1.2.0–1.5.99 / SDK 2.5.1–2.24.99。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "org.mai-mai.file-reader",
+            "version": "2.0.1",
+            "name": "文件读取（File Reader）",
+            "description": "读取 QQ 群/私聊上传的文档、代码、压缩包、音视频与图片，按「向量 + BM25 关键词」混合检索后把相关片段注入模型上下文，实现低成本文件问答。支持 PDF/Word/Excel/PPT/EPUB/HTML/代码/文本等格式；音频经 Omni 转写、视频与图片经视觉模型理解后入库，追问不再重复调用模型。向量模型可选（auto 自动降级纯词法 / off 纯词法）；会话库落盘持久化，重启后文件仍可读；配置精简为 42 个中文可见项。URL 下载默认白名单校验并拒绝内网地址，TLS 证书校验恒开启；会话严格隔离（search_file 只查当前会话，模型无法指定其他会话）；状态/检索开关等管理命令仅管理员可用；ZIP 成员解压按流式分块读取并实时累计字节上限。",
+            "author": {
+              "name": "orge-8",
+              "url": "https://github.com/orge-8"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/orge-8/file-reader"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.24.99"
+            },
+            "plugin_type": "data",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.24"
+              },
+              {
+                "type": "python_package",
+                "name": "pdfminer.six",
+                "version_spec": ">=20221105"
+              },
+              {
+                "type": "python_package",
+                "name": "pypdfium2",
+                "version_spec": ">=4.30"
+              },
+              {
+                "type": "python_package",
+                "name": "mutagen",
+                "version_spec": ">=1.47"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=9.1"
+              },
+              {
+                "type": "python_package",
+                "name": "jieba",
+                "version_spec": ">=0.42,<0.43"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "llm.embed",
+              "llm.generate",
+              "api.call",
+              "maisaka.proactive.trigger"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            }
+          }
+        },
+        {
           "version": "1.11.5",
           "tag": "v1.11.5",
           "commit": "134348d850cc9033e753defe845afa216f886958",
