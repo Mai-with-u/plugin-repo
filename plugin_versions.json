@@ -97451,6 +97451,78 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.bblwan2befat.autonomous-motivation",
+      "manifest_id": "github.bblwan2befat.autonomous-motivation",
+      "repositoryUrl": "https://github.com/BBLwan2befat/maibot-autonomous-motivation",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "commit": "3907e14897f7eb0172b7fa552e40a30e3fb4505f",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-28T09:35:42Z",
+          "release_url": "https://github.com/BBLwan2befat/maibot-autonomous-motivation/releases/tag/v1.0.1",
+          "release_notes": "## v1.0.1 — 安全与权限边界加固\r\n\r\n本次版本针对官方插件市场提交单 `Mai-with-u/plugin-repo#2185` 审核反馈，全面收紧了跨会话隐私边界、未知来源 fail-closed 处理、管理员命令权限与冷却/开关守卫：\r\n\r\n### 主要变更\r\n- **严控跨会话可见性与定向操作**：新增 `scope.allow_cross_session_targeting`（默认 `false`）与 `scope.cross_session_target_stream_ids` 白名单。默认情况下 LLM 工具 `list_autonomous_motivations` 与 `manage_autonomous_motivation` 仅可见与可操作当前会话；即便显式开启跨会话定向，也**严禁**任何会话枚举、创建或修改其他用户的私聊。WebUI 管理员创建入口保持完整可见性。\r\n- **Fail-closed 会话识别与全局修改校验**：`_resolve_stream_info` 未命中时不再回退为 `\"group\"`，改为返回 `\"unknown\"`；`tool_manage_motivation` 在创建及修改（`update` / `complete` / `pause` / `dismiss` / `resume`）全局兴趣动机时统一执行 `_check_global_mutation_allowed` 校验，并拒绝空或未知 `stream_id` 操作局部或全局动机；`extractor.py` 在未知会话类型时拒绝提炼。\r\n- **`/motivation` 命令仅限管理员（operator）**：在 `@Command(\"motivation\", ...)` 声明 `permission=\"operator\"`，并在处理函数入口新增 `_is_command_operator` 插件侧纵深防御校验（校验 `plugin.permission` 与 `command_permissions.<plugin>.motivation.allow_users`，拒绝 `relayed_by_plugin` 代投递消息）。\r\n- **冷却与开关守卫加固**：`extractor.py` 在 `force=False` 路径下直接强制执行 `min_extract_interval_seconds` 冷却；`scheduler.py` 的 `trigger_motivation` 在 `manual=True` 与自动路径均校验 `proactive.enabled`。\r\n- 同步将 `plugin.config_version` 升级至 `1.0.1`，并补充完整的安全边界单元测试与宿主契约测试。\r\n\r\n### 验证情况\r\n- `ruff check`（使用宿主 `pyproject.toml` 配置）：全部通过，无错误\r\n- 单元测试（`test_store.py` / `test_extractor.py` / `test_plugin_flows.py`）：14/14 通过\r\n- 宿主契约核验：`ManifestValidator`（`1.0.1`）、`load_webui_extension`（Schema v2）、`ComponentRegistry` 与 `CommandInfo`（`permission=\"operator\"`）校验通过",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.bblwan2befat.autonomous-motivation",
+            "plugin_type": "chat",
+            "version": "1.0.1",
+            "name": "自主动机 (Autonomous Motivation)",
+            "description": "让麦麦从群聊与私聊中提炼并演化自己的双层自主动机（会话局部 + 全局兴趣），通过上下文注入、主动唤醒与自主管理工具形成持续连贯的行为内驱力。",
+            "author": {
+              "name": "BBLwan2befat",
+              "url": "https://github.com/BBLwan2befat"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/BBLwan2befat/maibot-autonomous-motivation",
+              "homepage": "https://github.com/BBLwan2befat/maibot-autonomous-motivation",
+              "documentation": "https://github.com/BBLwan2befat/maibot-autonomous-motivation/blob/main/README.md",
+              "issues": "https://github.com/BBLwan2befat/maibot-autonomous-motivation/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.4.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.30.99"
+            },
+            "dependencies": [],
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "sparkles",
+                "background": "#1E1B4B"
+              }
+            },
+            "capabilities": [
+              "llm.generate",
+              "chat.get_all_streams",
+              "message.get_recent",
+              "message.build_readable",
+              "maisaka.proactive.trigger",
+              "send.text",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
