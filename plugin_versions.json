@@ -2415,6 +2415,85 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.20.0",
+          "tag": "v1.20.0",
+          "commit": "35cbfcdebf5948b3e2a7a7e97cf3fb6d5cbb926c",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-29T04:01:08Z",
+          "release_url": "https://github.com/namchengwuqiu/gemini_drawer/releases/tag/v1.20.0",
+          "release_notes": "### 聊天状态照\n\n- 根据本轮回复中的动作和情绪，在手持近景、环境半身、对镜自拍、定时拍摄、斜角取景和第一视角之间切换。看书、浇花时也可以只拍手边的事物。\n- 优先保留回复中明确提到的当前地点。没有明确地点时，根据活动选择背景，减少反复出现的窗边场景。\n- 参考同一私聊或群聊最近 8 张确认送达的状态照，避开前两张的拍摄方式，优先换背景、机位和动作。重启后仍可使用已有绘图记录。\n- 支持 3:4、9:16 竖幅和 4:3、16:9 横幅。修复 GPT Images 渠道在使用方形人设底图时，横竖构图仍生成方图的问题。其他渠道的实际画幅取决于模型和中转支持。\n\n### 升级说明\n\n- 无需新增配置。状态照沿用自拍底图、润色模型和开关，改用独立的润色提示词。自定义 `selfie.polish_template` 继续用于普通自拍。\n- 保留现有触发概率、每日额度和冷却设置。每次仍最多发送一张，不会为调整画幅或去重额外重绘。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "namchengwuqiu.gemini_drawer",
+            "version": "1.20.0",
+            "name": "Gemini 绘图",
+            "description": "使用 Google Gemini API或着其他第三方平台提供的绘图服务，根据图片和提示词生成新图片。（现已支持视频生成）",
+            "author": {
+              "name": "sakura桜花",
+              "url": "https://github.com/namchengwuqiu"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/namchengwuqiu/gemini_drawer",
+              "homepage": "https://github.com/namchengwuqiu/gemini_drawer",
+              "documentation": "https://github.com/namchengwuqiu/gemini_drawer#readme",
+              "issues": "https://github.com/namchengwuqiu/gemini_drawer/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.4",
+              "max_version": "1.4.11"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.26.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=9.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "toml",
+                "version_spec": ">=0.10.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.forward",
+              "send.hybrid",
+              "api.call",
+              "config.get",
+              "llm.generate",
+              "llm.get_available_models",
+              "message.get_by_id"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "image",
+                "background": "#071b3d"
+              }
+            },
+            "plugin_type": "creative"
+          }
+        },
+        {
           "version": "1.19.0",
           "tag": "v1.19.0",
           "commit": "28b16bd4d3137b1c6dc2633e997388b149d638d6",
