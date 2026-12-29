@@ -98714,6 +98714,81 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.2",
+          "tag": "0.1.2",
+          "commit": "b13f57d2fff3d9e069597cefb074f0fb103fb3c7",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-29T14:20:09Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_meme/releases/tag/0.1.2",
+          "release_notes": "全主命令与别名统一支持 /xxx 与 @机器人 xxx 双触发，并严格校验机器人提及防普通群聊误触",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.sora-maru.meme",
+            "version": "0.1.2",
+            "name": "Meme 表情包制作工坊",
+            "description": "对接 meme-generator / meme-generator-rs 服务，支持 /meme、/表情、/制图 指令、可选快捷直呼与 AI 工具，结合头像、附图、引用图与文字实时合成表情包，提供冷却治理与声明式 WebUI 管理台。",
+            "author": {
+              "name": "sora-maru",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_meme",
+              "homepage": "https://github.com/sora-maru/maibot_plugin_meme",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_meme#readme",
+              "issues": "https://github.com/sora-maru/maibot_plugin_meme/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.99"
+            },
+            "plugin_type": "creative",
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "smile"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10,<14"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.emoji",
+              "send.hybrid",
+              "chat.get_avatar",
+              "chat.open_session",
+              "person.get_id",
+              "person.get_value",
+              "person.get_id_by_name",
+              "message.get_by_id",
+              "image.get_by_hash",
+              "emoji.get_by_hash"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.1.1",
           "tag": "0.1.1",
           "commit": "e01b89af64f8a93b5fe07a1b8a80234ffb11eaea",
