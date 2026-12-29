@@ -98384,6 +98384,77 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "github.sora-maru.agy-reset",
+      "manifest_id": "github.sora-maru.agy-reset",
+      "repositoryUrl": "https://github.com/sora-maru/maibot_plugin_agy_reset",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "tag": "0.1.1",
+          "commit": "318957eaefd4d369448705afcf8ae83a42c81cc3",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-29T08:15:00Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_agy_reset/releases/tag/0.1.1",
+          "release_notes": "权限与安全收紧：聊天手动刷新仅限管理员并加全局冷却，群订阅默认收紧为仅管理员可改；上游接口改流式读取（默认上限 2 MiB）、限制重定向并校验 HTTP(S) 地址；全命令支持 /xxx 与 @bot xxx 双触发且不拦截普通群聊",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.sora-maru.agy-reset",
+            "version": "0.1.1",
+            "name": "Antigravity 额度重置与状态提醒助手",
+            "description": "监控 geminireset.com 与 antigravityreset.org 的额度重置、规则变更及服务状态；支持 AI 翻译（连续两次失败直发原文）、订阅推送、个人倒计时提醒与 WebUI 管理。",
+            "author": {
+              "name": "sora-maru",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_agy_reset",
+              "homepage": "https://github.com/sora-maru/maibot_plugin_agy_reset",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_agy_reset#readme",
+              "issues": "https://github.com/sora-maru/maibot_plugin_agy_reset/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.99"
+            },
+            "plugin_type": "tool",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9,<4"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.custom",
+              "llm.generate",
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "chat.get_private_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_stream_by_group_id",
+              "chat.open_session"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
