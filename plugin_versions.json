@@ -98154,6 +98154,81 @@
       ],
       "ignored_tags": [],
       "rejected_releases": []
+    },
+    {
+      "id": "venenosix24.repo_monitor",
+      "manifest_id": "venenosix24.repo_monitor",
+      "repositoryUrl": "https://github.com/VenenoSix24/maibot_github_monitor",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "1.10.1",
+          "tag": "v1.10.1",
+          "commit": "8623de6394c0bbef09bb4d7cbea93b5d87ecbb37",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-29T01:48:12Z",
+          "release_url": "https://github.com/VenenoSix24/maibot_github_monitor/releases/tag/v1.10.1",
+          "release_notes": "## 更新内容\n\n- 修正 `_manifest.json` 中 `host_application.max_version`（`1.5.99`）与 `sdk.max_version`（`2.24.99`），满足 MaiBot 插件市场版本上限校验规范。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "venenosix24.repo_monitor",
+            "name": "GitHub Release & Commit 监控",
+            "version": "1.10.1",
+            "description": "定时检测指定 GitHub 仓库的正式版 Release、Pre-release（含 nightly 滚动发布）与 Commit 更新，支持合并群文件上传提示、/gh help 帮助与 /gh rule 快捷规则。",
+            "plugin_type": "automation",
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "git-branch",
+                "background": "#24292F"
+              }
+            },
+            "author": {
+              "name": "VenenoSix24",
+              "url": "https://github.com/VenenoSix24"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/VenenoSix24/maibot_github_monitor",
+              "homepage": "https://github.com/VenenoSix24/maibot_github_monitor",
+              "documentation": "https://github.com/VenenoSix24/maibot_github_monitor#readme",
+              "issues": "https://github.com/VenenoSix24/maibot_github_monitor/issues"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.5.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "api.call",
+              "chat.get_group_streams",
+              "chat.get_stream_by_group_id",
+              "chat.open_session",
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": [
+        {
+          "tag": "v1.10.0",
+          "version": "1.10.0",
+          "error": "host_application.max_version 第一位和第二位不能填写 99 或 999"
+        }
+      ]
     }
   ]
 }
