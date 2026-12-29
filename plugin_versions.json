@@ -98229,6 +98229,91 @@
           "error": "host_application.max_version 第一位和第二位不能填写 99 或 999"
         }
       ]
+    },
+    {
+      "id": "github.sora-maru.meme",
+      "manifest_id": "github.sora-maru.meme",
+      "repositoryUrl": "https://github.com/sora-maru/maibot_plugin_meme",
+      "mode": "releases",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "tag": "0.1.1",
+          "commit": "e01b89af64f8a93b5fe07a1b8a80234ffb11eaea",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-29T02:48:00Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_meme/releases/tag/0.1.1",
+          "release_notes": "优化市场审阅建议：将非幂等 POST 上传/制图重试改为独立可选配置（默认关闭，保留只读 GET 重试），并增强头像缓存淘汰对并发删文件的容错处理",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.sora-maru.meme",
+            "version": "0.1.1",
+            "name": "Meme 表情包制作工坊",
+            "description": "对接 meme-generator / meme-generator-rs 服务，支持 /meme、/表情、/制图 指令、可选快捷直呼与 AI 工具，结合头像、附图、引用图与文字实时合成表情包，提供冷却治理与声明式 WebUI 管理台。",
+            "author": {
+              "name": "sora-maru",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_meme",
+              "homepage": "https://github.com/sora-maru/maibot_plugin_meme",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_meme#readme",
+              "issues": "https://github.com/sora-maru/maibot_plugin_meme/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.24.99"
+            },
+            "plugin_type": "creative",
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "smile"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27,<1"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10,<14"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.emoji",
+              "send.hybrid",
+              "chat.get_avatar",
+              "chat.open_session",
+              "person.get_id",
+              "person.get_value",
+              "person.get_id_by_name",
+              "message.get_by_id",
+              "image.get_by_hash",
+              "emoji.get_by_hash"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        }
+      ],
+      "ignored_tags": [],
+      "rejected_releases": []
     }
   ]
 }
