@@ -10097,6 +10097,97 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.3.12",
+          "tag": "v2.3.12",
+          "commit": "3d633fcad41de15d069009a90451953736109b74",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-29T13:19:52Z",
+          "release_url": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/releases/tag/v2.3.12",
+          "release_notes": "# Features\n\n- 「开始创作」可以预览会用到的绘图预设和自我参考图。自动匹配优先看用户原话，能排除明确不要的风格，也能识别同一标签的前后更正。\n- 开启自我参考后，明确要求画机器人自己时直接从图库选图。需要额外的场景或角色素材时，再按已开启的来源取材。相关建议 [#23](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues/23)。\n- 网络取材支持通过 DeepSeek Search API 按关键词搜图。使用 MaiBot 或 DeepSeek 搜索时，候选图会先去重，再分批核对。任务详情会显示实际使用的预设、图片来源和张数。\n- 工作台可以单独指定取材会话，生成结果只在工作台查看。手机端的弹窗和图片预览更易操作，切换设置分类时会保留草稿。\n\n# Fixes\n\n- 修复参考图下载失败、图片过期或多图确认遗漏时可能漏传图片的问题。明确要求的参考图无法取得时会提示原因。\n- 校正十个绘图平台的模型能力、默认参数和结果处理。新建实例使用更新后的默认模型，已保存的模型 ID 保留。详见[平台配置](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/blob/v2.3.12/docs/platforms.md)。\n- 修复取消任务、关闭参考开关或修改权限后，等待中的请求仍可能按旧设置提交的问题。改进提示词改写、审核和识图的超时处理，相关反馈 [#21](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues/21)。\n- 修复任务创建时间相同时，删除其他记录或重载后可能查错最近任务的问题。聊天查询、工作台和联动 API 现在都优先显示后提交的任务。\n- 修复部分图片缓存损坏导致任务列表无法读取的问题。改进额度结算和任务查询，图片已生成但没有发送回执时仍标为「投递未确认」，相关反馈 [#19](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues/19)。\n\n**升级前请确认运行环境。** 本版支持 MaiBot **1.5.0–1.5.99** 和 maibot-plugin-sdk **2.24.0**。仍使用旧版 MaiBot 的用户请先升级宿主，或继续使用 [v2.3.11](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/releases/tag/v2.3.11)。建议升级前备份插件配置和图库，升级后重载插件并刷新 WebUI。\n\n**Full Changelog** [v2.3.11...v2.3.12](https://github.com/WhiteCloudOL/maimai-drawpic-plugin/compare/v2.3.11...v2.3.12)\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maimai-drawpic-plugin",
+            "plugin_type": "creative",
+            "version": "2.3.12",
+            "name": "麦麦绘图",
+            "description": "让麦麦拥有绘图能力，提供LLM工具、命令调用、在线WebUI，支持多平台多实例、文生图与图生图、模型与风格管理、任务追踪及插件联动",
+            "author": {
+              "name": "清蒸云鸭",
+              "url": "https://github.com/WhiteCloudOL"
+            },
+            "license": "AGPL-3.0",
+            "urls": {
+              "repository": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin",
+              "homepage": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin",
+              "documentation": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/blob/main/README.md",
+              "issues": "https://github.com/WhiteCloudOL/maimai-drawpic-plugin/issues"
+            },
+            "host_application": {
+              "min_version": "1.5.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.24.0",
+              "max_version": "2.24.0"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.14.3,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "google-genai",
+                "version_spec": ">=1.58.0"
+              },
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=12.3.0"
+              },
+              {
+                "type": "python_package",
+                "name": "tomlkit",
+                "version_spec": ">=0.13.3"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "llm.generate",
+              "llm.get_available_models",
+              "chat.get_all_streams",
+              "chat.get_group_streams",
+              "chat.get_private_streams",
+              "message.get_recent",
+              "message.get_by_id",
+              "image.get_by_hash",
+              "webui.claim_upload",
+              "web.search",
+              "web.fetch"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US",
+                "ja-JP",
+                "ko-KR"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "database",
+                "background": "#eff6fe"
+              }
+            }
+          }
+        },
+        {
           "version": "2.3.11",
           "tag": "v2.3.11",
           "commit": "73075e9e6488dc83474a1cb73b51f9dfb7b28ce9",
