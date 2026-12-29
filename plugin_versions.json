@@ -96284,6 +96284,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.4",
+          "tag": "v0.1.4",
+          "commit": "09f84ecb9d6c57e040bf7af41544f7f668ac7347",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-28T19:05:00Z",
+          "release_url": "https://github.com/jinzuan/maimai-daily/releases/tag/v0.1.4",
+          "release_notes": "## 麦麦琐事 0.1.4\n\n请下载 **maimai-daily-0.1.4.zip**。这是 MaiBot 实验性插件的修复版。可选的 Stellaris 桥接工具沿用 0.2.1，无需重复安装。\n\n### 从 0.1.3 升级\n\n旧安装包的清单可能显示 `900.84.15`，插件 ID 也可能不同。新版清单统一为 `github.jinzuan.maimai-daily` 和 `0.1.4`。宿主可能无法自动识别这次更新。\n\n1. 停用旧实例，完整备份旧代码、`config.toml` 与整个数据目录，保留隐藏标记。\n2. 让宿主只加载一份代码，核对原来的专用存档位置和新 ID 的授权。使用睡眠补读时，请确认已授予 `message.get_by_time_in_chat`。\n3. 启动后用 `life_status` 检查进度。若看到空白记录，请先停机核对路径。详见[升级和回滚说明](https://github.com/jinzuan/maimai-daily/blob/v0.1.4/docs/AI_DEPLOYMENT_GUIDE.md#2-更新)。\n\n### 这次修了什么\n\n- 创建世界存档后，生活推进不会再因缺少模块而中断。睡眠、跨日和到期提醒可以继续处理。\n- 修复短间隔刷新时精力恢复失真、长活动进度丢失和精力为零时困意偏低的问题。\n- 存档读取失败时保留原件。睡眠补读限于当前获准会话，查询不完整时允许重试。\n- 提醒被宿主拒绝时不扣分享欲。群分享等待回执期间拒绝重复提交。补齐配置示例和默认时区回退。\n\n### 验证与署名\n\n源码和解压包各通过 37 项离线测试。使用 MaiBot SDK 和模拟宿主验证了加载、世界推进、补读重试、拒收回执与热重载。用旧安装包创建的两种布局的合成存档均可升级并重开。尚未在真实宿主上验证跨插件 ID 的自动迁移或真实消息投递。\n\n感谢[原作者和维护者](https://github.com/jinzuan/maimai-daily/blob/v0.1.4/AUTHORS.md)。OpenAI Codex 参与本版修复、测试与发布核验。\n\n主包 SHA256 为 `3feb46e76dee1ee9b97ccc4f9719cabbc360edfe84bd9eee72d658b86671db11`。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.jinzuan.maimai-daily",
+            "version": "0.1.4",
+            "name": "麦麦琐事 | Maimai Daily",
+            "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。首版由 DSH 生成，人工仅做了部分测试。v0.1.4 修复世界推进、睡眠和活动数值、补读、存档恢复、提醒回执和群分享并发问题。",
+            "author": {
+              "name": "金钻、大肥鱼（DeepSeek）AI、苏达 AI、碳酸月球 AI、OpenAI Codex AI",
+              "url": "https://jinzuan.work"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/jinzuan/maimai-daily",
+              "homepage": "https://github.com/jinzuan/maimai-daily",
+              "documentation": "https://github.com/jinzuan/maimai-daily/blob/main/README.md",
+              "issues": "https://github.com/jinzuan/maimai-daily/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "maisaka.proactive.trigger",
+              "config.get",
+              "personality.get_current",
+              "llm.get_available_models",
+              "llm.generate",
+              "api.call",
+              "message.get_by_time_in_chat"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "book-open",
+                "background": "#F6F0E0"
+              }
+            }
+          }
+        },
+        {
           "version": "0.1.3",
           "tag": "v0.1.3",
           "commit": "e019cc35da19aea33f87d47c2a61295cf1e6ce03",
