@@ -98639,6 +98639,68 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.11.0",
+          "tag": "v1.11.0",
+          "commit": "30efa20958a62cd44a9cd32c9a9a2225081d3886",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-29T09:35:14Z",
+          "release_url": "https://github.com/VenenoSix24/maibot_github_monitor/releases/tag/v1.11.0",
+          "release_notes": "## 更新内容\n\n### 新增功能\n- 新增 AI 人设更新锐评（[summarizer.py](https://github.com/VenenoSix24/maibot_github_monitor/blob/v1.11.0/summarizer.py)）：在推送 Release / Pre-release（及群文件上传）或 Commit 后，由机器人按宿主角色卡发送一条简短更新总结。\n  - 优先调用 `ctx.maisaka.reply.generate` 复用宿主会话人设与表达风格，不可用时自动降级到 `ctx.llm.generate` + `ctx.personality.get_current`。\n  - 自动拉取并缓存仓库简介（24h）；对 `nightly` 等滚动标签（正文为空或与上次模板相同时）自动拉取增量 Commit 作为总结材料。\n- 新增 WebUI 配置分组「AI 更新总结设置」（`summary`）：提供 `summarize_releases`（默认开启）、`summarize_commits`（默认关闭）、`prompt_instruction`、`model_name` 与 `timeout_seconds`。\n- 新增 `/gh sum [pre|release|commit] <仓库编号|关键词|owner/repo> [条数]` 指令（别名 `/gh summary`、`/gh 锐评`、`/gh 总结`），支持随时对最新更新触发锐评与链路测试。\n- `/gh doctor` 补充 AI 总结开关状态与最近调用通道展示；`_manifest.json` 补充 `maisaka.reply.generate`、`llm.generate`、`personality.get_current` 能力声明。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "venenosix24.repo_monitor",
+            "name": "GitHub Release & Commit 监控",
+            "version": "1.11.0",
+            "description": "定时检测指定 GitHub 仓库的正式版 Release、Pre-release（含 nightly 滚动发布）与 Commit 更新，支持合并群文件上传提示、/gh help 帮助与 /gh rule 快捷规则。",
+            "plugin_type": "automation",
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "git-branch",
+                "background": "#24292F"
+              }
+            },
+            "author": {
+              "name": "VenenoSix24",
+              "url": "https://github.com/VenenoSix24"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/VenenoSix24/maibot_github_monitor",
+              "homepage": "https://github.com/VenenoSix24/maibot_github_monitor",
+              "documentation": "https://github.com/VenenoSix24/maibot_github_monitor#readme",
+              "issues": "https://github.com/VenenoSix24/maibot_github_monitor/issues"
+            },
+            "host_application": {
+              "min_version": "1.2.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.5.0",
+              "max_version": "2.24.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "api.call",
+              "chat.get_group_streams",
+              "chat.get_stream_by_group_id",
+              "chat.open_session",
+              "llm.generate",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "send.text"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en-US"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.10.1",
           "tag": "v1.10.1",
           "commit": "8623de6394c0bbef09bb4d7cbea93b5d87ecbb37",
