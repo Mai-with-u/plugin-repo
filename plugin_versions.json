@@ -29150,6 +29150,67 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.0.8",
+          "tag": "v1.0.8",
+          "commit": "8f87e532b1756ce9b9a251dafba62591e6ae32aa",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-30T19:16:51Z",
+          "release_url": "https://github.com/cateyemizuki/cateye_custom_filter/releases/tag/v1.0.8",
+          "release_notes": "- 修复插件市场不接收宿主最高版本 1.99.99 的问题，将清单上限设为 1.4.9。\n- 保留原 SDK 范围、ID、权限、配置结构及运行功能。\n- 已通过当前官方市场 manifest 校验和离线回归测试。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.cateye.custom-filter",
+            "version": "1.0.8",
+            "name": "麦麦不要再看那个了！",
+            "description": "精准过滤指定群/用户的消息（仅黑名单）：支持每日时间段 + 每周星期的时间窗口，并可按消息类型（戳一戳/表情包/合并转发/图片/文字）分别开关是否拦截，另支持按关键词屏蔽纯文本消息（带总开关，可配置多个关键词），命中规则的消息不入库、不入站。支持把当前过滤配置归档为 JSON（可命名或时间戳兜底），配置可多版定制。",
+            "author": {
+              "name": "cateye",
+              "url": "https://github.com/cateyemizuki"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/cateyemizuki/cateye_custom_filter",
+              "homepage": "https://github.com/cateyemizuki/cateye_custom_filter",
+              "documentation": "https://github.com/cateyemizuki/cateye_custom_filter/blob/main/README.md",
+              "issues": "https://github.com/cateyemizuki/cateye_custom_filter/issues"
+            },
+            "host_application": {
+              "min_version": "1.0.0",
+              "max_version": "1.4.9"
+            },
+            "sdk": {
+              "min_version": "2.8.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "regex",
+                "version_spec": ">=2023.12.25"
+              }
+            ],
+            "plugin_type": "extension",
+            "display": {
+              "icon": {
+                "type": "lucide",
+                "value": "filter"
+              }
+            },
+            "capabilities": [
+              "send.text",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN",
+                "en"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.0.6",
           "tag": "v1.0.6",
           "commit": "47f898357823e988515ad9cb89c1fe23796bf12c",
