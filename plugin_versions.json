@@ -96892,6 +96892,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.5",
+          "tag": "v0.1.5",
+          "commit": "14969d9456fd28889ff854a77d22bde9afe219e6",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-30T00:49:05Z",
+          "release_url": "https://github.com/jinzuan/maimai-daily/releases/tag/v0.1.5",
+          "release_notes": "## 麦麦琐事 0.1.5 · 晨起补读\n\n请下载 **maimai-daily-0.1.5.zip**。这是 MaiBot 实验性插件。可选的 Stellaris 桥接工具仍为 0.2.1，已安装的用户无需更新副包。\n\n### 晨起会看到什么\n\n- 只配置一个群聊目标，最近一次睡眠满 90 分钟且当天上午醒来时，插件会在配置时区的 06:00 至中午前查询睡眠期间最后 30 条消息。凌晨早醒会等到六点。已处理过的醒来不会重新预览。\n- 过滤后最多取 4 条，每条最多 72 字，交给原会话的内部任务。没有合适片段就静默结束。是否继续看或回复由模型决定。查询或提交失败时，同一进程内至少间隔五分钟再尝试。\n- 单目标可用 `life_sleep_unread(action=\"skip\")` 停止本次提醒。跳过不会查询历史，之后仍可主动补读。多个目标保留普通提醒，不自动预览。\n\n### 升级和隐私\n\n1. 停用旧实例，备份代码、`config.toml` 和完整数据目录，保留隐藏文件。0.1.4 的插件 ID 和数据路径可沿用。从 0.1.3 升级请先核对旧 ID 和目录，避免同时加载两份插件。详见[升级和回滚说明](https://github.com/jinzuan/maimai-daily/blob/v0.1.5/docs/AI_DEPLOYMENT_GUIDE.md#2-更新)。\n2. 请确认目标群允许处理旧消息。单目标会自动使用已有的 `message.get_by_time_in_chat` 权限。宿主和模型会处理摘录，过滤规则无法识别所有隐私。若不同意，请在启用前撤销历史读取权限，手动补读也将停用。详见[数据安全说明](https://github.com/jinzuan/maimai-daily/blob/v0.1.5/docs/DATA_SAFETY.md)。\n3. 启动后用 `life_status` 核对进度，若显示空白记录，请先停机检查路径。\n\n### 验证与署名\n\n源码和解压包各通过 57 项离线测试。使用 MaiBot SDK 和模拟宿主验证了同会话晨起预览、跳过后重载和查询失败重试。用 0.1.3、0.1.4 合成存档验证了默认目录与独立目录的升级和重开。未验证真实宿主跨 ID 自动迁移或真实群聊投递。\n\n感谢[原作者与维护者](https://github.com/jinzuan/maimai-daily/blob/v0.1.5/AUTHORS.md)。OpenAI Codex 参与本版修复、测试与发布核验。\n\n主包 SHA256 为 `6ef6612826849ea031f4896e7ee41cbe6f3dab76ddf8bdb7412bdd7ee5c10eba`。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.jinzuan.maimai-daily",
+            "version": "0.1.5",
+            "name": "麦麦琐事 | Maimai Daily",
+            "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。首版由 DSH 生成，人工仅做了部分测试。v0.1.5 新增单群晨起消息预览和跳过提醒，收紧补读的会话检查。",
+            "author": {
+              "name": "金钻、大肥鱼（DeepSeek）AI、苏达 AI、碳酸月球 AI、OpenAI Codex AI",
+              "url": "https://jinzuan.work"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/jinzuan/maimai-daily",
+              "homepage": "https://github.com/jinzuan/maimai-daily",
+              "documentation": "https://github.com/jinzuan/maimai-daily/blob/main/README.md",
+              "issues": "https://github.com/jinzuan/maimai-daily/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "capabilities": [
+              "maisaka.proactive.trigger",
+              "config.get",
+              "personality.get_current",
+              "llm.get_available_models",
+              "llm.generate",
+              "api.call",
+              "message.get_by_time_in_chat"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "book-open",
+                "background": "#F6F0E0"
+              }
+            }
+          }
+        },
+        {
           "version": "0.1.4",
           "tag": "v0.1.4",
           "commit": "09f84ecb9d6c57e040bf7af41544f7f668ac7347",
