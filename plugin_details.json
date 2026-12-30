@@ -886,14 +886,14 @@
     "id": "hatsuyukiaya.gpt-sovits-v2-tts",
     "manifest": {
       "manifest_version": 2,
-      "version": "3.2.0",
+      "version": "3.3.0",
       "name": "GPT-SoVITS V2 TTS",
       "description": "基于本地 GPT-SoVITS V2 API 的文本转语音插件，支持 /vits 命令和关键词语音触发。",
       "author": {
         "name": "HatsuYukiAya初雪绫",
         "url": "https://github.com/Shiroha135"
       },
-      "license": "MIT",
+      "license": "AGPL-3.0",
       "urls": {
         "repository": "https://github.com/Shiroha135/GPT-SoVITS-v2-TTS-Plugin",
         "homepage": "https://github.com/Shiroha135/GPT-SoVITS-v2-TTS-Plugin",
@@ -913,11 +913,6 @@
           "type": "python_package",
           "name": "aiohttp",
           "version_spec": ">=3.12.0"
-        },
-        {
-          "type": "python_package",
-          "name": "aiofiles",
-          "version_spec": ">=23.0.0"
         }
       ],
       "capabilities": [
@@ -28289,9 +28284,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.jinzuan.maimai-daily",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "name": "麦麦琐事 | Maimai Daily",
-      "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。首版由 DSH 生成，人工仅做了部分测试。v0.1.4 修复世界推进、睡眠和活动数值、补读、存档恢复、提醒回执和群分享并发问题。",
+      "description": "本插件（麦麦琐事）为免费开源的插件，至少此版本为免费开源提供的版本，由作者表（AUTHORS.md）所列作者开发维护。本插件作者的确在使用。免费插件，请勿转卖。开源地址：https://github.com/jinzuan/maimai-daily 给麦麦补一条连续生活线的实验性 MaiBot 插件：生活、世界、环境、课程、营养、经济与观察窗。首版由 DSH 生成，人工仅做了部分测试。v0.1.5 新增单群晨起消息预览和跳过提醒，收紧补读的会话检查。",
       "author": {
         "name": "金钻、大肥鱼（DeepSeek）AI、苏达 AI、碳酸月球 AI、OpenAI Codex AI",
         "url": "https://jinzuan.work"
@@ -28629,7 +28624,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.sora-maru.tldr",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "name": "MaiBot 长内容省流助手",
       "description": "用 /省流 或自动链接归纳微信公众号、B 站视频与图文、贴吧、微博、NGA、小黑盒、小红书、网页、GitHub 和授权群聊，支持图片卡片与文字输出。",
       "author": {
@@ -28654,8 +28649,9 @@
       "plugin_type": "tool",
       "display": {
         "icon": {
-          "type": "lucide",
-          "value": "file-text"
+          "type": "local",
+          "value": "assets/icon.png",
+          "fallback": "file-text"
         }
       },
       "dependencies": [
@@ -28702,6 +28698,9 @@
           "zh-CN"
         ]
       }
+    },
+    "assets": {
+      "icon_64": "icons/github.sora-maru.tldr.webp"
     }
   },
   {
