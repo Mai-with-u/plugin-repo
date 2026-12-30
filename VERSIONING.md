@@ -26,6 +26,10 @@
 
 `ignored_tags` 记录不符合版本规范的 Tag；`rejected_releases` 记录各版本的格式校验失败或已收录 Tag/commit 被修改的原因。被改写的已收录版本保留原快照并标记 `yanked`，不阻断其他版本进入审核；`sync_error` 表示整个插件的同步故障。
 
+同步首次发现 Release 校验失败时，会在插件仓库创建带有 `release-validation-failed` 标签的通知 Issue，列出该版本的错误、Release 和检查的提交。个人仓库会 @ 仓库所有者，组织仓库会 @ 发布 Release 的个人账号。无法确定个人账号时只开单。修复后请更新清单版本并发布对应的新 Release。
+
+同一插件、仓库和版本只通知一次，手动关闭后不重开。索引中已有的失败记录只补发最近 7 天发布的版本。通知不进入审核流程，忽略的 Tag 和同步故障也不会触发通知。
+
 市场不校验 manifest 中 `sdk` 的版本格式、范围顺序或 `99` / `999` 限制，原样保留 SDK 声明，兼容性由宿主判断。插件版本和 `host_application` 范围继续校验。
 
 新增、修改申请与新 Release 共用 manifest 基础校验，检查基础字段类型、HTTP/HTTPS URL、非空字符串能力列表和版本范围顺序。`host_application.max_version` 可省略；新 Release 的 manifest v2 要求声明 `sdk`，不检查其版本范围。已收录快照保留原有校验规则，不因新增字段检查追溯下架；历史 manifest v1 Release 继续兼容。

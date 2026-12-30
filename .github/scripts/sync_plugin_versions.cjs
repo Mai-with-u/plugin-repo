@@ -33,7 +33,7 @@ function createGithubClient(token = process.env.GITHUB_TOKEN) {
   };
 }
 
-async function syncPlugin(plugin, previous, request, expectedId, admit = async () => false) {
+async function syncPlugin(plugin, previous, request, expectedId, admit = async () => false, onRejected = () => {}) {
   const match = plugin.repositoryUrl.match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)\/?$/);
   assert.ok(match, `不支持的仓库地址：${plugin.repositoryUrl}`);
   const base = `/repos/${match[1]}/${match[2].replace(/\.git$/, '')}`;
@@ -56,6 +56,11 @@ async function syncPlugin(plugin, previous, request, expectedId, admit = async (
   const seenVersions = new Set();
   const ignoredTags = [];
   const rejectedReleases = [];
+  function reject(release, version, commit, error) {
+    const failure = { tag: release.tag_name, version, error };
+    rejectedReleases.push(failure);
+    onRejected({ ...failure, commit, author: release.author, publishedAt: release.published_at });
+  }
   let manifestId = previous?.manifest_id || expectedId;
   for (const release of releases) {
     const version = release.tag_name.replace(/^v/, '');
@@ -76,10 +81,9 @@ async function syncPlugin(plugin, previous, request, expectedId, admit = async (
     assert.match(object.sha, SHA);
     const old = versions.get(version);
     if (old && (old.commit !== object.sha || old.tag !== release.tag_name)) {
-      rejectedReleases.push({ tag: release.tag_name, version,
-        error: old.commit !== object.sha
+      reject(release, version, object.sha, old.commit !== object.sha
           ? `已发布版本 ${version} 的 commit 被修改（actual ${object.sha} / expected ${old.commit}）`
-          : `已发布版本 ${version} 的 Tag 被修改（actual ${release.tag_name} / expected ${old.tag}）` });
+          : `已发布版本 ${version} 的 Tag 被修改（actual ${release.tag_name} / expected ${old.tag}）`);
       // 保留原始快照并维持 yanked，不接受替换源码，也不阻断其他版本的审核。
       continue;
     }
@@ -105,10 +109,11 @@ async function syncPlugin(plugin, previous, request, expectedId, admit = async (
       // 历史 Release 格式错误单独隔离并公开原因，不影响同插件已经验证的其他版本。
       // 已收录版本和网络故障不能按格式错误跳过，否则可能把暂时不可访问误判为撤回。
       if (old || !(error instanceof assert.AssertionError || error instanceof SyntaxError || error.status === 404)) throw error;
-      releaseErrors.push(error.message);
+      releaseErrors.push(error.status === 404 ? '仓库根目录缺少 _manifest.json' :
+        error instanceof SyntaxError ? `_manifest.json 不是有效的 JSON：${error.message}` : error.message);
     }
     if (releaseErrors.length) {
-      rejectedReleases.push({ tag: release.tag_name, version, error: releaseErrors.join('\n') });
+      reject(release, version, object.sha, releaseErrors.join('\n'));
       continue;
     }
     if (!old && manifest.manifest_version === 2) manifestId = manifest.id;
@@ -155,6 +160,8 @@ async function main() {
   const request = createGithubClient();
   const { createReleaseGate } = require('./release_review.cjs');
   const admit = await createReleaseGate({ root, request });
+  const { createFailureNotifier } = require('./notify_release_failure.cjs');
+  const notify = createFailureNotifier({ request });
   const result = [];
   let warnings = 0;
   const ids = new Set();
@@ -174,13 +181,15 @@ async function main() {
     }
     try {
       const expectedId = details.find(item => item.id === plugin.id)?.manifest?.id;
-      const synced = await syncPlugin(plugin, old, request, expectedId, admit);
+      const failures = [];
+      const synced = await syncPlugin(plugin, old, request, expectedId, admit, failure => failures.push(failure));
       await admit.flush(plugin, old);
-      result.push(synced);
       if (synced.rejected_releases.length) {
         warnings++;
         console.warn(`插件 ${plugin.id} 有 ${synced.rejected_releases.length} 个 Release 校验失败，详见索引 rejected_releases`);
+        await notify(plugin, old, failures);
       }
+      result.push(synced);
       console.log(`已同步：${plugin.id}`);
     } catch (error) {
       warnings++;
