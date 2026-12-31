@@ -96564,6 +96564,70 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.7.0",
+          "tag": "v1.7.0",
+          "commit": "44d1a2552ddefa746fc9b2a088c5bef1b4e27a39",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-31T11:44:13Z",
+          "release_url": "https://github.com/ShuangziG/maibot-mai-student/releases/tag/v1.7.0",
+          "release_notes": "## 本版亮点\r\n\r\n### 👥 群聊单向输出：她的日程给群看，群聊改不了她的日程\r\n- 设置页最末尾新增独立的「群聊功能」标签页，里面有「群聊功能与名单（默认关闭）」和「群聊互动权限（只认权限人）」两张卡；「主动说话与要钱」页只留私聊设置。\r\n- 新增总开关「开启群聊功能」，**默认关闭**：不打开时跟旧版完全一样，只对私聊生效。打开后，黑白名单允许的群会在聊天时看到她的日程现状提示（在干嘛、在哪、状态如何），供模型当背景参考。\r\n- 「群名单模式」下拉可选「白名单」（默认）或「黑名单」，群号填在「群号黑白名单」里（逗号或空格分隔）：\r\n  - **白名单**：只对这些群生效，留空 = 所有群都不生效。\r\n  - **黑名单**：除了名单里的群都生效，留空 = 所有群都生效。\r\n\r\n### 🌙 群消息永远不吵醒她，睡觉不回复可自选要不要管群\r\n- **任何群消息都吵不醒她**：不管开关怎么开、是谁发的，群消息都不会把她叫醒，也不会改变她的睡眠和作息。**只有「投递给谁（QQ 号）」的私聊能吵醒她**，私聊的吵醒规则不变。\r\n- 新增「睡觉不回复对群聊生效」开关，**默认关闭**：\r\n  - **默认关**：她按作息睡觉时，群里照常可以聊天，她照常睡她的。\r\n  - **手动打开**：她日程睡觉时，会被要求不在群里回复消息。这只是让模型在群里不说话，不会改变她的睡眠状态，也不会影响到私聊。\r\n\r\n### 👤 权限人 + 4 个权限子开关\r\n- **群里特殊互动只认权限人**：权限人 = 「投递给谁（QQ 号）」里的 QQ + 新增「群互动管理员QQ」里填的 QQ（可填多个，逗号或空格分隔）。「群互动管理员QQ」只在群里算权限，私聊规则完全不变。\r\n- 下面 4 个子开关默认全开，但每一项都要同时满足「开启群聊功能已打开 + 群过黑白名单 + 权限人本人发言 + 该子开关开着」才生效：\r\n  - 群里收权限人的转账：群里权限人明确说的转账/红包可以入账。\r\n  - 群里绑权限人的送礼承诺：群里权限人答应买的东西/衣服可以记成礼物承诺。\r\n  - 群里计入权限人活跃统计：只把权限人在群里的发言算进她的活跃时段统计。\r\n  - 群里权限人可答外食问菜：她在私聊问吃什么正在等回复时，权限人可以在放行群里报菜名代答；超时自动定菜后的「已经点了××」提示仍只出现在私聊提问处，不进群。\r\n- **无权限群友不参与这些互动**：其他人转账不收、代答不收、礼物不绑、活跃统计不计。但现状提示看的是群名单、不看发言人，放行群照常能看到她的日程现状。\r\n\r\n### 📮 群聊主动发言独立开关：默认只给日程看，想让她主动发群再打开\r\n- 新增「群聊主动发言」开关，**默认关闭**：只打开「开启群聊功能」只代表放行群能收到她的日程现状提示，她不会主动往群里发话。\r\n- 要让她主动发群，需要同时满足：开启群聊功能开 + 群聊主动发言开 + 「主动投递群号」填了群号（且这些群在黑白名单放行范围内）。\r\n- **私聊照常发，群额外发**：私聊的主动分享和早晚安照旧发，频率和次数不受群影响。群主动只发普通分享和早晚安，**问吃什么、要钱、随拍仍只在私聊发起**。\r\n- **每次只挑一个群，不刷屏**：填了多个投递群时轮流挑一个发，不会同一句话刷遍所有群，也不会把白名单当群发名单。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-mai-student",
+            "name": "麦麦生活-可能是学生",
+            "version": "1.7.0",
+            "description": "麦麦的学生日常：初中、高中、大学三种学段，读取 MaiBot 当前人设来定开局、兴趣、口吻与大学专业。课表、放学、自由活动、食堂与校外吃饭、宿舍琐事及可选的宿主联网资料各有真实层次。低压档轻松混日子，也有损友、吐槽和活人感。极低的Token开销，满血版需要和麦麦身体插件联动",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "llm.generate",
+              "api.call",
+              "api.list",
+              "component.list_loaded_plugins",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_private_streams",
+              "maisaka.proactive.trigger",
+              "personality.get_current",
+              "web.search"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "school",
+                "background": "#E8DCC8"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-mai-student",
+              "homepage": "https://github.com/ShuangziG/maibot-mai-student",
+              "documentation": "https://github.com/ShuangziG/maibot-mai-student/blob/main/README.md"
+            }
+          }
+        },
+        {
           "version": "1.6.0",
           "tag": "v1.6.0",
           "commit": "f88bdba42bb4a12dd99e165b7ae905a9bbef7ffc",
