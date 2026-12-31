@@ -97977,6 +97977,81 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.2.1",
+          "tag": "v1.2.1",
+          "commit": "40630ac1296f625061347f5a83e61c10fcc83f34",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2026-12-31T08:22:46Z",
+          "release_url": "https://github.com/Ccchiiiho/maibot-slowpoke/releases/tag/v1.2.1",
+          "release_notes": "## 主要变更\n\n- **合并转发查重与搬屎检测**：首次转发按正常消息入库不出警；当合并转发命中群内已有聊天记录（含嵌套套娃折成 `[xml]` 仅留长句），或**首次转发即跨模态命中群内先前发过的单图/链接/文字事实**时，经 Decision 判定为搬屎（外群逆天暴论、引战吵架、抽象尬吹、假图老图钓鱼或套娃传话乐子）将跳过最小间隔与后续挂起窗口立刻出警并附带「搬屎」罪名；正常榜单、攻略、技术问答与官方资讯仍走常规流程。\n- **火星与搬屎单次并判 & 零 VLM 补图**：合并转发命中 L1 向量时，同一次 Decision 请求并行判定 `mars` 与 `shitpost`（请求数与耗时减半，旧代理缺字段自动回退）；重复判定直接复用宿主 `Images` 表已有图转文描述。\n- **先挂起再单次精判 & 稳定性对齐**：\n  - 普通裸图/裸链与 L0 命中改为先挂起收齐同人追话、再统一只做 1 次 Decision 精判（细节提问快路径直接 0 次 Decision 撤警），挂起前后均先做事件去重预检；\n  - 后台队列满时仍优先记录发送者追话并唤醒挂起撤警，精判新增独立 4 槽 `_decision_sem` 限流（挂起期间不占用），L0 独立搬屎分类同步计入 `/火星救援` 状态面板的 Decision 统计。\n- **吐槽时间表达约束**：提及现实时间差时严格忠实事实卡片里的真实间隔，禁止把几小时前编造为「几天前/几个月前/半年前」这类易被当成事实的错误时间（保留「几百年前/大清亡了」等明显夸张玩笑空间）。\n- **9 项准确性与可靠性修复**：多图 SHA-256 与 dHash 统一整组匹配、dHash 过滤纯色/低信息量图、`verify_deterministic_hits=true` 客户端失效严格 fail-closed、常规精判统一脱敏并匿名化昵称、图片懒补录支持 >6 条分批与带长配文补录、永久去重超 4096 回查 SQLite、观察模式去重隔离、`respect_zero_frequency` 接口异常 fail-closed 静默。\n- **WebUI 配置面板全中文化 & 人话版文档**：补全 MaiBot 1.5 WebUI 全部中文标题、内联说明、占位符与下拉选项文案，重写精简版 `README.md`，并将 `decision.timeout_ms` 默认值放宽至 `6000` 毫秒。\n\n[完整变更](https://github.com/Ccchiiiho/maibot-slowpoke/compare/v1.2.0...v1.2.1)\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "chiho.slowpoke",
+            "version": "1.2.1",
+            "name": "火星救援",
+            "description": "群聊旧闻、旧图检测。复用宿主识图与 Embedding，近期重复分群检测，疑似旧闻由 Decision 初判、Planner 自主选工具核查。",
+            "author": {
+              "name": "Chiho",
+              "url": "https://github.com/Ccchiiiho"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Ccchiiiho/maibot-slowpoke",
+              "homepage": "https://github.com/Ccchiiiho/maibot-slowpoke"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.20.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "management",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.svg",
+                "fallback": "radar"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27"
+              }
+            ],
+            "capabilities": [
+              "database.get",
+              "message.get_recent",
+              "maisaka.proactive.trigger",
+              "web.search",
+              "image.get_by_hash",
+              "llm.embed",
+              "llm.generate",
+              "personality.get_current",
+              "config.get",
+              "send.text",
+              "send.hybrid",
+              "frequency.get_adjust"
+            ],
+            "changelog": "CHANGELOG.md",
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "1.2.0",
           "tag": "v1.2.0",
           "commit": "367dde9211f56a6fce3f78d814cad0170ed03b04",
