@@ -100865,6 +100865,73 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.2",
+          "tag": "0.1.2",
+          "commit": "2663b820f3e7e4145cfd67818bcfe6fca2f4047a",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2027-01-01T21:09:40Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_nailong/releases/tag/0.1.2",
+          "release_notes": "新增高清本地插件图标并适配 MaiBot 1.5.1 与 SDK 2.25.0。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.sora-maru.nailong",
+            "version": "0.1.2",
+            "name": "召唤奶龙",
+            "description": "通过中文指令或麦麦工具按角色和心情点选表情包。支持云端按需下载、本地图库、动图优化与管理页预览。",
+            "author": {
+              "name": "sora-maru",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_nailong",
+              "homepage": "https://github.com/sora-maru/maibot_plugin_nailong",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_nailong#readme",
+              "issues": "https://github.com/sora-maru/maibot_plugin_nailong/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "smile"
+              }
+            },
+            "plugin_type": "media",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "send.emoji"
+            ],
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              }
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.1.1",
           "tag": "0.1.1",
           "commit": "e345b890e19f58b141ad21183851b7b77a70c1b9",
