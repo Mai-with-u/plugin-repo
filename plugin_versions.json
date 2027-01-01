@@ -90901,6 +90901,77 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "2.6.16",
+          "tag": "v2.6.16",
+          "commit": "bb1f11b18badd49fe897f313d31dd8d0600f38b1",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2027-01-01T06:25:02Z",
+          "release_url": "https://github.com/nashor0720/maimai-arknights-master/releases/tag/v2.6.16",
+          "release_notes": "## v2.6.16 更新说明\n\n### 🔧 MaiBot 1.5.0 适配\n- 保留 1.4.9 兼容入口。推送状态按顺序保存，群会话按平台隔离，避免跨平台误投。\n- 新增管理员指令 `/ark 播报 重绑`，可在订阅群内恢复冲突后暂停的活动与攻略推送。限制每轮每群攻略数量。\n\n### 🛡️ 查询与推送稳定性\n- 工具调用缺少消息 ID 时按发言人区分重复查询。共享查询中，单个请求取消不再中断其他等待者。\n- 工具异常日志移除查询原文。覆盖安装时保留已有个人配置文件。\n\n### 📊 数据与日历修复\n- 修复同步退避、索引过期、材料排序与样本过滤、公招提示、重复发图和发送失败处理。\n- 修复日历刷新、海报排队超时、缓存目录切换和停用后恢复。\n\n### 📦 安装 / 更新说明\n下载附件安装包，更新前备份个人配置，完成后重载插件。升级后请让订阅群发送一条普通消息以确认旧路由。若会话冲突，请确认仅一个机器人账号接收本群消息，再由管理员在群内发送 `/ark 播报 重绑`。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.arkmaster.arknights-master",
+            "version": "2.6.16",
+            "name": "憧憬成为明日方舟糕手",
+            "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒、活动期 B 站摆完挂机攻略监测（实验性），自带回复延迟和黑白名单。",
+            "author": {
+              "name": "nashor0720",
+              "url": "https://github.com/nashor0720"
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "sword",
+                "background": "#4b3f72"
+              }
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/nashor0720/maimai-arknights-master",
+              "homepage": "https://github.com/nashor0720/maimai-arknights-master",
+              "documentation": "https://github.com/nashor0720/maimai-arknights-master/blob/main/README.md",
+              "issues": "https://github.com/nashor0720/maimai-arknights-master/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.9",
+              "max_version": "1.5.0"
+            },
+            "sdk": {
+              "min_version": "2.5.1",
+              "max_version": "2.50.99"
+            },
+            "plugin_type": "extension",
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "maisaka.reply.generate",
+              "personality.get_current",
+              "llm.generate",
+              "config.get"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "2.6.15",
           "tag": "v2.6.15",
           "commit": "3e835db003b496a21aad39fc19c5b11886b38efb",
