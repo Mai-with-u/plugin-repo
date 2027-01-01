@@ -40879,6 +40879,67 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.0",
+          "tag": "v1.5.0",
+          "commit": "c3e0629b4d02ffa07f7e68a4e47e923d6edc5064",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2027-01-01T08:16:30Z",
+          "release_url": "https://github.com/ValleyWinds/Self-Identity/releases/tag/v1.5.0",
+          "release_notes": "- 适配并实测 MaiBot 1.5.x，兼容上界放宽到 1.5 线。\n- 四个工具改为常驻 Bot 的工具列表：此前 Bot 要先主动搜索工具才能发现它们，经常想不起来、于是凭空编自己的设定；现在工具始终在列表里，配合人格引导句使用更稳定。\n- 插件市场与插件管理页中归类为「聊天」。\n- 头像功能提醒：MaiBot 1.5 起 `bot.qq_account` 在配置页显示为「备用 QQ 账号」，即使适配器已上报 Bot 身份，头像功能仍只读取这一项，留空时头像工具会提示未配置。\n",
+          "manifest": {
+            "manifest_version": 2,
+            "version": "1.5.0",
+            "name": "自我信息插件 (Self Identity)",
+            "description": "为 Bot 提供自我信息检索、人设图库浏览、自我图片与 QQ 头像获取能力",
+            "author": {
+              "name": "ValleyWinds",
+              "url": "https://github.com/ValleyWinds"
+            },
+            "license": "GPL-3.0-or-later",
+            "urls": {
+              "repository": "https://github.com/ValleyWinds/Self-Identity",
+              "homepage": "https://github.com/ValleyWinds/Self-Identity",
+              "documentation": "https://github.com/ValleyWinds/Self-Identity/blob/main/README.md",
+              "issues": "https://github.com/ValleyWinds/Self-Identity/issues"
+            },
+            "changelog": "CHANGELOG.md",
+            "host_application": {
+              "min_version": "1.3.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.0.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pillow",
+                "version_spec": ">=10.0.0"
+              }
+            ],
+            "capabilities": [
+              "config.get"
+            ],
+            "plugin_type": "chat",
+            "display": {
+              "icon": {
+                "type": "emoji",
+                "value": "🪞",
+                "background": "#E8F0F7"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "id": "valleywinds.self-identity"
+          }
+        },
+        {
           "version": "1.4.5",
           "tag": "v1.4.5",
           "commit": "64357efb0de2fb82173968195c2fd30f44d1fd8e",
