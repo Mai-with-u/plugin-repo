@@ -94877,6 +94877,94 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.8.7",
+          "tag": "v0.8.7",
+          "commit": "d72ffb383c743e2d7bcfac52c16535bf945d108e",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2027-01-01T09:07:20Z",
+          "release_url": "https://github.com/Yu1KoQAQ/maibot-see-now/releases/tag/v0.8.7",
+          "release_notes": "问题修复：\r\n- 修复网易云听歌时音轨分析已经完成、却因频谱图读取失败导致听后评价发不出来的问题。\r\n- 现在纯音乐、无歌词歌曲，以及开启「有歌词也听音轨」的歌曲，都能正常结合音轨特征和频谱图生成听后评价。\r\n- 视频观看的缺图检查仍保持严格校验，不影响视频识图与评价。\r\n\r\n测试：完整回归 1480 项全部通过。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "local.whale.see",
+            "version": "0.8.7",
+            "name": "看完再说",
+            "description": "发个B站/抖音视频或网易云音乐链接，她真的看完/听完再说话。长视频分段逐段看、逐段记笔记；网易云歌曲会读歌词和评论区热评给出听后评价。",
+            "author": {
+              "name": "Yu1KoQAQ",
+              "url": "https://github.com/Yu1KoQAQ/maibot-see-now"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/Yu1KoQAQ/maibot-see-now",
+              "homepage": "https://github.com/Yu1KoQAQ/maibot-see-now",
+              "issues": "https://github.com/Yu1KoQAQ/maibot-see-now/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.0",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.6.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "bilibili-api-python",
+                "version_spec": ">=17.4.0"
+              },
+              {
+                "type": "python_package",
+                "name": "httpx",
+                "version_spec": ">=0.27.0"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10.0.0"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=8.0"
+              },
+              {
+                "type": "python_package",
+                "name": "numpy",
+                "version_spec": ">=1.24.0"
+              },
+              {
+                "type": "python_package",
+                "name": "scipy",
+                "version_spec": ">=1.10.0"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "llm.generate",
+              "personality.get_current",
+              "message.get_recent"
+            ],
+            "plugin_type": "media",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "video"
+              }
+            },
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.2.2",
           "tag": "v0.2.2",
           "commit": "55a71f43378bc8596f50bbe02d06c3d5f87c9987",
