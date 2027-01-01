@@ -2162,7 +2162,7 @@
       "manifest_version": 2,
       "id": "maimai-drawpic-plugin",
       "plugin_type": "creative",
-      "version": "2.3.12",
+      "version": "2.3.13",
       "name": "麦麦绘图",
       "description": "让麦麦拥有绘图能力，提供LLM工具、命令调用、在线WebUI，支持多平台多实例、文生图与图生图、模型与风格管理、任务追踪及插件联动",
       "author": {
@@ -2182,7 +2182,7 @@
       },
       "sdk": {
         "min_version": "2.24.0",
-        "max_version": "2.24.0"
+        "max_version": "2.25.0"
       },
       "dependencies": [
         {
@@ -4605,7 +4605,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.plastic-memory",
-      "version": "0.4.11",
+      "version": "0.4.12",
       "name": "塑料内存条 (Plastic Memory)",
       "description": "为麦麦提供自我演化接口（全局 my_memory.md 与按聊天流隔离的 chat_notes），在 planner / 时机判断 / replyer 请求中注入演化指令与剩余空间；麦麦可通过工具向接口写入演化指令，实现写入即自我演化。",
       "author": {
@@ -5283,7 +5283,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.impression-card",
-      "version": "0.4.3",
+      "version": "0.4.4",
       "name": "印象卡片 (Impression Card)",
       "description": "为麦麦引入一套欢乐向的好感度 / 印象系统：群友可用 /卡片 查询自己（或他人）的印象卡（顶部 title bar 含头像/昵称/别名与好感度数字，下方横向 0-10 好感量表条可双向越界，主区域左侧多维属性雷达、右侧人物印象笔记）。麦麦可通过工具给某人某项加减分并以【系统通知】RPG 风格播报，也可调用 send_impression_card 主动发送印象卡；维度任意多项（默认 22 项），卡面只显示最极端 5 项；数值无上下限（顶出/凹陷更好玩）。图片支持 webp/动图/apng/png/gif/jpg 多格式，动图首帧即完整信息。数据本地存储、跨私聊/群聊共用。新用户结合 PersonInfo 印象与最近聊天由 LLM 冷启动生成。",
       "author": {
@@ -5702,6 +5702,7 @@
         }
       ],
       "capabilities": [],
+      "plugin_type": "tool",
       "i18n": {
         "default_locale": "zh-CN",
         "locales_path": "_locales",
@@ -9206,6 +9207,7 @@
         "api.call",
         "maisaka.context.append"
       ],
+      "plugin_type": "media",
       "i18n": {
         "default_locale": "zh-CN",
         "locales_path": "_locales",
@@ -9374,7 +9376,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "com.0-hz.email-adapter",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "name": "邮件适配器（Email Adapter）",
       "description": "通过 IMAP/SMTP 将一个机器人邮箱接入 MaiBot 消息网关：收取邮件、按名单过滤、按会话回复，并可选提供 send_email 工具主动开启对话。",
       "author": {
@@ -13808,7 +13810,7 @@
     "id": "valleywinds.self-identity",
     "manifest": {
       "manifest_version": 2,
-      "version": "1.4.5",
+      "version": "1.5.0",
       "name": "自我信息插件 (Self Identity)",
       "description": "为 Bot 提供自我信息检索、人设图库浏览、自我图片与 QQ 头像获取能力",
       "author": {
@@ -13841,6 +13843,7 @@
       "capabilities": [
         "config.get"
       ],
+      "plugin_type": "chat",
       "display": {
         "icon": {
           "type": "emoji",
@@ -19512,7 +19515,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "WhiteCloudOL.maimai-tts-plugin",
-      "version": "2.2.12",
+      "version": "2.2.13",
       "name": "麦麦多平台TTS语音",
       "description": "多平台文本转语音，内置插件WebUI，支持模型管理、音色管理、音频复刻等，支持OpenAI、阿里百炼、Minimax、火山引擎、BreezeTTS等多个API服务商",
       "plugin_type": "media",
@@ -19533,7 +19536,7 @@
       },
       "sdk": {
         "min_version": "2.13.0",
-        "max_version": "2.24.0"
+        "max_version": "2.25.0"
       },
       "dependencies": [
         {
@@ -23036,7 +23039,7 @@
       "manifest_version": 2,
       "id": "maibot-body-emulator",
       "name": "麦麦身体",
-      "version": "1.5.4",
+      "version": "1.5.5",
       "description": "让麦麦有一副会饿、会困、会生病、会吃药的真实运转的身体。12 个生理系统，纯离线零 token。支持四种卡片风格，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯。支持与 麦生活/麦织/麦麦生活-可能是学生 等日程插件联动。",
       "author": {
         "name": "Evil双子",
@@ -24221,7 +24224,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.Saria-Gins.maibot-hyperos4-theme",
-      "version": "6.6.10",
+      "version": "6.6.11",
       "name": "麦麦 HyperOS 4 主题",
       "description": "MaiBot WebUI 的 HyperOS 4 风格：内置 MiSans 字体、28px 圆角、胶囊控件、浅蓝选中态与底部悬浮底栏。",
       "author": {
@@ -24235,7 +24238,7 @@
       },
       "host_application": {
         "min_version": "1.4.4",
-        "max_version": "1.4.99"
+        "max_version": "1.5.99"
       },
       "sdk": {
         "min_version": "2.20.0",
@@ -25689,7 +25692,7 @@
     "manifest": {
       "manifest_version": 2,
       "id": "github.arkmaster.arknights-master",
-      "version": "2.6.15",
+      "version": "2.6.16",
       "name": "憧憬成为明日方舟糕手",
       "description": "明日方舟群聊助手：查干员面板/技能/模组卡、敌人属性与机制卡、材料刷取推荐、公招截图识图、版本日历与活动提醒、活动期 B 站摆完挂机攻略监测（实验性），自带回复延迟和黑白名单。",
       "author": {
@@ -25713,7 +25716,7 @@
       },
       "host_application": {
         "min_version": "1.4.9",
-        "max_version": "1.4.99"
+        "max_version": "1.5.0"
       },
       "sdk": {
         "min_version": "2.5.1",
@@ -27005,9 +27008,9 @@
     "manifest": {
       "manifest_version": 2,
       "id": "local.whale.see",
-      "version": "0.2.2",
+      "version": "0.8.7",
       "name": "看完再说",
-      "description": "发个B站或抖音链接，她真的看完再说话。长视频分段逐段看、逐段记笔记，还会按当前人设卡的口吻讲给你听。",
+      "description": "发个B站/抖音视频或网易云音乐链接，她真的看完/听完再说话。长视频分段逐段看、逐段记笔记；网易云歌曲会读歌词和评论区热评给出听后评价。",
       "author": {
         "name": "Yu1KoQAQ",
         "url": "https://github.com/Yu1KoQAQ/maibot-see-now"
@@ -27046,6 +27049,16 @@
           "type": "python_package",
           "name": "qrcode",
           "version_spec": ">=8.0"
+        },
+        {
+          "type": "python_package",
+          "name": "numpy",
+          "version_spec": ">=1.24.0"
+        },
+        {
+          "type": "python_package",
+          "name": "scipy",
+          "version_spec": ">=1.10.0"
         }
       ],
       "capabilities": [
@@ -27996,7 +28009,7 @@
       "manifest_version": 2,
       "id": "maibot-mai-student",
       "name": "麦麦生活-可能是学生",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "description": "麦麦的学生日常：初中、高中、大学三种学段，读取 MaiBot 当前人设来定开局、兴趣、口吻与大学专业。课表、放学、自由活动、食堂与校外吃饭、宿舍琐事及可选的宿主联网资料各有真实层次。低压档轻松混日子，也有损友、吐槽和活人感。极低的Token开销，满血版需要和麦麦身体插件联动",
       "author": {
         "name": "Evil双子",
