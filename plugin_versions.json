@@ -99432,6 +99432,94 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "0.1.10",
+          "tag": "0.1.10",
+          "commit": "ddc29c277aee92a93d2f800cb52859e1c5efdcda",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2027-01-01T16:56:59Z",
+          "release_url": "https://github.com/sora-maru/maibot_plugin_tldr/releases/tag/0.1.10",
+          "release_notes": "适配 MaiBot Host v1.5.1 与 Plugin SDK v2.25.0（扩展 SDK 兼容范围至 2.99.99、统一处理 send 回执中的 post_delivery_errors），并替换为长内容省流助手专属 512×512 图标",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "github.sora-maru.tldr",
+            "version": "0.1.10",
+            "name": "MaiBot 长内容省流助手",
+            "description": "用 /省流 或自动链接归纳微信公众号、B 站视频与图文、贴吧、微博、NGA、小黑盒、小红书、网页、GitHub 和授权群聊，支持图片卡片与文字输出。",
+            "author": {
+              "name": "sora-maru",
+              "url": "https://github.com/sora-maru"
+            },
+            "license": "MIT",
+            "urls": {
+              "repository": "https://github.com/sora-maru/maibot_plugin_tldr",
+              "homepage": "https://github.com/sora-maru/maibot_plugin_tldr",
+              "documentation": "https://github.com/sora-maru/maibot_plugin_tldr#readme",
+              "issues": "https://github.com/sora-maru/maibot_plugin_tldr/issues"
+            },
+            "host_application": {
+              "min_version": "1.4.8",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.23.0",
+              "max_version": "2.99.99"
+            },
+            "plugin_type": "tool",
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "assets/icon.png",
+                "fallback": "file-text"
+              }
+            },
+            "dependencies": [
+              {
+                "type": "python_package",
+                "name": "pycryptodomex",
+                "version_spec": ">=3.20,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "qrcode",
+                "version_spec": ">=7.4,<9"
+              },
+              {
+                "type": "python_package",
+                "name": "Pillow",
+                "version_spec": ">=10,<14"
+              },
+              {
+                "type": "python_package",
+                "name": "aiohttp",
+                "version_spec": ">=3.9,<4"
+              },
+              {
+                "type": "python_package",
+                "name": "beautifulsoup4",
+                "version_spec": ">=4.12,<5"
+              }
+            ],
+            "capabilities": [
+              "send.text",
+              "send.hybrid",
+              "send.forward",
+              "render.html2png",
+              "llm.generate",
+              "message.get_recent",
+              "message.get_by_time_in_chat",
+              "message.build_readable",
+              "chat.open_session"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            }
+          }
+        },
+        {
           "version": "0.1.8",
           "tag": "0.1.8",
           "commit": "36caef81e912663059da944c103df67cf59b331c",
