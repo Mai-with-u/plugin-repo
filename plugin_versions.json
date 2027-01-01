@@ -96987,6 +96987,70 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.7.1",
+          "tag": "v1.7.1",
+          "commit": "b4f55588760657ee2c6373d7ebcfd11868ecc250",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2027-01-01T12:29:19Z",
+          "release_url": "https://github.com/ShuangziG/maibot-mai-student/releases/tag/v1.7.1",
+          "release_notes": "## 本版亮点\r\n\r\n### 💞 心情跟得上遭遇：被夸能开心半天，考砸会真的低落\r\n- 以前开了麦麦身体联动后，她在学校遇到的事只往身体的「一时情绪」里写（十几分钟到 20 分钟就散了），而读回来的心情却是只看睡没睡够、饿不饿、疼不疼的「身体底色」——刚被夸开心、刚考砸难过，转头就被身体底色刷平，「心情不错」「心情有点低」很少能冒出来。\r\n- 现在改成把校园、课堂、学业、人际这类事写进身体的**半天心情底色**：心情能留住、再按身体节奏慢慢淡去，并带动身体报出对应的开心或烦躁。\r\n- **两边提示对齐**：被老师夸、课堂顺利时，身体说她「心情很好」，学生这边也报「心情不错」；被约谈、考砸等连续打击后，身体报「有点烦躁」，学生这边也会报「心情有点低」。不会再各说各话，也不会因为一点小事就把压力条顺带顶满。\r\n\r\n### 🧍 身体自己的事交给身体管，不再一件事扣两遍心情\r\n- 吃饭、熬夜、生病、吃药，以及痛经、低血糖这类身体不适，不再额外往情绪里重复写一笔，统一交给身体的睡眠、饥饿、疼痛和血糖系统自己反应（不然熬夜、生病既被身体扣一次底色、又被学生扣一次，双倍难受）。\r\n- 鸡毛蒜皮的小事不再打扰身体，省下无用请求；单次和单轮的心情加减都设了上限，一堆小事叠在一起也不会把心情一下推飞或压崩。\r\n- **被消息吵醒的反应不变**：睡觉被私聊吵醒时，照样按浅睡、深睡、做梦分期给迷糊或起床气反应，这部分短时情绪不会污染半天的底色。\r\n\r\n### 🛡️ 吃饭、吃药、运动不再被情绪条目挤掉\r\n- 向身体写回状态有单次条数上限（12 条）。以前如果同一时段杂事多，情绪条目会把后面的吃药、运动写回挤掉。现在吃饭、申请开药、吃药、运动永远排在最前面，情绪条目只补剩下的空位。\r\n\r\n## 使用注意\r\n- **完整效果需要搭配麦麦身体 v1.5.5 及以上**：本版的心情底色联动依赖身体新增的接收参数。\r\n- **只升学生、暂不升身体也不会坏**：旧版身体会忽略这项新参数、不报错，但「半天心情底色」这条链不会生效，只保留收小后的一时情绪与压力变化。想要完整的情绪效果，建议两个插件一起升级。\r\n\r\n## 升级说明（v1.7.0 → v1.7.1）\r\n- 没有新增、删除或改名任何设置项；旧配置直接沿用，`config_version` 自动升到 `1.7.1`，替换后热重载或重启即可。\r\n- 未开启麦麦身体联动时，本地心情、压力与生活逻辑完全不变。\r\n",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-mai-student",
+            "name": "麦麦生活-可能是学生",
+            "version": "1.7.1",
+            "description": "麦麦的学生日常：初中、高中、大学三种学段，读取 MaiBot 当前人设来定开局、兴趣、口吻与大学专业。课表、放学、自由活动、食堂与校外吃饭、宿舍琐事及可选的宿主联网资料各有真实层次。低压档轻松混日子，也有损友、吐槽和活人感。极低的Token开销，满血版需要和麦麦身体插件联动",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.16",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.7.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "llm.generate",
+              "api.call",
+              "api.list",
+              "component.list_loaded_plugins",
+              "chat.get_all_streams",
+              "chat.get_stream_by_user_id",
+              "chat.get_private_streams",
+              "maisaka.proactive.trigger",
+              "personality.get_current",
+              "web.search"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "icon.png",
+                "fallback": "school",
+                "background": "#E8DCC8"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-mai-student",
+              "homepage": "https://github.com/ShuangziG/maibot-mai-student",
+              "documentation": "https://github.com/ShuangziG/maibot-mai-student/blob/main/README.md"
+            }
+          }
+        },
+        {
           "version": "1.7.0",
           "tag": "v1.7.0",
           "commit": "44d1a2552ddefa746fc9b2a088c5bef1b4e27a39",
