@@ -81608,6 +81608,64 @@
       "mode": "releases",
       "versions": [
         {
+          "version": "1.5.5",
+          "tag": "v1.5.5",
+          "commit": "f94103cc9e5d8ea05f2c303fb843e2d14780e8fd",
+          "prerelease": false,
+          "yanked": false,
+          "published_at": "2027-01-01T12:28:00Z",
+          "release_url": "https://github.com/ShuangziG/maibot-body-emulator/releases/tag/v1.5.5",
+          "release_notes": "# 麦麦身体 v1.5.5\r\n\r\n> **建议与麦麦生活-可能是学生 v1.7.1 一起升级**：这版新增的「外部事件写入心情底色」由学生 v1.7.1 调用。只升身体、不升学生，身体日常运行与情绪表现跟 v1.5.4 完全一样。\r\n\r\n## 新增：心情底色开放外部写入（`tone_delta`）\r\n\r\n- `apply_emotion` 新增可选参数 `tone_delta`（默认 `0`，也可从 `emotion` 字典传入）：向身体的**心情底色**（`mood_tone`，-60~+40，单次限幅 ±16）写入增量。\r\n- 以前外部事件只能写「一时的情绪」（约 20 分钟消散）或压力/低落；现在考试、人际这类事可以沉淀成半天的底色，由引擎按 4 小时节奏自然淡回生理水平，并带动欣快与烦躁变化。\r\n- 回执 `applied` 带回本次生效的 `tone_delta`，`state` 带回最新的 `mood_tone`。\r\n\r\n## 兼容性\r\n\r\n- 原有参数位置与含义全部不变，不传 `tone_delta` 的调用（厨房、醉酒、聊天情绪分析等）行为不受影响。\r\n- 如果新版学生向旧版身体传了 `tone_delta`，旧版身体会自动忽略这一项、不报错，其余情绪与压力参数照常生效。",
+          "manifest": {
+            "manifest_version": 2,
+            "id": "maibot-body-emulator",
+            "name": "麦麦身体",
+            "version": "1.5.5",
+            "description": "让麦麦有一副会饿、会困、会生病、会吃药的真实运转的身体。12 个生理系统，纯离线零 token。支持四种卡片风格，可在 WebUI 里查看体征曲线、内脏细则、血液免疫指标、膳食营养结构与生活习惯。支持与 麦生活/麦织/麦麦生活-可能是学生 等日程插件联动。",
+            "author": {
+              "name": "Evil双子",
+              "url": "https://github.com/ShuangziG"
+            },
+            "license": "MIT",
+            "host_application": {
+              "min_version": "1.3.15",
+              "max_version": "1.5.99"
+            },
+            "sdk": {
+              "min_version": "2.16.0",
+              "max_version": "2.99.99"
+            },
+            "dependencies": [],
+            "plugin_type": "extension",
+            "capabilities": [
+              "send.text",
+              "send.image",
+              "render.html2png",
+              "api.call",
+              "llm.generate"
+            ],
+            "i18n": {
+              "default_locale": "zh-CN",
+              "supported_locales": [
+                "zh-CN"
+              ]
+            },
+            "display": {
+              "icon": {
+                "type": "local",
+                "value": "maibody.png",
+                "fallback": "heart-pulse",
+                "background": "#F9D5E5"
+              }
+            },
+            "urls": {
+              "repository": "https://github.com/ShuangziG/maibot-body-emulator",
+              "homepage": "https://github.com/ShuangziG/maibot-body-emulator",
+              "documentation": "https://github.com/ShuangziG/maibot-body-emulator/blob/main/README.md"
+            }
+          }
+        },
+        {
           "version": "1.5.4",
           "tag": "v1.5.4",
           "commit": "16371c0d32191087dacd88a72d04cb38eb27d584",
